@@ -1848,6 +1848,12 @@ span.prd-wdok{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;bo
 .spn-tabs.spn-t3 button,.spn-tabs.spn-t4 button,.spn-tabs.spn-tn button{flex:0 0 auto;min-width:92px;max-width:136px;scroll-snap-align:start}
 .spn-tabs button .tl{white-space:normal;text-align:center;line-height:1.2;overflow-wrap:anywhere}
 }
+
+/* PSN V2.0.18 ปฏิทินแผนผลิต: ชื่อ Order / Item Id Set ขึ้นบรรทัดใหม่ในช่อง (ไม่ตัด …) · เลข Order บรรทัดล่าง */
+.bk-l1{align-items:flex-start}
+.bk-l1 b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:normal;line-height:1.25;min-width:0}
+.bk-l1 .bk-n{flex:none}
+.bk-l0{font-size:10.5px;color:#475569;line-height:1.25;overflow-wrap:anywhere;margin:1px 0 0}
 </style>
 </head>
 <body>
@@ -1996,7 +2002,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.17' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.18' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -6565,11 +6571,13 @@ function bkSub(r, mode) {
   return p.at ? { t: BK_PS[bkPs(x)][0] + ' · ยังไม่ใส่วันเริ่ม', red: false } : { t: 'ยังไม่จัดแผน', red: true };
 }
 function bkCabs(L) { return L.reduce((s, r) => s + (+(r.x.planIn || {}).cabs || 0), 0); }
+function bkWb218(t) { return esc(t).replace(/([_\-])/g, '$1<wbr>'); }   /* PSN V2.0.18: ชื่อยาวตัดบรรทัดที่ _ / - (ไม่ตัดทิ้งด้วย …) */
 function bkCard(r, mode, drag) {
   const x = r.x, ps = bkPs(x), sp = bkSp(r), sub = bkSub(r, mode), pi = x.planIn || {};
   const late = !planDone(x) && planIk(x) && planIk(x) < planToday();
   return '<div class="bk-c bk-p-' + ps + (late ? ' bk-late' : '') + '" role="button" tabindex="0" data-act="plBk" data-oid="' + esc(x.oid) + '"' + (drag ? ' draggable="true" data-bkdrag="' + esc(x.oid) + '"' : '') + tipA(planWait(x, r.b)) + '>' +
-    '<div class="bk-l1"><b>' + esc(prdOno(x.iid, x.oid)) + '</b>' + (pi.cabs ? '<span class="bk-n">' + pi.cabs + ' ตู้</span>' : '') + '</div>' +
+    '<div class="bk-l1"><b>' + bkWb218(prdOno(x.iid, x.oid)) + '</b>' + (pi.cabs ? '<span class="bk-n">' + pi.cabs + ' ตู้</span>' : '') + '</div>' +
+    (x.iid && String(x.iid).trim() && String(x.iid).trim() !== x.oid ? '<div class="bk-l0 mono">' + bkWb218(x.oid) + '</div>' : '') +   /* PSN V2.0.18: Item Id Set บน · เลข Order ล่าง */
     '<div class="bk-l2"><i class="bk-dot" style="background:' + BK_SP[sp][1] + '" aria-label="' + esc(BK_SP[sp][0]) + '"></i><span' + (sub.red ? ' class="red"' : '') + '>' + esc(sub.t) + '</span></div>' + (mode === 'ins' && bkMvTag(x) ? '<div class="bk-l3">' + bkMvTag(x) + '</div>' : '') + (mode === 'ins' && late ? '<div class="bk-l3 bk-lt">⚠ ติดตั้ง ' + esc(bkLate213(x)) + '</div>' : '') + '</div>';   /* V1.9.6: ป้ายเลื่อนใน PSN บรรทัดของมันเอง (ไม่บังชื่อ) */
 }
 /* แบ่งการ์ดเข้า วัน / แถบข้าง / นอกช่วง */
