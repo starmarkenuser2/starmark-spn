@@ -1670,6 +1670,9 @@ a.spn-row.st-sent{border-left-color:#94A3B8}a.spn-row.st-got{border-left-color:#
 .prd-nachip .ico{width:14px;height:14px;flex:none}
 .prd-nachip small{font-weight:500;font-size:12.5px;opacity:.85}
 .prd-nachip.no{background:#FFFFFF;color:#334155;box-shadow:inset 0 0 0 2px #CBD5E1}
+.prd-rmdep{border:1px solid #FCA5A5;border-radius:10px;padding:2px 8px;margin:6px 0;background:#FFFBFB}
+.prd-rmdep .prd-rmdet>summary{cursor:pointer;padding:2px 0 6px}
+.prd-rmdep .prd-rmdet .prd-rmr{padding-left:10px}
 .prd-nachip.rm{background:#FEF2F2;color:#B91C1C;box-shadow:inset 0 0 0 2px #FCA5A5}
 .prd-nachip.wait{background:repeating-linear-gradient(135deg,#FAFBFC 0 8px,#F1F4F7 8px 16px);color:#64748B;box-shadow:inset 0 0 0 2px #E2E8F0;border:0;font-weight:600}
 .prd-nodep{margin-top:6px}
@@ -2017,7 +2020,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.20' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.21' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -7965,12 +7968,13 @@ async function prdRmOpen() {
   const L = PRD.rm.L, row = (oid, kind, ref, what, at, by) => '<div class="prd-rmr"><div><b>' + what + '</b><div class="xs muted">ลบโดย ' + esc(by || 'Admin') + ' ' + fmtDT(at) + '</div></div>' +
     '<span class="prd-rmb" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-act="prdAdmRestore" data-kind="' + kind + '" data-oid="' + esc(oid) + '"' + (ref ? ' data-ref="' + esc(ref) + '"' : '') + '>' + icon('undo', 'sm') + ' กู้คืน</button>' +
     /* SPN V1.2.2: ลบถาวร — เฉพาะ “ทั้งงาน” (พิมพ์ ลบถาวร ยืนยัน · ตรวจซ้ำที่ Server) */
-    (kind === 'order' ? '<button class="btn sm danger" data-act="prdPurge" data-oid="' + esc(oid) + '" title="ลบงานนี้ออกจากไลน์ผลิตจริง — กู้คืนไม่ได้">' + icon('trash', 'sm') + ' ลบถาวร</button>' : '') + '</span></div>';
+    (kind === 'order' ? '<button class="btn sm danger" data-act="prdPurge" data-oid="' + esc(oid) + '" title="ลบงานนี้ออกจากไลน์ผลิตจริง — กู้คืนไม่ได้">' + icon('trash', 'sm') + ' ลบถาวร</button>' : '') +
+    (kind === 'mo' || kind === 'dep' ? prdIpBtn(oid, kind, ref, what, 'rm') : '') + '</span></div>';   /* PSN V2.0.21: ลบถาวรทีละรายการ / ทั้งแผนก (SQL ส่วน 65) */
   const body = PRD.rm.err ? notice('danger', esc(PRD.rm.err)) : !L.length ? empty('trash', 'ไม่มีรายการที่ลบ', 'รายการที่ Admin ลบ (ซ่อน) จะอยู่ที่นี่ — กู้คืนได้ทุกเมื่อ') :
     '<div class="prd-rml">' + L.map((x) => '<div class="prd-rmg"><div class="prd-rmh"><a class="mono strong" href="#/prd/o/' + encodeURIComponent(x.oid) + '" data-act="prdRmGo" data-oid="' + esc(x.oid) + '">' + esc(x.oid) + '</a>' + (x.title && x.title !== x.oid ? ' <span class="small muted">' + esc(x.title) + '</span>' : '') + '</div>' +
       (x.removedAt ? row(x.oid, 'order', '', 'ทั้งงาน', x.removedAt, x.removedBy) : '') + (x.cutRemovedAt ? row(x.oid, 'cut', '', 'งานสี (+ ใบสั่งตัดไม้เดิม)', x.cutRemovedAt, x.cutRemovedBy) : '') +
       x.docs.map((d) => row(x.oid, 'lm', d.id, 'ใบปิดผิว <span class="mono">' + esc(d.no) + '</span>', d.removedAt, d.removedBy)).join('') +
-      x.items.map((i) => row(x.oid, 'mo', i.key, 'สั่งทำ <span class="mono">' + esc(i.code) + '</span> ' + esc(i.name || ''), i.removedAt, i.removedBy)).join('') +
+      prdRmItems(x, row) +   /* PSN V2.0.21: รวมเป็นแผนก */
       (x.drops || []).map((i) => '<div class="prd-rmr"><div><b>Support ลบ: <span class="mono">' + esc(i.code) + '</span> ' + esc(i.name || '') + '</b><div class="xs muted">ลบโดย ' + esc(i.dropBy || '') + ' ' + fmtDT(i.dropAt) + '</div></div>' +
         '<button class="btn sm" data-act="prdDropUndo" data-oid="' + esc(x.oid) + '" data-key="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button></div>').join('') + '</div>').join('') + '</div>';
   modal({ title: icon('trash') + ' รายการที่ลบ (ซ่อนจากทุกคน)', sub: 'ลบไว้ในแอปเท่านั้น — กู้คืนแล้วกลับมาพร้อมข้อมูลล่าสุดที่แผนส่ง · แผนกด 📤 ส่งจาก Production อีกครั้ง = กลับมาเอง · “ลบถาวร” (ทั้งงาน) = ลบจริง กู้คืนไม่ได้', body: body, foot: '<button class="btn" data-act="closeOv">ปิด</button>' });
@@ -7980,6 +7984,49 @@ on('prdRm', () => prdRmOpen());
    เฉพาะ Admin · เฉพาะงานที่ลบ (ซ่อน) ทั้งงานไว้แล้ว · พิมพ์ “ลบถาวร” → ปุ่มกดได้ · cn_prd_purge ตรวจซ้ำที่ Server
    Production ส่งข้อมูลเดิมซ้ำ = ไม่กลับมา · แผนกดส่งใหม่ (เอกสารเปลี่ยน) = ขึ้นเป็นงานใหม่ */
 const PRD_PURGE_TXT = 'ลบถาวร';
+/* ---------- PSN V2.0.21 (ผู้ใช้ 02/12 หน้าต่าง 🗑 รายการที่ลบ “ลบไงต่อ” → 3 = ลบถาวรทีละแผนก / ทีละรายการ + รวมเป็นแผนก) ----------
+   รายการสั่งตัด / สั่งทำที่ลบไว้ รวมตามแผนก: 1 บรรทัดต่อแผนก (กู้คืนทั้งแผนก · ลบถาวรทั้งแผนก) + เปิดดูทีละรายการ (กู้คืน · ลบถาวร)
+   ลบถาวร = cn_prd_item_purge (SQL ส่วน 65 · พิมพ์ “ลบถาวร” ยืนยัน · Server ตรวจซ้ำ) — หายจากแอป กู้คืนในแอปไม่ได้ · แผนกด 📤 ส่งจาก Production อีกครั้ง = กลับมา */
+function prdIpBtn(oid, kind, ref, what, back) {
+  return '<button class="btn sm danger" data-act="prdIPurge" data-kind="' + kind + '" data-oid="' + esc(oid) + '" data-ref="' + esc(ref || '') + '" data-what="' + esc(String(what || '').replace(/<[^>]*>/g, '')) + '"' + (back ? ' data-back="' + back + '"' : '') +
+    ' title="ลบออกจากแอปจริง — กู้คืนในแอปไม่ได้ (แผนกด 📤 ส่งจาก Production อีกครั้ง = กลับมา)">' + icon('trash', 'sm') + ' ลบถาวร' + (kind === 'dep' ? 'ทั้งแผนก' : '') + '</button>';
+}
+function prdRmItems(x, row) {
+  const by = {}, ord = [];
+  (x.items || []).forEach((i) => { const d = i.dep || ''; if (!by[d]) { by[d] = []; ord.push(d); } by[d].push(i); });
+  return ord.map((d) => {
+    const L = by[d], one = (i) => row(x.oid, 'mo', i.key, 'สั่งทำ <span class="mono">' + esc(i.code) + '</span> ' + esc(i.name || ''), i.removedAt, i.removedBy);
+    if (!d) return L.map(one).join('');
+    const last = L.reduce((a, i) => (!a || String(i.removedAt || '') > String(a.removedAt || '') ? i : a), null) || {};
+    const nm = L[0].depName || prdDepName(d) || d;
+    return '<div class="prd-rmdep">' + row(x.oid, 'dep', d, 'สั่งทำ · ' + esc(nm) + ' <span class="small muted">' + L.length + ' รายการ</span>', last.removedAt, last.removedBy) +
+      '<details class="prd-rmdet"><summary class="xs muted">ดูทีละรายการ (' + L.length + ')</summary>' + L.map(one).join('') + '</details></div>';
+  }).join('');
+}
+on('prdIPurge', (el) => {
+  const kind = el.dataset.kind, oid = el.dataset.oid, ref = el.dataset.ref || '', what = el.dataset.what || '', back = el.dataset.back || '';
+  if (S.user.role !== 'admin' || (kind !== 'mo' && kind !== 'dep')) return;
+  modal({ title: icon('trash') + ' ลบ' + (kind === 'dep' ? 'ทั้งแผนก' : 'รายการนี้') + 'ถาวร?', sub: esc(oid) + ' · ' + esc(what),
+    body: notice('danger', '<b>ลบแล้วกู้คืนในแอปไม่ได้</b> — ' + (kind === 'dep' ? 'ทุกรายการที่ลบไว้ของแผนกนี้ใน Order นี้' : 'รายการนี้') + ' จะหายจากไลน์ผลิตทุกหน้า (รวมหน้าต่างรายการที่ลบ)') +
+      '<ul class="prd-rmul" style="margin:10px 0 12px"><li>ไม่ลบใน Production · ไม่แจ้งเตือนใคร · แผนกอื่น / รายการอื่นไม่เกี่ยว</li>' +
+      '<li>ข้อมูลที่ส่งซ้ำเองอัตโนมัติ = ไม่กลับมา · ถ้าแผนกด 📤 ส่งจาก Production อีกครั้ง (ทุกแผนก / เฉพาะแผนกนี้) จะกลับมา</li></ul>' +
+      '<label class="small" for="prdIpTxt">พิมพ์ <b>' + PRD_PURGE_TXT + '</b> เพื่อยืนยัน</label><input class="input" id="prdIpTxt" autocomplete="off" data-inp="prdIPurgeChk" style="margin-top:6px">',
+    foot: (back === 'rm' ? '<button class="btn" data-act="prdRm">' + icon('chevLeft', 'sm') + ' กลับไปรายการที่ลบ</button>' : '<button class="btn" data-act="closeOv">ไม่ลบ</button>') +
+      '<button class="btn danger" id="prdIpBtn" data-act="prdIPurgeOk" data-kind="' + kind + '" data-oid="' + esc(oid) + '" data-ref="' + esc(ref) + '" data-back="' + esc(back) + '" disabled>' + icon('trash', 'sm') + ' ลบถาวร</button>' });
+  setTimeout(() => { const i = $('#prdIpTxt'); if (i) i.focus(); }, 50);
+});
+on('prdIPurgeChk', () => { const b = $('#prdIpBtn'), t = $('#prdIpTxt'); if (b && t) b.disabled = t.value.trim() !== PRD_PURGE_TXT; });
+on('prdIPurgeOk', async (el) => {
+  const kind = el.dataset.kind, oid = el.dataset.oid, ref = el.dataset.ref || '', back = el.dataset.back || '', t = $('#prdIpTxt'), v = t ? t.value.trim() : '';
+  if (v !== PRD_PURGE_TXT) { toast('พิมพ์คำว่า ' + PRD_PURGE_TXT + ' ให้ตรงก่อน', 'err'); if (t) t.focus(); return; }
+  el.disabled = true; let g = null;
+  try { g = await rpc('cn_prd_item_purge', { p_oid: oid, p_kind: kind, p_ref: ref, p_confirm: v }); }
+  catch (e) { el.disabled = false; toast(/cn_prd_item_purge|PGRST202/.test(e.message || '') || e.status === 404 ? 'ยังไม่ได้รัน SQL ส่วน 65 ใน Supabase' : e.message, 'err'); return; }
+  delete PRD.det[oid]; PRD.rm = null; prdGoneSoon();
+  await refresh(); PRD.sig[oid] = prdSigOf(oid);
+  if (back === 'rm') await prdRmOpen(); else closeOverlay();
+  toast('ลบถาวรแล้ว ' + ((g && g.n) || '') + ' รายการ'); rerender();
+});
 on('prdPurge', (el) => {
   const oid = el.dataset.oid, x = PRD.rm && PRD.rm.L.find((y) => y.oid === oid);
   if (!x || S.user.role !== 'admin' || !x.removedAt) return;
@@ -8241,9 +8288,9 @@ function prdMoHtml(oid, D, r, only) {   /* V1.8.0: only = รหัสแผน�
     (gone.length ? '<details class="prd-dead"><summary>ไม่อยู่ในใบล่าสุดแล้ว ' + gone.length + ' รายการ</summary><div class="card"><div class="card-b small">' +
       gone.map((i) => '<div><span class="mono">' + esc(i.code) + '</span> ' + esc(i.name || '') + '</div>').join('') + '</div></div></details>' : '') +
     (rmd.length ? '<details class="prd-dead prd-rmd"' + (rmd.some((i) => i.dep) ? ' open' : '') + '><summary>' + icon('trash', 'sm') + ' รายการที่ Admin ลบ (ซ่อนจากทุกคน) ' + rmd.length + ' รายการ</summary><div class="card"><div class="card-b small">' +
-      [...new Set(rmd.filter((i) => i.dep).map((i) => i.dep))].map((dp) => '<div class="prd-rmr"><div><b>' + esc(prdDepName(dp) || dp) + '</b> · ลบ ' + rmd.filter((i) => i.dep === dp).length + ' รายการ</div><button class="btn sm" data-act="prdAdmRestore" data-kind="dep" data-oid="' + esc(oid) + '" data-ref="' + esc(dp) + '">' + icon('undo', 'sm') + ' กู้คืนทั้งแผนก</button></div>').join('') +   /* PSN V2.0.20 */
+      [...new Set(rmd.filter((i) => i.dep).map((i) => i.dep))].map((dp) => '<div class="prd-rmr"><div><b>' + esc(prdDepName(dp) || dp) + '</b> · ลบ ' + rmd.filter((i) => i.dep === dp).length + ' รายการ</div><span class="prd-rmb" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-act="prdAdmRestore" data-kind="dep" data-oid="' + esc(oid) + '" data-ref="' + esc(dp) + '">' + icon('undo', 'sm') + ' กู้คืนทั้งแผนก</button>' + prdIpBtn(oid, 'dep', dp, 'สั่งทำ · ' + (prdDepName(dp) || dp), '') + '</span></div>').join('') +   /* PSN V2.0.20 · V2.0.21: + ลบถาวรทั้งแผนก */
       rmd.map((i) => '<div class="prd-rmr"><div><span class="mono">' + esc(i.code) + '</span> ' + esc(i.name || '') + ' · ' + prdQty(i.qty) + ' ' + esc(i.unit || 'EA') + '<div class="xs muted">ลบโดย ' + esc(i.removedBy || 'Admin') + ' ' + fmtDT(i.removedAt) + '</div></div>' +
-        '<button class="btn sm" data-act="prdAdmRestore" data-kind="mo" data-oid="' + esc(oid) + '" data-ref="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button></div>').join('') + '</div></div></details>' : '');
+        '<span class="prd-rmb" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-act="prdAdmRestore" data-kind="mo" data-oid="' + esc(oid) + '" data-ref="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button>' + prdIpBtn(oid, 'mo', i.key, i.code + ' ' + (i.name || ''), '') + '</span></div>').join('') + '</div></div></details>' : '');   /* PSN V2.0.21: + ลบถาวร */
 }
 function prdMoAdmBtns(oid, i) {
   const at = ' data-kind="mo" data-oid="' + esc(oid) + '" data-ref="' + esc(i.key) + '"', a = i.adm || {};
