@@ -1799,6 +1799,55 @@ span.prd-wdok{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;bo
 .prd-iss .iss-s{display:block;font-size:13.5px}
 .iss-p{flex:none;display:inline-block;min-width:96px;text-align:center;padding:3px 8px;border-radius:999px;background:#EEF2F6;color:#334155;font-size:12.5px;font-weight:700;margin-top:2px}
 .iss-p.due{background:#FEF3C7;color:#78350F}.iss-p.late{background:#FEE2E2;color:#991B1B}.iss-p.nt{background:#E0F2FE;color:#0C4A6E}
+
+/* PSN V2.0.16 ภาพรวม: กล่องแผนกบรรทัดเดียว (ผู้ใช้ 16:25–16:31) */
+.prd-pipe .pp{padding:6px 7px}
+.prd-pipe .pp .pdue{display:inline-flex;align-items:baseline;gap:3px;align-self:flex-start;max-width:100%;padding:1px 5px;margin:2px 0 3px;white-space:nowrap;overflow:hidden}
+.prd-pipe .pp .pdue .pdd{display:inline;flex:none;font-size:12px}
+.prd-pipe .pp .pdue small{display:inline;font-size:11.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prd-pipe .pp .pdue small.rz{flex:none;overflow:visible}
+.prd-pipe .pp .pd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prd-pipe .pp-iss{display:flex;flex-direction:row;align-items:center;gap:3px;width:100%;box-sizing:border-box;margin-top:5px;padding:2px 5px;min-height:26px;border-radius:7px;background:#FEF3C7;color:#78350F;border:1.5px solid #F59E0B;font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}
+.prd-pipe .pp-iss span{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:unset}
+.prd-pipe .pp-iss em{display:inline-flex;flex:none;font-style:normal;color:#0369A1}
+.prd-pipe .pp-iss svg{flex:none}
+.prd-pipe .pp-iss.late{background:#FEE2E2;color:#7F1D1D;border-color:#EF4444}
+.prd-pipe .pp-iss.nt{background:#E0F2FE;color:#0C4A6E;border-color:#7DD3FC}
+.prd-pipe .pp-iss:hover{filter:brightness(.96)}
+.prd-pipe .pp-iss:focus-visible{outline:2px solid #2563EB;outline-offset:1px}
+.iss-dl{display:flex;flex-direction:column;gap:8px}
+.iss-dd{border:1.5px solid #F5C77A;background:#FFFBEB;border-radius:10px;padding:10px 12px}
+.iss-dd.late{border-color:#F87171;background:#FEF2F2}
+.iss-dd.nt{border-color:#B6D6EE;background:#F0F9FF}
+.iss-dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.iss-dh b{font-weight:800}
+.pp-tg{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#78350F;border:1px solid #F59E0B;font-size:13px;font-weight:700}
+.pp-tg.late{background:#FEE2E2;color:#7F1D1D;border-color:#EF4444}
+.pp-tg.nt{background:#E0F2FE;color:#0C4A6E;border-color:#7DD3FC}
+.iss-dn{margin-top:6px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.iss-dm{margin-top:6px;font-size:13px;color:#475569;line-height:1.45}
+
+/* PSN V2.0.16: ช่องที่ต้องใส่ (ผู้ใช้ 16:53) */
+.ph-notef:not(.need) .ph-req{display:none}
+.req{color:#DC2626;font-weight:800}
+.input.bad,.input.bad:focus,.select.bad,.textarea.bad{border-color:#DC2626!important;box-shadow:0 0 0 3px #FECACA!important}
+.pu-st.bad{outline:2px solid #DC2626;outline-offset:4px;border-radius:8px}
+.f-err{color:#B91C1C;font-size:13.5px;font-weight:700;margin-top:5px;line-height:1.4}
+/* PSN V2.0.16 มือถือ (ผู้ใช้ 16:50–16:52 “ตัวอักษรห้ามทับกัน”): หน้าติ๊ก = แตะทั้งแถวเพื่อเลือก (ไม่มีปุ่ม “เลือก” ซ้ำกับช่องหน้ารายการ) · ปุ่มหมายเหตุ / X ลงแถวล่าง · แท็บสถานีเลื่อนข้าง ชื่อไม่ทับกัน */
+@media (max-width:640px){
+.spn-item{flex-wrap:wrap}
+.spn-item .si-l{flex:1 1 100%;padding:12px 12px 6px;gap:10px}
+.spn-item .si-pk{display:none}
+.spn-item .si-pk.on{display:inline-flex}
+.spn-item .si-rt{gap:6px}
+.si-cn b.mono{overflow-wrap:anywhere;word-break:break-all;min-width:0}
+.si-d{overflow-wrap:anywhere}
+.spn-item .spn-nb{margin:0 10px 10px auto;align-self:auto}
+.spn-item .btn.spn-x{margin:0 10px 10px 0}
+.spn-tabs.spn-t3,.spn-tabs.spn-t4,.spn-tabs.spn-tn{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+.spn-tabs.spn-t3 button,.spn-tabs.spn-t4 button,.spn-tabs.spn-tn button{flex:0 0 auto;min-width:92px;max-width:136px;scroll-snap-align:start}
+.spn-tabs button .tl{white-space:normal;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -1947,7 +1996,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.15' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.17' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -4549,6 +4598,8 @@ on('folTog', async (el) => {
      · 13:53 ตารางชิ้น: คอลัมน์ “ตู้” อยู่ซ้าย “ชิ้นส่วน” ถัดไป · 13:54 ช่องชื่อ “ไลน์ผลิต (Pool)” + ลายเซ็นผู้ส่ง / ผู้รับตามไลน์ผลิตที่พิมพ์ (แก้แล้วเปลี่ยนตาม) · 13:55 ทุกช่องหัวใบแก้ได้ */
 function PAINTDOC(d) {
   d = d || {};
+  var pst2 = function (c, cell) { var s = d.st && d.st[c]; if (!s) return ''; var t = { done: 'เสร็จ', doing: 'กำลังทำ', got: 'รับงานแล้ว' }[s.st];   /* PSN V2.0.16: สถานะสีนี้ในแอปตอนพิมพ์ */
+    return '<span class="pst2' + (s.st === 'done' ? ' dn' : '') + '"><span class="ck' + (s.st === 'done' ? ' on' : '') + '"></span>' + (t || (cell ? '' : 'ยังไม่รับ')) + (s.h ? ' <span class="h">⏸ ' + E(PRD_HOLD_S[s.h.r] || 'ติด / รอ') + '</span>' : '') + '</span>'; };
   var E = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var up = function (v) { return String(v == null ? '' : v).trim().toUpperCase(); };
   var isP = function (c) { c = up(c); return c.length >= 4 && c.charAt(0) === 'N' && c.charAt(3) === 'S'; };
@@ -4600,13 +4651,13 @@ function PAINTDOC(d) {
     '</table></div>';   /* V288 (ผู้ใช้ 17/11 10:25): “พิมพ์เมื่อ” → ตัวเล็กมุมขวาบนของใบ (ไม่ซ้ำในหัวใบ) */
   var kpi = '<div class="kp"><div><span>สี</span><b>' + order.length + '</b></div><div><span>ชิ้นที่ทำสี</span><b>' + fq(tot.pcs) + '</b></div>' +
     '<div><span>ตร.ม. รวม</span><b>' + f2(tot.m2) + '</b></div><div><span>แถวชิ้น</span><b>' + tot.rows + '</b></div></div>';
-  var sum = '<h2>สรุปตามสี</h2><table class="t"><thead><tr><th style="width:150px">รหัสสี</th><th>ชื่อสี</th><th class="r" style="width:70px">ชิ้น</th><th class="r" style="width:80px">2 หน้า</th><th class="r" style="width:80px">1 หน้า</th><th class="r" style="width:90px">ตร.ม.</th></tr></thead><tbody>' +
-    order.map(function (c) { var g = G[c]; return '<tr><td class="mono b">' + sw(c) + E(c) + '</td><td>' + nm(c) + '</td><td class="r">' + fq(g.pcs) + '</td><td class="r">' + (g.two ? fq(g.two) : '—') + '</td><td class="r">' + (g.one ? fq(g.one) : '—') + '</td><td class="r b">' + f2(g.m2) + '</td></tr>'; }).join('') +
-    '<tr class="tot"><td colspan="2">รวม ' + order.length + ' สี</td><td class="r">' + fq(tot.pcs) + '</td><td></td><td></td><td class="r b">' + f2(tot.m2) + '</td></tr></tbody></table>';
+  var sum = '<h2>สรุปตามสี</h2><table class="t"><thead><tr><th style="width:150px">รหัสสี</th><th>ชื่อสี</th><th class="r" style="width:70px">ชิ้น</th><th class="r" style="width:80px">2 หน้า</th><th class="r" style="width:80px">1 หน้า</th><th class="r" style="width:90px">ตร.ม.</th>' + (d.st ? '<th style="width:104px">สถานะ</th>' : '') + '</tr></thead><tbody>' +
+    order.map(function (c) { var g = G[c]; return '<tr><td class="mono b">' + sw(c) + E(c) + '</td><td>' + nm(c) + '</td><td class="r">' + fq(g.pcs) + '</td><td class="r">' + (g.two ? fq(g.two) : '—') + '</td><td class="r">' + (g.one ? fq(g.one) : '—') + '</td><td class="r b">' + f2(g.m2) + '</td>' + (d.st ? '<td>' + pst2(c, 1) + '</td>' : '') + '</tr>'; }).join('') +
+    '<tr class="tot"><td colspan="2">รวม ' + order.length + ' สี</td><td class="r">' + fq(tot.pcs) + '</td><td></td><td></td><td class="r b">' + f2(tot.m2) + '</td>' + (d.st ? '<td></td>' : '') + '</tr></tbody></table>';
   var secs = order.map(function (c) {
     var g = G[c];
     g.rows.sort(function (a, b) { return String(a.p.cab || '').localeCompare(String(b.p.cab || '')) || String(a.p.name || '').localeCompare(String(b.p.name || '')); });
-    return '<div class="sec"><div class="band">' + sw(c) + '<span class="mono">' + E(c) + '</span> ' + nm(c) + '<span class="sp"></span>' + fq(g.pcs) + ' ชิ้น · <b>' + f2(g.m2) + '</b> ตร.ม.</div>' +
+    return '<div class="sec"><div class="band">' + sw(c) + '<span class="mono">' + E(c) + '</span> ' + nm(c) + '<span class="sp"></span>' + pst2(c) + fq(g.pcs) + ' ชิ้น · <b>' + f2(g.m2) + '</b> ตร.ม.</div>' +
       '<table class="t"><thead><tr><th style="width:26px">#</th><th style="width:26px">✓</th><th>Part ID</th><th>Barcode</th><th>ตู้</th><th>ชิ้นส่วน</th><th class="r">กว้าง × ยาว × หนา</th><th class="r" style="width:50px">จำนวน</th><th>ด้านที่ทำสี</th><th class="r" style="width:64px">ตร.ม.</th></tr></thead><tbody>' +
       g.rows.map(function (x, i) { var p = x.p; return '<tr><td class="c">' + (i + 1) + '</td><td class="c"><span class="ck"></span></td><td class="mono">' + E(p.pid || '—') + '</td><td class="mono">' + E(p.bc || '—') + '</td><td class="mono">' + E(p.cab || '—') + '</td><td>' + E(p.name || '—') + '</td>' +
         '<td class="r">' + fq(n(p.w)) + ' × ' + fq(n(p.l)) + ' × ' + fq(n(p.t)) + '</td><td class="r b">' + fq(x.q) + '</td><td>' + x.side + '</td><td class="r">' + f2(x.m2) + '</td></tr>'; }).join('') +
@@ -4626,6 +4677,7 @@ function PAINTDOC(d) {
     '.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}' +
     '.sec{margin-top:12px}.band{display:flex;align-items:center;gap:6px;background:#0f766e;color:#fff;padding:6px 10px;border-radius:6px 6px 0 0;font-size:13px;break-after:avoid;page-break-after:avoid}.band .mono{font-size:13px;font-weight:800}.band .sp{flex:1}' +
     '.ck{display:inline-block;width:12px;height:12px;border:1.5px solid #334155;border-radius:2px}' +
+    '.ck.on{background:#16a34a;border-color:#16a34a;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ck.on:after{content:"✓";position:absolute;inset:-2px 0 0 1px;color:#fff;font-size:10px;font-weight:900;line-height:1}.pst2{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#1e3a8a;margin-right:8px;white-space:nowrap}.pst2.dn{color:#15803d}.pst2 .h{color:#92400e}' +   /* PSN V2.0.16 */
     '.sign{display:flex;gap:16px;margin-top:22px;break-inside:avoid}.sign div{flex:1;border-top:1px solid #334155;padding-top:4px;text-align:center;font-size:11.5px;color:#334155;margin-top:34px}' +
     '.pst{text-align:right;font-size:9px;color:#94a3b8;margin:-2px 0 2px}.nt{font-size:10.5px;color:#64748b;margin-top:8px;line-height:1.5}.empty{padding:30px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:8px}' +
     '@media print{.ed{border:none;border-bottom:1px dotted #334155;border-radius:0;background:transparent;padding:0 2px}.ed::placeholder{color:transparent}.bar{display:none}body{padding:0}.band,.kp div,.t th,.sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
@@ -5063,9 +5115,10 @@ function prdSw(code) { let h = 0; String(code || '').split('').forEach((c) => { 
 
 /* ---------- SPN V1.8.0 ป้าย ⏸ รอ ต่อรายการ (ผู้ใช้ 18/11 09:45 “อลู 10 รายการ เสร็จ 5 ที่เหลือรอวัตถุดิบ — ให้คนอื่นรู้ · มีหมายเหตุ”) ----------
    ทุกส่วนงาน · เหตุผล + หมายเหตุ ≤ 120 ตัว + วันคาดว่าของเข้า · สถานะเดิมไม่เปลี่ยน · % ตามจริง · ติ๊กเสร็จ = ป้ายหลุดเอง (Server cn_prd_hold / cn_prd_ist) */
-const PRD_HOLD_R = { mat: 'ติดวัตถุดิบ', part: 'รออุปกรณ์ / อะไหล่', plan: 'รอแบบ / แผนแก้', mach: 'เครื่องจักรเสีย', bad: 'ชิ้นงานเสีย / ทำใหม่', other: 'ติด / รอ (อื่น ๆ)' };   /* PSN V2.0.15: + เครื่องจักรเสีย · ชิ้นงานเสีย (SQL ส่วน 62) */
-const PRD_HOLD_NEW = { mach: 1, bad: 1 };
-const PRD_REM_TYPES = [['mat', 'ติดวัตถุดิบ'], ['part', 'รออุปกรณ์ / อะไหล่'], ['plan', 'รอแบบ / แผนแก้'], ['mach', 'เครื่องจักรเสีย'], ['bad', 'ชิ้นงานเสีย / ทำใหม่'], ['other', 'ติด / รอ (อื่น ๆ)'], ['note', 'หมายเหตุทั่วไป (ไม่หยุดงาน)']];
+const PRD_HOLD_R = { mat: 'ติดวัตถุดิบ', frame: 'รอไม้โครงตู้', door: 'รอไม้หน้าบาน', part: 'รออุปกรณ์ / อะไหล่', plan: 'รอแก้แบบ', mach: 'เครื่องจักรเสีย', bad: 'ชิ้นงานเสีย / ทำใหม่', other: 'ติด / รอ (อื่น ๆ)' };   /* PSN V2.0.16: plan → “รอแก้แบบ” · + งานสี รอไม้โครงตู้ / รอไม้หน้าบาน (SQL ส่วน 63 · ผู้ใช้ 17:10 “รอไม้หน้าบาน”) */
+const PRD_REM_PAINT = { frame: 1, door: 1 };   /* เฉพาะงานสี (แผนกสีโพลี) */   /* PSN V2.0.15: + เครื่องจักรเสีย · ชิ้นงานเสีย (SQL ส่วน 62) */
+const PRD_HOLD_NEW = { mach: 1, bad: 1, frame: 1, door: 1 };
+const PRD_REM_TYPES = [['mat', 'ติดวัตถุดิบ'], ['frame', 'รอไม้โครงตู้'], ['door', 'รอไม้หน้าบาน'], ['part', 'รออุปกรณ์ / อะไหล่'], ['plan', 'รอแก้แบบ'], ['mach', 'เครื่องจักรเสีย'], ['bad', 'ชิ้นงานเสีย / ทำใหม่'], ['other', 'ติด / รอ (อื่น ๆ)'], ['note', 'หมายเหตุทั่วไป (ไม่หยุดงาน)']];
 function prdTodayIso() { const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function prdHoldLate(h) { return !!(h && h.due && String(h.due).slice(0, 10) < prdTodayIso()); }
 function prdDM215(d) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? +m[3] + '/' + +m[2] : ''; }
@@ -5118,7 +5171,7 @@ function prdUnits(k) {
     if (!PRD.lq.open) return null;
     return PRD.lq.open.concat(PRD.lq.done || []).map((d) => { const h = d.head || {};
       return { k, ref: d.id, oid: d.oid, no: d.no, docNo: d.no, lot: LOTS[d.oid] || h.lot || '', sn: prdSnOf(prdBrief(d.oid)), job: d.oid, iid: d.iid || '', title: name(d.oid, d.title), due: prdLmDue(d, d.adm === true), dueL: 'กำหนดเสร็จ', cnt: d.cnt || prdCnt0, st: d.st, adm: d.adm === true,
-        meta: d.lines.length + ' รายการ · แผนส่ง ' + fmtDT(d.issuedAt), note: d.note || '',   /* V1.9.4: LOT อยู่หัวงาน */
+        meta: d.lines.length + ' รายการ · ออกเอกสาร ' + fmtDT(d.issuedAt), note: d.note || '',   /* V1.9.4: LOT อยู่หัวงาน */
         warn: d.st !== 'sent' && d.gotAt && d.at && new Date(d.at) > new Date(d.gotAt) ? 'แผนแก้ใบหลังรับงาน ' + fmtDT(d.at) : '', pq: [d.no, d.oid, d.title, d.iid, h.lot].join(' ').toUpperCase() }; });
   }
   return L.filter((b) => prdIn(k, b)).map((b) => {
@@ -5282,61 +5335,253 @@ function prdOpenDoc(html) {   /* PSN V2.0.8: เปิดเป็นหน้�
   if (u) { try { URL.revokeObjectURL(u); } catch (e) { /* */ } }
   try { w = window.open('', '_blank'); } catch (e) { w = null; } if (!w) return false; w.document.open(); w.document.write(html); w.document.close(); return true;   /* เบราว์เซอร์ไม่รับ blob = ทางเดิม */
 }
-function prdWdDoc(D, dep) {
-  const o = D.order, oid = o.oid, W = prdWork('d.' + dep, oid, D), w = prdWdOf(D, dep), E = esc;
-  const bars = w ? (w.bars || []) : [], raw = w ? (w.raw || []) : [], pg = prdPg(D, dep);
-  const col = prdCol([].concat(...bars.map((b) => (b.use || []).map(prdUseMm))));
-  const sw = (mm) => { const c = col[+mm]; return c ? '<i class="sw" style="background:' + c[0] + ';border-color:' + c[1] + '"></i>' : ''; };
-  const ck = '<span class="ck"></span>';
-  const t1 = bars.map((b, ix) => '<tr><td class="r">' + (ix + 1) + '</td><td class="mono b">' + E(b.c) + '</td><td>' + E(b.n || '') + ' <span class="tg">เส้นยาว</span></td><td class="r">' + (+b.len ? prdQty(b.len) : '—') + '</td><td class="r"><b>' + prdQty(b.q) + '</b> ' + E(b.u || 'EA') + '</td><td class="c">' + ck + '</td></tr>').join('') +
-    raw.map((r, ix) => '<tr><td class="r">' + (bars.length + ix + 1) + '</td><td class="mono b">' + E(r.c) + '</td><td>' + E(r.n || '') + ' <span class="tg raw">วัตถุดิบ</span></td><td class="r">—</td><td class="r"><b>' + prdN4(r.q) + '</b> ' + E(r.u || 'EA') + '</td><td class="c">' + ck + '</td></tr>').join('');
-  const KS = prdKeys(bars);
-  const blk = bars.map((b, bi) => { if (!(b.use || []).length && !(b.plan || []).length) return '';
-    const L = +b.len || 0, G = prdPlanG(b.plan), C = pg.cut || {};
-    const U = (b.use || []).map((t) => { t = String(t); const m = /^(.*?) — ([\d.,]+) มม\. × ([\d.,]+) (\S+)$/.exec(t); return m ? { mm: +m[2].replace(/,/g, '') || 0, h: '<tr><td class="r nw">' + sw(+m[2].replace(/,/g, '')) + '<b>' + E(m[2]) + '</b> มม.</td><td class="mono b">' + E(m[1]) + '</td><td class="r nw">× <b>' + E(m[3]) + '</b> ' + E(m[4]) + '</td></tr>' } : { mm: 0, h: '<tr><td colspan="3">' + E(t) + '</td></tr>' }; })
-      .sort((a, z) => z.mm - a.mm).map((x) => x.h).join('');
-    const rows = G.map((g) => { const dn = Math.min(g.n, +C[KS[bi][g.t + '|' + g.l]] || 0), lf = +String(g.l).replace(/,/g, '') || 0;
-      const seg = L ? prdCuts(g.t).map((mm) => { const wp = mm / L * 100, c = col[mm] || PRD_CP[9]; return '<span class="sg" style="width:' + wp.toFixed(2) + '%;background:' + c[0] + ';color:' + c[1] + '">' + (wp >= 6 ? String(mm) : '') + '</span>'; }).join('') + '<span class="lf">' + (lf && lf / L >= .12 ? 'เศษ ' + E(g.l) : '') + '</span>' : '';
-      return '<div class="pr"><span class="pn"><b>' + g.n + '</b> เส้น</span>' + (L ? '<span class="pb">' + seg + '</span>' : '') + '<span class="pt">' + E(g.t) + (g.l !== '' ? ' · <b>เศษ ' + E(g.l) + '</b>' + (lf >= PRD_REM_MIN ? ' ♻' : '') : '') + '</span>' +
-        '<span class="pk">' + Array.from({ length: Math.min(g.n, 24) }, (_, i) => '<span class="ck' + (i < dn ? ' on' : '') + '"></span>').join('') + (g.n > 24 ? ' +' + (g.n - 24) : '') + '</span></div>'; }).join('');
-    return '<div class="bk"><div class="bh"><b class="mono">' + E(b.c) + '</b> ' + E(b.n || '') + (L ? ' · เส้นละ <b>' + prdQty(L) + '</b> มม.' : '') + ' · เบิก <b>' + prdQty(b.q) + '</b> ' + E(b.u || 'EA') + '</div>' +
-      (U ? '<div class="st">ชิ้นที่ต้องตัดจากเส้นนี้</div><table class="ut">' + U + '</table>' : '') + (rows ? '<div class="st">แผนตัด (☐ = 1 เส้น · ติ๊กเมื่อตัดเสร็จ)</div>' + rows : '') + '</div>';
-  }).join('');
-  const t3 = W ? W.items.map((i, ix) => '<tr><td class="r">' + (ix + 1) + '</td><td class="mono b">' + E(i.a) + '</td><td>' + E(i.b) + '</td><td class="r nw"><b>' + E(i.c) + '</b></td><td class="c">' + ck + '</td></tr>').join('') : '';
-  const due = W && W.due ? prdIso(W.due) : '', dno = W ? W.docNo || '' : '';
-  const css = '*{box-sizing:border-box}body{font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;color:#0F172A;margin:0;padding:14px 18px;font-size:13px}' +
-    '.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;margin:-14px -18px 12px;background:#EFF6FF;border-bottom:1px solid #BFDBFE}.bar button{font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #2563EB;background:#2563EB;color:#fff;cursor:pointer}' +
-    '.pst{text-align:right;font-size:9.5px;color:#94a3b8}.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #0F172A;padding-bottom:8px;margin-bottom:10px}' +
-    '.ttl{font-size:19px;font-weight:800}.sub{font-size:12.5px;color:#334155;margin-top:2px}.kp{text-align:right;font-size:12px;color:#334155}.kp b{display:block;font-size:17px;color:#0F172A}' +
-    'h2{font-size:15px;margin:14px 0 6px;padding:5px 9px;background:#F1F5F9;border-left:4px solid #2563EB;border-radius:4px}' +
-    'table{width:100%;border-collapse:collapse}.t th,.t td{border:1px solid #CBD5E1;padding:5px 7px;text-align:left;vertical-align:top}.t th{background:#F8FAFC;font-size:12px}' +
-    '.r{text-align:right}.c{text-align:center;width:34px}.nw{white-space:nowrap}.mono{font-family:Consolas,"Courier New",monospace}.b{font-weight:700}' +
-    '.tg{font-size:10.5px;padding:1px 6px;border-radius:999px;background:#DBEAFE;color:#1E3A8A;white-space:nowrap}.tg.raw{background:#FEF3C7;color:#78350F}' +
-    '.ck{display:inline-block;width:14px;height:14px;border:1.6px solid #334155;border-radius:3px;vertical-align:-2px;margin:1px}.ck.on{background:#16A34A;border-color:#16A34A}' +
-    '.bk{border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;margin:8px 0;break-inside:avoid}.bh{font-size:14px;margin-bottom:4px}.st{font-size:11.5px;color:#475569;margin:6px 0 3px;font-weight:700}' +
-    '.ut{width:auto;min-width:50%}.ut td{padding:2px 10px 2px 0;font-size:13px}.sw{display:inline-block;width:13px;height:13px;border:2px solid;border-radius:3px;vertical-align:-2px;margin-right:6px}' +
-    '.pr{display:flex;align-items:center;gap:8px;margin:4px 0}.pn{flex:0 0 52px;text-align:right;white-space:nowrap}.pn b{font-size:16px}' +
-    '.pb{flex:1 1 auto;display:flex;height:24px;border:2px solid #1F2937;border-radius:3px;overflow:hidden;background:#fff;min-width:0}' +
-    '.sg{flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border-right:2px solid #1F2937;overflow:hidden;white-space:nowrap}' +
-    '.lf{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#334155;white-space:nowrap;background:repeating-linear-gradient(135deg,#F8FAFC 0 5px,#CBD5E1 5px 6px)}' +
-    '.pt{flex:0 0 170px;font-size:12px;line-height:1.3}.pk{flex:0 0 130px;line-height:1.1}' +
-    '.sign{display:flex;gap:16px;margin-top:24px;break-inside:avoid}.sign div{flex:1;border-top:1px solid #334155;padding-top:4px;text-align:center;font-size:11.5px;color:#334155;margin-top:30px}' +
-    '.nt{font-size:10.5px;color:#64748b;margin-top:6px}' +
-    '@media print{.bar{display:none}body{padding:0}.sg,.lf,.sw,.tg,.ck,h2,.t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
-  /* แท็กหัว / ท้ายเขียนแยก (<\/…) — ไฟล์นี้ฝังอยู่ในหน้าอื่น ห้ามมีข้อความปิดแท็กหน้าเว็บตรง ๆ */
-  return '<!DOCTYPE html><ht' + 'ml lang="th"><he' + 'ad><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ใบสั่งตัด / สั่งทำ ' + E(prdDepName(dep)) + ' ' + E(prdOno(o.iid, oid)) + '<\/title><style>' + css + '<\/style><\/he' + 'ad><bo' + 'dy>' +
-    '<div class="bar"><button type="button" onclick="window.print()">🖨 พิมพ์</button><span style="font-size:12.5px;color:#334155">A4 แนวตั้ง · ☐ ไว้ติ๊กด้วยปากกา (ช่องเขียว = ติ๊กในแอปแล้ว) · ไม่มีราคา</span></div>' +
-    '<div class="pst">พิมพ์จาก Starmark PSN เมื่อ ' + E(fmtDT(Date.now())) + '</div>' +
-    '<div class="hd"><div><div class="ttl">ใบสั่งตัด / สั่งทำ — ' + E(prdDepName(dep)) + '</div><div class="sub">' + (t1 || blk ? 'ใบเบิก + แผนตัด + รายการที่ต้องทำ' : 'รายการที่ต้องทำ') + '</div><div class="sub">Order <b class="mono">' + E(prdOno(o.iid, oid)) + '</b>' + (o.lot ? ' · LOT <b class="mono">' + E(o.lot) + '</b>' : '') + (o.title ? ' · ' + E(o.title) : '') + (dno ? ' · เลขที่ <b class="mono">' + E(dno) + '</b>' : '') + '</div>' +
-      (pg.wd ? '<div class="sub">✓ เบิกของครบแล้ว ' + E(fmtDT(pg.wd.at)) + (pg.wd.by ? ' · ' + E(pg.wd.by) : '') + '</div>' : '') + '</div>' +
-      (due || dno ? '<div class="kp">' + (dno ? 'เลขที่<b class="mono">' + E(dno) + '</b>' : '') + (due ? E(W.dueL || 'กำหนด') + '<b>' + E(due) + '</b>' : '') + '</div>' : '') + '</div>' +
-    (t1 ? '<h2>1 · รายการเบิก — วัตถุดิบที่ต้องใช้ (ยอดรวม)</h2><table class="t"><thead><tr><th class="r" style="width:30px">#</th><th>รหัส</th><th>รายละเอียด</th><th class="r">ยาว (มม.)</th><th class="r">ต้องเบิก</th><th class="c">ได้แล้ว</th></tr></thead><tbody>' + t1 + '</tbody></table>' : '') +
-    (blk ? '<h2>2 · แผนตัดเส้นยาว</h2>' + blk : '') +
-    (t3 ? '<h2>' + (t1 || blk ? '3' : '1') + ' · ' + E(prdMoTtl2(dep)) + ' (' + W.items.length + ' รายการ)</h2><table class="t"><thead><tr><th class="r" style="width:30px">#</th><th>รหัส</th><th>รายการ</th><th class="r">จำนวน</th><th class="c">เสร็จ</th></tr></thead><tbody>' + t3 + '</tbody></table>' : '') +
-    '<div class="nt">♻ = เศษยาวตั้งแต่ 30 ซม. เก็บไว้ใช้ต่อได้ · ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต</div>' +
-    '<div class="sign"><div>ผู้เบิก · วันที่ ____/____/______</div><div>ผู้จ่าย (คลัง) · วันที่ ____/____/______</div><div>หัวหน้าแผนก · วันที่ ____/____/______</div></div>' +
-    '<\/bo' + 'dy><\/ht' + 'ml>';
+/* ===================== PSN V2.0.16: ใบพิมพ์แบบเดียวกับเอกสาร Production (ผู้ใช้ 01/12 16:43–16:45) =====================
+   “ตอนพิมพ์ใบงาน PSN อยากให้เหมือนกับเอกสารในโปรดักชั่นเลย ทุกแผนก” · “มี QR สแกน · เพิ่มช่องสถานะ · พิมพ์ A4 พอดีหน้า”
+   ใบปิดผิว = รายการไม้ปิดผิว (Production lmPrintBody) · ใบแผนก = ใบสั่งตัด / สั่งทำ (Production dkHTML: 1 รายการเบิก + ภาพตัด · 2 รายการที่ต้องตัด / ทำ)
+   ใบส่งทำสี = PAINTDOC เดิม (ตัวเดียวกับ Production) + สถานะต่อสี
+   ช่องสถานะ = สถานะในแอปตอนพิมพ์ (☑ เขียว = เสร็จ · กำลังทำ · รับงานแล้ว · ⏸ ป้ายติด) · ช่องว่าง = ไว้ติ๊กด้วยปากกา
+   วันที่ = วัน/เดือน/ปี ค.ศ. แบบเอกสาร Production · คำว่า “วันที่ออกเอกสาร” ตามที่ผู้ใช้เลือก (16:44) */
+const PRT_SPN = 'https://starmarkenuser2.github.io/starmark-spn/';
+const PRT_LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDgiIGhlaWdodD0iMTgxIiB2aWV3Qm94PSI3IDEgOTA4IDE4MSI+PHBvbHlnb24gcG9pbnRzPSI5LDMwLjUgOSw4Ni4zIDczLDU4LjEiIGZpbGw9IiMxNDU2NzgiIHN0cm9rZT0iIzE0NTY3OCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI5LDMwLjUgNzMsMi42IDczLDU4LjEiIGZpbGw9IiNhM2QxOGMiIHN0cm9rZT0iI2EzZDE4YyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI3MywyLjYgMTM0LjMsMzAuNCA3Myw1OC4xIiBmaWxsPSIjNzNiODQzIiBzdHJva2U9IiM3M2I4NDMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iOCw5MS42IDczLDYzLjQgNzMsMTE5LjYiIGZpbGw9IiM3ZGJlZDAiIHN0cm9rZT0iIzdkYmVkMCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI3Myw2My40IDEzNS4xLDkxLjggNzMsMTE5LjYiIGZpbGw9IiMyMzg1YzYiIHN0cm9rZT0iIzIzODVjNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxMCwxNTIuNyA3MywxMjQuOSA3MywxODAuOSIgZmlsbD0iI2VkMWIyNCIgc3Ryb2tlPSIjZWQxYjI0IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjczLDEyNC45IDEzNiw5Ny45IDEzNiwxNTIuNiIgZmlsbD0iI2Y3OTMyMSIgc3Ryb2tlPSIjZjc5MzIxIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjczLDEyNC45IDEzNiwxNTIuNiA3MywxODAuOSIgZmlsbD0iI2ZlYzI2YyIgc3Ryb2tlPSIjZmVjMjZjIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTk2LjYgMTMzLjlDMTk1LjcgMTMzLjQgMTk1LjUgMTMyLjYgMTk1LjUgMTI2LjZDMTk1LjQgMTIwLjggMTk1LjQgMTIwLjcgMTk2IDEyMC4xTDE5Ni42IDExOS41TDIxMC4xIDExOS41QzIyNi44IDExOS41IDIyOS4yIDExOS4zIDIzMi42IDExOC4zQzIzNS45IDExNy4yIDIzNi45IDExNi43IDIzOC41IDExNS4zQzI0MS4zIDExMyAyNDIuNCAxMTAuMyAyNDEuOSAxMDcuMkMyNDEuNSAxMDQuNyAyMzYuOSAxMDEuMiAyMzMgMTAwLjVDMjMyLjIgMTAwLjMgMjMwLjcgMTAwIDIyOS41IDk5LjZDMjI4LjMgOTkuMyAyMjYuNCA5OC45IDIyNS4xIDk4LjhDMjIzLjkgOTguNiAyMjIgOTguMyAyMjAuOSA5Ny45QzIxOS44IDk3LjYgMjE4LjEgOTcuMiAyMTcuMSA5Ny4xQzIxNi4xIDk3IDIxNC45IDk2LjcgMjE0LjIgOTYuM0MyMTMuNSA5NiAyMTIuMyA5NS42IDIxMS40IDk1LjVDMjEwLjUgOTUuMyAyMDkuNSA5NSAyMDkgOTQuNkMyMDguNSA5NC4zIDIwNy43IDkzLjkgMjA3LjEgOTMuN0MyMDQuNSA5Mi44IDE5OS4yIDg4LjEgMTk4LjIgODUuOUMxOTggODUuMyAxOTcuNSA4NC41IDE5Ny4yIDg0QzE5Ni43IDgzLjUgMTk2LjUgODIuNyAxOTYuNCA4MS44QzE5Ni4zIDgxIDE5NiA3OS43IDE5NS45IDc5QzE5NS40IDc3IDE5NS40IDc0IDE5NiA3MC45QzE5Ni4zIDY5LjUgMTk2LjUgNjggMTk2LjUgNjcuNkMxOTYuNSA2Ny4yIDE5Ni44IDY2LjQgMTk3LjIgNjUuOUMxOTcuNSA2NS4zIDE5OCA2NC41IDE5OC4xIDY0QzE5OC42IDYyLjcgMjAwIDYwLjYgMjAxLjYgNTguOEMyMDMuMSA1Ny4xIDIwNi4xIDU0LjcgMjA2LjYgNTQuOEMyMDYuOCA1NC44IDIwNy40IDU0LjQgMjA3LjkgNTRDMjA4LjQgNTMuNiAyMDkuMyA1My4xIDIwOS44IDUzQzIxMC4zIDUyLjggMjExLjEgNTIuNSAyMTEuNiA1Mi4xQzIxMi4xIDUxLjggMjEzLjEgNTEuNSAyMTMuOCA1MS40QzIxNC41IDUxLjMgMjE1LjkgNTAuOSAyMTcgNTAuNkMyMTkuNyA0OS43IDIyMy4xIDQ5LjUgMjM5LjkgNDkuNUMyNTUuNyA0OS41IDI1NS44IDQ5LjUgMjU2LjEgNTAuOEMyNTYuMiA1MS4yIDI1Ni4yIDUzLjkgMjU2LjIgNTdDMjU2LjEgNjIuMyAyNTYuMSA2Mi41IDI1NS42IDYzLjFMMjU1IDYzLjZMMjQwLjEgNjMuOEMyMjcuMyA2My45IDIyNC45IDY0IDIyMy44IDY0LjNDMjIzIDY0LjUgMjIxLjggNjQuOCAyMjEuMSA2NUMyMTQuNiA2Ni4zIDIxMS45IDc0LjIgMjE2LjUgNzguN0MyMTcuOSA4MCAyMjEuMiA4MS43IDIyMy4xIDgyQzIyMy45IDgyLjIgMjI1LjIgODIuNSAyMjYuMSA4Mi44QzIyNi45IDgzIDIyOC44IDgzLjQgMjMwLjMgODMuNkMyMzEuOCA4My45IDIzMy42IDg0LjIgMjM0LjMgODQuNUMyMzUgODQuOCAyMzYuNiA4NS4yIDIzOCA4NS4zQzIzOS4zIDg1LjUgMjQwLjggODUuOSAyNDEuMiA4Ni4xQzI0MS42IDg2LjMgMjQyLjggODYuNyAyNDMuNyA4Ni45QzI0NC43IDg3LjEgMjQ2LjEgODcuNiAyNDYuOSA4OEMyNDcuNyA4OC40IDI0OC41IDg4LjggMjQ4LjggODguOEMyNDkgODguOCAyNDkuNSA4OSAyNDkuOSA4OS4zQzI1MC4zIDg5LjcgMjUxIDkwLjEgMjUxLjUgOTAuNEMyNTQuNiA5MiAyNTcuOSA5Ni4xIDI1OS41IDEwMC4yTDI2MC40IDEwMi42TDI2MC40IDEwNy45TDI2MC40IDExMy4xTDI1OS41IDExNS42QzI1OC4yIDExOS4xIDI1Ni44IDEyMS42IDI1NC45IDEyMy42QzI1My40IDEyNS4zIDI1MC4yIDEyNy44IDI0OS42IDEyNy44QzI0OS41IDEyNy44IDI0OS4xIDEyOCAyNDguOSAxMjguMkMyNDguNiAxMjguNSAyNDcuNyAxMjkgMjQ2LjcgMTI5LjRDMjQ1LjggMTI5LjcgMjQ0LjkgMTMwLjIgMjQ0LjggMTMwLjRDMjQ0LjYgMTMwLjUgMjQzLjcgMTMwLjggMjQyLjggMTMxQzI0MS45IDEzMS4yIDI0MC42IDEzMS42IDIzOS45IDEzMS45QzIzOSAxMzIuMyAyMzcuOCAxMzIuNSAyMzUuNiAxMzIuN0MyMzMuOSAxMzIuOSAyMzEuOCAxMzMuMiAyMzAuOCAxMzMuNEMyMjkuMSAxMzMuOCAyMjggMTMzLjggMjA0IDEzNC4xQzE5OS43IDEzNC4xIDE5NyAxMzQgMTk2LjYgMTMzLjlaTTI5NC4xIDEzMi41QzI5Mi43IDEzMi4zIDI5Mi44IDEzMy45IDI5Mi44IDk4QzI5Mi44IDY2LjcgMjkyLjcgNjQuOCAyOTIuMyA2NC4zTDI5MS45IDYzLjdMMjc4LjUgNjMuN0MyNjUuNyA2My42IDI2NSA2My42IDI2NC41IDYzLjFDMjY0IDYyLjcgMjY0IDYyLjUgMjY0IDU2LjZDMjY0IDUxLjggMjY0LjEgNTAuNSAyNjQuNCA1MC4xQzI2NC43IDQ5LjYgMjY1LjQgNDkuNiAzMDEuOSA0OS42TDMzOSA0OS42TDMzOS41IDUwLjJDMzQwLjIgNTEgMzQwLjIgNjIuNSAzMzkuNSA2My4xQzMzOS4yIDYzLjQgMzM3LjMgNjMuNSAzMjUuNyA2My42QzMxMy4yIDYzLjYgMzEyLjIgNjMuNyAzMTEuOCA2NC4xQzMxMS40IDY0LjUgMzExLjQgNjYuMyAzMTEuMiA5OC4xQzMxMS4xIDEyNy42IDMxMS4xIDEzMS44IDMxMC44IDEzMi4xQzMxMC40IDEzMi41IDI5NS45IDEzMi44IDI5NC4xIDEzMi41Wk0zMzEuOCAxMzIuNEMzMzAuOCAxMzIgMzMwLjkgMTMwLjUgMzMyLjIgMTI4LjFDMzMyLjYgMTI3LjQgMzMzLjEgMTI2LjQgMzMzLjIgMTI1LjlDMzMzLjQgMTI1LjMgMzMzLjggMTI0LjYgMzM0IDEyNC4yQzMzNC4yIDEyMy45IDMzNC41IDEyMy4zIDMzNC42IDEyM0MzMzQuOSAxMjIuMSAzMzYuNiAxMTguMSAzMzcuNCAxMTYuNkMzMzcuOCAxMTYgMzM4LjIgMTE0LjkgMzM4LjQgMTE0LjJDMzM4LjYgMTEzLjYgMzM4LjkgMTEyLjkgMzM5LjEgMTEyLjdDMzM5LjMgMTEyLjYgMzM5LjcgMTExLjggMzM5LjkgMTExLjFDMzQwLjEgMTEwLjQgMzQwLjUgMTA5LjUgMzQwLjcgMTA5LjJDMzQxIDEwOC45IDM0MS4zIDEwOC4xIDM0MS41IDEwNy41QzM0MS43IDEwNi45IDM0Mi4xIDEwNS45IDM0Mi41IDEwNS4zQzM0Mi45IDEwNC43IDM0My4yIDEwNCAzNDMuMiAxMDMuN0MzNDMuMiAxMDMuNSAzNDMuNiAxMDIuNyAzNDQgMTAxLjlDMzQ0LjQgMTAxLjIgMzQ0LjggMTAwLjEgMzQ1IDk5LjZDMzQ1LjIgOTkuMSAzNDUuNiA5OC4xIDM0NiA5Ny4zQzM0Ni40IDk2LjYgMzQ2LjggOTUuOCAzNDYuOCA5NS42QzM0Ni44IDk1LjUgMzQ3IDk0LjkgMzQ3LjQgOTQuM0MzNDcuOCA5My44IDM0OC4yIDkyLjkgMzQ4LjQgOTIuMkMzNDguNSA5MS42IDM0OSA5MC43IDM0OS4zIDkwLjJDMzQ5LjcgODkuNiAzNTAgODkgMzUwIDg4LjhDMzUwIDg4LjYgMzUwLjQgODcuNiAzNTAuOSA4Ni42QzM1MS40IDg1LjcgMzUxLjggODQuNyAzNTEuOCA4NC41QzM1MS44IDg0LjMgMzUyIDgzLjcgMzUyLjQgODMuMkMzNTIuNyA4Mi44IDM1My4yIDgxLjkgMzUzLjQgODEuMkMzNTMuNSA4MC42IDM1NCA3OS41IDM1NC4zIDc4LjlDMzU1LjMgNzcgMzU2LjcgNzQgMzU2LjkgNzMuMkMzNTcgNzIuOSAzNTcuNCA3MiAzNTcuOCA3MS4zQzM1OC4yIDcwLjUgMzU4LjUgNjkuNyAzNTguNSA2OS41QzM1OC41IDY5LjMgMzU4LjcgNjguNyAzNTkgNjguMkMzNTkuMyA2Ny44IDM1OS44IDY2LjggMzYwLjEgNjZDMzYwLjQgNjUuMiAzNjEuMSA2My43IDM2MS42IDYyLjZDMzYyLjEgNjEuNSAzNjIuOCA1OS44IDM2My4zIDU4LjhDMzYzLjcgNTcuNyAzNjQuMyA1Ni42IDM2NC41IDU2LjJDMzY0LjcgNTUuOSAzNjUuMiA1NC45IDM2NS41IDUzLjlDMzY2LjQgNTEuMSAzNjYuMiA1MS4xIDM3NS4yIDUxLjFMMzgyLjggNTEuMUwzODMuNCA1MS44QzM4My43IDUyLjIgMzg0IDUyLjcgMzg0IDUyLjlDMzg0IDUzLjIgMzg0LjMgNTMuOCAzODQuNiA1NC40QzM4NSA1NSAzODUuNCA1Ni4xIDM4NS42IDU2LjdDMzg1LjggNTcuNCAzODYuMiA1OC4xIDM4Ni40IDU4LjJDMzg2LjYgNTguNCAzODYuOSA1OS4xIDM4Ny4xIDU5LjhDMzg3LjQgNjAuNSAzODcuOCA2MS42IDM4OC4xIDYyLjFDMzg4LjQgNjIuNyAzODguOCA2My40IDM4OC45IDYzLjhDMzg5IDY0LjEgMzg5LjQgNjUuMSAzODkuOCA2NkMzOTIuOSA3Mi42IDM5My45IDc0LjggMzk0LjEgNzUuNUMzOTQuMiA3NS44IDM5NC41IDc2LjUgMzk0LjcgNzYuOUMzOTUgNzcuMyAzOTUuMyA3OC4xIDM5NS41IDc4LjZDMzk1LjcgNzkuMiAzOTYuMSA4MC4xIDM5Ni40IDgwLjZDMzk2LjcgODEuMiAzOTcuMSA4Mi4yIDM5Ny40IDgyLjlDMzk3LjYgODMuNiAzOTggODQuNCAzOTguMyA4NC44QzM5OC41IDg1LjEgMzk4LjggODUuNyAzOTguOSA4NkMzOTkuMSA4Ni43IDQwMC41IDg5LjkgNDAxLjUgOTIuMUM0MDEuOSA5MyA0MDIuNyA5NC43IDQwMy4zIDk2QzQwMy44IDk3LjMgNDA0LjYgOTkuMSA0MDUgMTAwQzQwNS40IDEwMC45IDQwNS44IDEwMS45IDQwNS45IDEwMi4yQzQwNiAxMDIuNiA0MDYuMyAxMDMuMyA0MDYuNiAxMDMuOUM0MDYuOSAxMDQuNCA0MDcuMyAxMDUuMiA0MDcuNCAxMDUuNUM0MDcuNSAxMDYuMSA0MDkgMTA5LjQgNDEwLjEgMTExLjVDNDEwLjQgMTEyLjEgNDEwLjggMTEzLjEgNDExIDExMy42QzQxMS4yIDExNC4xIDQxMS41IDExNC45IDQxMS44IDExNS40QzQxMiAxMTUuOCA0MTIuNCAxMTYuNyA0MTIuNiAxMTcuNEM0MTIuOCAxMTguMSA0MTMuMiAxMTguOCA0MTMuNCAxMTlDNDEzLjYgMTE5LjIgNDEzLjkgMTE5LjkgNDE0LjEgMTIwLjZDNDE0LjMgMTIxLjMgNDE0LjggMTIyLjMgNDE1LjEgMTIyLjhDNDE1LjQgMTIzLjQgNDE1LjggMTI0LjIgNDE1LjkgMTI0LjVDNDE2IDEyNS4xIDQxNy4yIDEyNy43IDQxOC41IDEzMC4yQzQxOS42IDEzMi41IDQyMCAxMzIuNCA0MDkuNyAxMzIuNEw0MDAuOCAxMzIuNUw0MDAuMSAxMzEuOUMzOTkuNyAxMzEuNiAzOTkuMiAxMzAuNyAzOTguOSAxMjkuOUMzOTcuOCAxMjcuMiAzOTcgMTI1LjEgMzk2LjQgMTI0QzM5NiAxMjMuMyAzOTUuOCAxMjIuNiAzOTUuOCAxMjIuNEMzOTUuOCAxMjIuMiAzOTUuNCAxMjEuNCAzOTUgMTIwLjZDMzk0LjYgMTE5LjkgMzk0LjEgMTE4LjYgMzkzLjkgMTE4QzM5My43IDExNy4zIDM5My40IDExNi41IDM5My4yIDExNi4zQzM5My4xIDExNi4xIDM5Mi43IDExNS4zIDM5Mi40IDExNC40QzM5MS41IDExMS44IDM5Mi44IDExMiAzNzQuOSAxMTEuOUMzNjIuMSAxMTEuOSAzNTkuNSAxMTEuOSAzNTkuMSAxMTIuMkMzNTguNiAxMTIuNyAzNTcuNCAxMTUuMSAzNTYuNyAxMTdDMzU2LjUgMTE3LjcgMzU2LjEgMTE4LjYgMzU1LjkgMTE4LjlDMzU1LjcgMTE5LjIgMzU1LjQgMTIwIDM1NS4yIDEyMC43QzM1NSAxMjEuNCAzNTQuNSAxMjIuNSAzNTQuMSAxMjMuMUMzNTMuOCAxMjMuNyAzNTMuNSAxMjQuMyAzNTMuNSAxMjQuNkMzNTMuNSAxMjQuOCAzNTMuMSAxMjUuNyAzNTIuNyAxMjYuNUMzNTIuMiAxMjcuNCAzNTEuNyAxMjguNSAzNTEuNiAxMjguOUMzNTEuNCAxMzAgMzQ5LjkgMTMyLjMgMzQ5LjQgMTMyLjRDMzQ4LjUgMTMyLjYgMzMyLjMgMTMyLjYgMzMxLjggMTMyLjRaTTQyNy44IDEzMi41QzQyNi40IDEzMi4zIDQyNi41IDEzNS4yIDQyNi41IDkxLjlDNDI2LjUgNzAuMSA0MjYuNiA1Mi4xIDQyNi42IDUxLjlDNDI3IDUxIDQyOCA1MC45IDQ0Ni45IDUxLjFDNDY2LjEgNTEuMiA0NjkuNCA1MS40IDQ3MS45IDUyLjJDNDcyLjcgNTIuNSA0NzQuMiA1Mi45IDQ3NS4yIDUzQzQ3Ni40IDUzLjIgNDc3LjYgNTMuNiA0NzguNSA1NEM0NzkuMiA1NC40IDQ4MC4xIDU0LjcgNDgwLjQgNTQuN0M0ODAuNyA1NC43IDQ4MS4zIDU1LjEgNDgxLjkgNTUuNUM0ODIuNCA1NS45IDQ4My4zIDU2LjMgNDgzLjggNTYuNUM0ODQuMyA1Ni43IDQ4NC45IDU3IDQ4NS4xIDU3LjJDNDg1LjIgNTcuNCA0ODUuOCA1Ny45IDQ4Ni4zIDU4LjNDNDkwIDYxLjEgNDkzIDY1LjQgNDkzLjYgNjguOUM0OTMuOCA2OS44IDQ5NC4xIDcxLjUgNDk0LjMgNzIuNkM0OTQuOCA3NSA0OTQuOSA3NyA0OTQuNSA3OC4zQzQ5NC40IDc4LjcgNDk0IDgwLjIgNDkzLjggODEuNUM0OTMgODUuMiA0OTEuMiA4OC41IDQ4OC4zIDkxLjRDNDg2LjYgOTMuMSA0ODMuOCA5NS4yIDQ4My4zIDk1LjJDNDgzLjIgOTUuMiA0ODIuNSA5NS42IDQ4MS44IDk2LjFDNDgxLjIgOTYuNiA0ODAuMiA5NyA0NzkuOCA5Ny4xQzQ3OC4zIDk3LjUgNDc1LjMgOTkgNDc1LjEgOTkuNUM0NzUgMTAwIDQ3NS4zIDEwMC42IDQ3Ny4yIDEwMi44QzQ3Ny43IDEwMy41IDQ3OC43IDEwNC42IDQ3OS4zIDEwNS40QzQ3OS45IDEwNi4yIDQ4MS4xIDEwNy43IDQ4MS45IDEwOC43QzQ4Mi43IDEwOS42IDQ4My45IDExMS4xIDQ4NC41IDExMS45QzQ4NS4xIDExMi43IDQ4Ni42IDExNC41IDQ4Ny45IDExNkM0ODkuMSAxMTcuNSA0OTAuNyAxMTkuNSA0OTEuNSAxMjAuNEM0OTIuMiAxMjEuNCA0OTMuNyAxMjMuMiA0OTQuOSAxMjQuNkM0OTkuNiAxMzAuMiA1MDAuMiAxMzEuMSA1MDAuMiAxMzEuNUM1MDAuMiAxMzIuNSA1MDAuMyAxMzIuNSA0ODkuNiAxMzIuNUw0NzkuNCAxMzIuNUw0NzguNiAxMzEuN0M0NzguMSAxMzEuMiA0NzYuOSAxMjkuOCA0NzUuOSAxMjguNUM0NzQuOSAxMjcuMyA0NzMuOCAxMjUuOCA0NzMuNCAxMjUuM0M0NzIgMTIzLjUgNDY4LjkgMTE5LjQgNDY4LjMgMTE4LjdDNDY4IDExOC4yIDQ2Ny42IDExNy43IDQ2Ny4zIDExNy42QzQ2Ny4xIDExNy40IDQ2Ni43IDExNi45IDQ2Ni40IDExNi41QzQ2NSAxMTQuNiA0NjIuNyAxMTEuNyA0NjEuNCAxMTAuMUM0NTkuOSAxMDguNCA0NTcuMSAxMDQuOCA0NTUuNCAxMDIuNkM0NTUgMTAyIDQ1My45IDEwMC43IDQ1My4xIDk5LjdDNDUyLjMgOTguNiA0NTAuOCA5Ni44IDQ0OS45IDk1LjVDNDQ3LjEgOTEuOCA0NDUuOSA5MC42IDQ0NS4zIDkwLjlDNDQ0LjkgOTEuMiA0NDQuOSA5Mi4zIDQ0NC44IDExMS41QzQ0NC42IDEyOSA0NDQuNiAxMzEuOCA0NDQuMiAxMzIuMUM0NDMuOSAxMzIuNCA0MjkuOCAxMzIuOCA0MjcuOCAxMzIuNVpNNTA5LjEgMTMyLjVDNTA3LjggMTMyLjMgNTA3LjcgMTMxLjYgNTA4LjkgMTI3LjhDNTA5LjIgMTI2LjYgNTA5LjcgMTI0LjggNTEwIDEyMy44QzUxMC4zIDEyMi43IDUxMC44IDEyMSA1MTEuMSAxMjBDNTExLjUgMTE4LjkgNTEyIDExNy4xIDUxMi40IDExNS45QzUxMi43IDExNC42IDUxMy4zIDExMi41IDUxMy43IDExMS4xQzUxNC4xIDEwOS44IDUxNC43IDEwNy43IDUxNSAxMDYuNkM1MTUuMyAxMDUuNSA1MTUuOSAxMDMuNCA1MTYuNCAxMDEuOUM1MTYuOSAxMDAuNCA1MTcuMyA5OC44IDUxNy40IDk4LjRDNTE3LjUgOTcuNyA1MTggOTYuMiA1MTkuOSA4OS45QzUyMC4yIDg4LjggNTIwLjYgODcuNCA1MjAuNyA4Ni45QzUyMC43IDg2LjMgNTIxLjEgODUuMiA1MjEuNCA4NC40QzUyMS43IDgzLjYgNTIyLjIgODIuMSA1MjIuNCA4MS4xQzUyMi42IDgwIDUyMyA3OC43IDUyMy4zIDc4LjJDNTIzLjUgNzcuOCA1MjMuOCA3Ni43IDUyNCA3NS45QzUyNC4yIDc1IDUyNC42IDczLjQgNTI1IDcyLjJDNTI1LjQgNzEgNTI1LjggNjkuOCA1MjUuOCA2OS41QzUyNS44IDY5LjEgNTI2IDY4LjMgNTI2LjQgNjcuNUM1MjYuOCA2Ni43IDUyNy4yIDY1LjMgNTI3LjQgNjQuMkM1MjcuNiA2My4xIDUyOCA2MS42IDUyOC4zIDYwLjlDNTI4LjcgNjAuMiA1MjkgNTkuMSA1MjkuMSA1OC40QzUyOS4yIDU3LjcgNTI5LjYgNTYuNSA1MjkuOSA1NS42QzUzMC4yIDU0LjggNTMwLjUgNTMuNyA1MzAuNiA1My4xQzUzMSA1MS4yIDUzMC43IDUxLjIgNTM4LjggNTEuMkM1NDYuOCA1MS4yIDU0Ni45IDUxLjMgNTQ3LjcgNTIuOEM1NDkuMSA1NS41IDU0OS43IDU2LjQgNTUwLjIgNTcuMkM1NTAuNSA1Ny42IDU1MC45IDU4LjMgNTUxLjEgNTguOEM1NTEuMyA1OS4zIDU1MiA2MC41IDU1Mi42IDYxLjVDNTUzLjIgNjIuNSA1NTMuOSA2My44IDU1NC4xIDY0LjJDNTU0LjQgNjQuNyA1NTQuOSA2NS42IDU1NS4yIDY2LjFDNTU1LjkgNjcuMSA1NTcuNSA2OS44IDU1OS4zIDczLjFDNTU5LjkgNzQuMSA1NjAuNyA3NS42IDU2MS4yIDc2LjVDNTYxLjggNzcuNCA1NjIuOSA3OS4zIDU2My42IDgwLjhDNTY0LjQgODIuMiA1NjUuMyA4My43IDU2NS43IDg0LjFDNTY2IDg0LjUgNTY2LjIgODQuOSA1NjYuMiA4NS4xQzU2Ni4yIDg1LjIgNTY2LjYgODUuOCA1NjYuOSA4Ni40QzU2Ny42IDg3LjMgNTY3LjggODcuNyA1NjkuNCA5MC43QzU2OS45IDkxLjUgNTcwLjQgOTIuMyA1NzAuNSA5Mi40QzU3MC43IDkyLjUgNTcxIDkzLjEgNTcxLjQgOTMuOUM1NzEuNyA5NC42IDU3Mi4xIDk1LjMgNTcyLjIgOTUuNEM1NzIuNSA5NS41IDU3Mi43IDk2IDU3NC41IDk5LjVDNTc1LjggMTAyLjEgNTc2LjkgMTAxLjggNTc4LjYgOTguM0M1NzkuMyA5NyA1ODAuMSA5NS42IDU4MC40IDk1LjNDNTgwLjcgOTQuOSA1ODEuMiA5NC4xIDU4MS42IDkzLjRDNTgyIDkyLjcgNTgyLjcgOTEuNCA1ODMuMiA5MC41QzU4My44IDg5LjYgNTg0LjQgODguNSA1ODQuNiA4OC4xQzU4NC44IDg3LjcgNTg1LjMgODYuOCA1ODUuOCA4Ni4xQzU4Ny4yIDgzLjkgNTg3LjkgODIuNyA1ODkuMSA4MC40QzU4OS44IDc5LjEgNTkwLjYgNzcuOCA1OTAuOSA3Ny4zQzU5MS4yIDc2LjkgNTkxLjUgNzYuNCA1OTEuNSA3Ni4zQzU5MS41IDc2LjIgNTkxLjggNzUuNiA1OTIuMiA3NS4xQzU5Mi41IDc0LjYgNTkzLjEgNzMuNyA1OTMuNCA3My4xQzU5My43IDcyLjYgNTk0LjQgNzEuNCA1OTQuOSA3MC41QzU5NS40IDY5LjYgNTk2LjIgNjguMiA1OTYuNyA2Ny40QzU5Ny4yIDY2LjUgNTk4IDY1LjEgNTk4LjUgNjQuMkM1OTkuMSA2My40IDU5OS43IDYyLjMgNTk5LjkgNjEuOUM2MDAuMSA2MS41IDYwMC41IDYwLjcgNjAwLjkgNjAuM0M2MDEuMiA1OS44IDYwMS41IDU5LjMgNjAxLjUgNTkuMUM2MDEuNSA1OC45IDYwMS45IDU4LjIgNjAyLjUgNTcuM0M2MDMgNTYuNSA2MDMuNSA1NS44IDYwMy41IDU1LjdDNjAzLjUgNTUuNiA2MDMuOCA1NS4xIDYwNC4xIDU0LjdDNjA0LjQgNTQuMiA2MDQuOSA1My41IDYwNS4xIDUzQzYwNS44IDUxLjMgNjA2LjEgNTEuMiA2MTMuOSA1MS4zQzYxOC40IDUxLjMgNjIxIDUxLjMgNjIxLjMgNTEuNUM2MjIgNTEuOSA2MjIuOSA1NC4xIDYyMy40IDU2LjVDNjIzLjYgNTcuNSA2MjQgNTguOSA2MjQuMyA1OS41QzYyNC42IDYwLjEgNjI1IDYxLjMgNjI1LjIgNjIuMkM2MjUuNCA2My4xIDYyNS44IDY0LjYgNjI2LjEgNjUuNkM2MjYuNCA2Ni42IDYyNy4xIDY4LjggNjI3LjYgNzAuNUM2MjguMSA3Mi4yIDYyOC45IDc0LjcgNjI5LjMgNzZDNjI5LjcgNzcuMyA2MzAuMiA3OS4yIDYzMC41IDgwLjFDNjMwLjggODEuMSA2MzEuNCA4My40IDYzMiA4NS4yQzYzMi42IDg3LjEgNjMzLjMgODkuOCA2MzMuNyA5MS4yQzYzNC45IDk1LjQgNjM1LjUgOTcuNSA2MzYuMiA5OS4yQzYzNi41IDEwMC4xIDYzNyAxMDEuOSA2MzcuMyAxMDMuMUM2MzcuNSAxMDQuMyA2MzcuOSAxMDUuNiA2MzguMSAxMDZDNjM4LjQgMTA2LjUgNjM4LjcgMTA3LjYgNjM4LjkgMTA4LjVDNjM5LjEgMTA5LjQgNjM5LjUgMTEwLjcgNjM5LjggMTExLjNDNjQwIDExMiA2NDAuNCAxMTMuMiA2NDAuNSAxMTRDNjQwLjcgMTE0LjkgNjQxIDExNi4xIDY0MS40IDExNi43QzY0MS43IDExNy40IDY0Mi4xIDExOC42IDY0Mi4zIDExOS41QzY0Mi40IDEyMC40IDY0Mi44IDEyMS43IDY0My4xIDEyMi41QzY0My40IDEyMy4zIDY0My44IDEyNC42IDY0NCAxMjUuNEM2NDQuMSAxMjYuMyA2NDQuNiAxMjcuNiA2NDQuOSAxMjguM0M2NDUuNSAxMjkuNyA2NDUuNyAxMzEuNyA2NDUuMiAxMzIuMkM2NDUgMTMyLjQgNjQyLjYgMTMyLjUgNjM2LjIgMTMyLjVDNjI4LjIgMTMyLjUgNjI3LjUgMTMyLjUgNjI3LjIgMTMyLjFDNjI2LjUgMTMxLjMgNjI1LjggMTI5LjUgNjI1LjMgMTI3QzYyNSAxMjUuNiA2MjQuNSAxMjQgNjI0LjMgMTIzLjNDNjI0IDEyMi43IDYyMy43IDEyMS42IDYyMy42IDEyMC45QzYyMy41IDEyMC4yIDYyMy4xIDExOC43IDYyMi44IDExNy42QzYyMi40IDExNi41IDYyMiAxMTUuMSA2MjEuOSAxMTQuNEM2MjEuOCAxMTMuOCA2MjEuNCAxMTIuNCA2MjEuMSAxMTEuNUM2MjAuOCAxMTAuNSA2MjAuNCAxMDguOSA2MjAuMiAxMDhDNjIwLjEgMTA3LjEgNjE5LjcgMTA1LjggNjE5LjQgMTA1LjFDNjE5LjEgMTA0LjQgNjE4LjcgMTAzLjEgNjE4LjUgMTAyLjFDNjE4LjQgMTAxLjIgNjE4IDk5LjcgNjE3LjYgOTguOEM2MTcuMyA5OCA2MTcgOTYuNyA2MTYuOSA5NkM2MTYuOCA5NS4yIDYxNi40IDkzLjkgNjE2LjEgOTNDNjE1LjggOTIuMSA2MTUuNCA5MC42IDYxNS4yIDg5LjZDNjE1LjEgODguNyA2MTQuNyA4Ny4zIDYxNC4zIDg2LjZDNjE0IDg2IDYxMy42IDg0LjcgNjEzLjUgODMuOEM2MTIuOCA3OS4zIDYxMS4xIDc3IDYxMC4yIDc5LjNDNjEwIDc5LjggNjA5LjYgODAuMyA2MDkuNCA4MC41QzYwOS4xIDgwLjcgNjA4LjcgODEuNCA2MDguNCA4Mi4xQzYwOC4xIDgyLjkgNjA3LjcgODMuNSA2MDcuNSA4My42QzYwNy40IDgzLjcgNjA2LjYgODQuOSA2MDUuOSA4Ni40QzYwNS4xIDg3LjggNjA0LjQgODkuMSA2MDQuMiA4OS4xQzYwNC4xIDg5LjIgNjAzLjcgODkuOCA2MDMuNSA5MC41QzYwMy4yIDkxLjEgNjAyLjggOTEuOCA2MDIuNSA5Mi4xQzYwMiA5Mi43IDYwMSA5NC40IDYwMC4xIDk2LjNDNTk5LjggOTYuOSA1OTkuNCA5Ny42IDU5OS4yIDk3LjZDNTk5LjEgOTcuNyA1OTguNyA5OC40IDU5OC40IDk5LjFDNTk4IDk5LjkgNTk3LjcgMTAwLjUgNTk3LjUgMTAwLjZDNTk3LjQgMTAwLjcgNTk2LjcgMTAxLjkgNTk2IDEwMy4yQzU5NC41IDEwNS45IDU5My4yIDEwOC4zIDU5Mi40IDEwOS40QzU5MS45IDExMC4xIDU4OS40IDExNC40IDU4OC4yIDExNi43QzU4Ny44IDExNy41IDU4Ny4zIDExOC40IDU4NyAxMTguN0M1ODYuOCAxMTkuMSA1ODYuNCAxMTkuOCA1ODYuMiAxMjAuM0M1ODUuNCAxMjEuOCA1ODMuNyAxMjMuNSA1ODIuOCAxMjMuN0M1ODIuNCAxMjMuOCA1NzkuMyAxMjMuOCA1NzYgMTIzLjhMNTcwIDEyMy42TDU2OS4yIDEyMi45QzU2OC44IDEyMi41IDU2OC4xIDEyMS41IDU2Ny43IDEyMC44QzU2Ny4zIDEyMCA1NjYuNyAxMTguOSA1NjYuMyAxMTguMkM1NjUuOSAxMTcuNiA1NjUuNCAxMTYuNyA1NjUuMSAxMTYuM0M1NjQuOCAxMTUuOCA1NjQuMyAxMTQuOSA1NjMuOSAxMTQuM0M1NjMuNCAxMTMuNiA1NjIuNiAxMTIuMyA1NjIgMTExLjJDNTYxLjQgMTEwLjEgNTYwLjYgMTA4LjcgNTYwLjIgMTA4QzU1OS4zIDEwNi42IDU1OC41IDEwNS40IDU1NyAxMDIuOEM1NTYuNCAxMDEuNyA1NTUuNSAxMDAuMyA1NTUuMSA5OS42QzU1NC42IDk4LjkgNTU0LjIgOTguMyA1NTQuMiA5OC4yQzU1NC4yIDk4LjEgNTUzLjkgOTcuNSA1NTMuNSA5Ni45QzU1My4xIDk2LjMgNTUyLjggOTUuNyA1NTIuOCA5NS42QzU1Mi44IDk1LjUgNTUyLjQgOTQuOSA1NTEuOSA5NC4yQzU1MS40IDkzLjUgNTUxIDkyLjggNTUxIDkyLjdDNTUxIDkyLjYgNTUwLjYgOTEuOSA1NTAuMSA5MS4yQzU0OS42IDkwLjUgNTQ5LjIgODkuOCA1NDkuMiA4OS43QzU0OS4yIDg5LjYgNTQ4LjkgODguOSA1NDguNCA4OC4zQzU0Ny41IDg2LjkgNTQ2LjggODUuOCA1NDYuMSA4NC41QzU0NS44IDg0IDU0NS4zIDgzLjIgNTQ0LjkgODIuNkM1NDQuNiA4Mi4xIDU0NC4yIDgxLjUgNTQ0LjIgODEuNEM1NDQuMiA4MS4yIDU0My4zIDc5LjggNTQyLjIgNzguNEw1NDEuOCA3Ny45TDU0MS4zIDc4LjVDNTQxIDc4LjggNTQwLjcgNzkuNCA1NDAuNiA4MEM1NDAuNSA4MC41IDU0MC4yIDgxLjMgNTQwIDgxLjhDNTM5LjcgODIuMyA1MzkuNCA4My42IDUzOS4yIDg0LjdDNTM5LjEgODUuNyA1MzguNyA4Ny4yIDUzOC4zIDg3LjhDNTM4IDg4LjUgNTM3LjYgODkuOSA1MzcuNSA5MC45QzUzNy4zIDkyIDUzNi45IDkzLjUgNTM2LjYgOTQuM0M1MzYuMyA5NS4xIDUzNS45IDk2LjQgNTM1LjggOTcuM0M1MzUuNiA5OC4yIDUzNS4zIDk5LjQgNTM1IDEwMC4xQzUzNC43IDEwMC43IDUzNC4zIDEwMi4yIDUzNC4xIDEwMy40QzUzMy45IDEwNC41IDUzMy42IDEwNiA1MzMuMyAxMDYuN0M1MzMgMTA3LjMgNTMyLjYgMTA4LjUgNTMyLjUgMTA5LjRDNTMyLjQgMTEwLjIgNTMyIDExMS42IDUzMS42IDExMi40QzUzMS4zIDExMy4zIDUzMC45IDExNC43IDUzMC44IDExNS42QzUzMC42IDExNi41IDUzMC4zIDExNy43IDUzMCAxMTguNEM1MjkuNyAxMTkgNTI5LjMgMTIwLjUgNTI5LjEgMTIxLjZDNTI4LjkgMTIyLjggNTI4LjUgMTI0LjMgNTI4LjIgMTI0LjlDNTI3LjkgMTI1LjUgNTI3LjYgMTI2LjggNTI3LjUgMTI3LjdDNTI3LjIgMTI5LjggNTI2LjcgMTMxLjMgNTI1LjkgMTMyQzUyNS40IDEzMi41IDUyNS4xIDEzMi41IDUxNy41IDEzMi42QzUxMy4xIDEzMi42IDUwOS40IDEzMi42IDUwOS4xIDEzMi41Wk03MjMuNSAxMzIuNUM3MjIuNCAxMzIuMiA3MjEuOSAxMzEuNyA3MjEuNSAxMzAuNEM3MjEuMyAxMjkuOSA3MjEgMTI5LjEgNzIwLjggMTI4LjhDNzIwLjUgMTI4LjQgNzIwLjIgMTI3LjcgNzIwIDEyNy4xQzcxOS44IDEyNi42IDcxOS40IDEyNS42IDcxOS4xIDEyNUM3MTguOCAxMjQuNCA3MTguNCAxMjMuMiA3MTguMiAxMjIuNUM3MTcuOSAxMjEuNyA3MTcuNiAxMjAuOSA3MTcuNCAxMjAuOEM3MTcuMiAxMjAuNiA3MTYuOCAxMTkuOSA3MTYuNiAxMTkuMkM3MTYuNCAxMTguNSA3MTYgMTE3LjMgNzE1LjYgMTE2LjZDNzE1LjMgMTE1LjkgNzE0LjggMTE0LjkgNzE0LjYgMTE0LjNDNzE0LjQgMTEzLjggNzEzLjkgMTEzIDcxMy41IDExMi42TDcxMi44IDExMkw2OTcuMyAxMTJDNjgzLjQgMTEyIDY4MS44IDExMi4xIDY4MS40IDExMi40QzY4MC44IDExMyA2NzkuNSAxMTUuMyA2NzkuNSAxMTUuOEM2NzkuNSAxMTYgNjc5LjEgMTE3IDY3OC42IDExNy45QzY3OC4xIDExOC44IDY3Ny44IDExOS43IDY3Ny44IDExOS44QzY3Ny44IDEyMCA2NzcuNCAxMjAuOSA2NzYuOSAxMjEuOUM2NzYuNCAxMjIuOCA2NzYgMTIzLjggNjc2IDEyNEM2NzYgMTI0LjIgNjc1LjcgMTI0LjkgNjc1LjQgMTI1LjVDNjc1IDEyNiA2NzQuNiAxMjcuMSA2NzQuNCAxMjcuOEM2NzQgMTI5LjIgNjcyLjYgMTMxLjcgNjcyIDEzMi4yQzY3MS42IDEzMi42IDY1NC42IDEzMi42IDY1NCAxMzIuM0M2NTMuNSAxMzEuOSA2NTMuOCAxMzAuMiA2NTQuOSAxMjguMkM2NTUuMyAxMjcuMiA2NTUuOCAxMjYuMiA2NTUuOCAxMjYuMUM2NTUuOCAxMjUuOSA2NTcuMiAxMjIuOCA2NTguMyAxMjAuN0M2NTguNyAxMTkuOSA2NTkgMTE5LjEgNjU5IDExOC45QzY1OSAxMTguOCA2NTkuNCAxMTcuOCA2NTkuOSAxMTYuOUM2NjAuNCAxMTUuOSA2NjAuNyAxMTUgNjYwLjcgMTE0LjlDNjYwLjcgMTE0LjggNjYxLjEgMTE0IDY2MS41IDExMy4yQzY2Mi43IDExMC42IDY2NS44IDEwMy45IDY2NS44IDEwMy43QzY2NS44IDEwMy42IDY2Ni4xIDEwMi42IDY2Ni42IDEwMS42QzY2Ny4xIDEwMC42IDY2Ny41IDk5LjYgNjY3LjUgOTkuNUM2NjcuNSA5OS4zIDY2OC42IDk2LjggNjcwLjEgOTMuNkM2NzAuNSA5Mi45IDY3MS4yIDkxLjMgNjcxLjggOTBDNjcyLjMgODguNyA2NzMuMiA4Ni44IDY3My42IDg1LjlDNjc0LjEgODQuOSA2NzQuNSA4NCA2NzQuNSA4My44QzY3NC41IDgzLjUgNjc0LjcgODMgNjc1IDgyLjVDNjc1LjMgODIgNjc1LjggODEgNjc2IDgwLjNDNjc2LjMgNzkuNiA2NzYuNyA3OC42IDY3NyA3OC4yQzY3Ny4yIDc3LjcgNjc3LjUgNzcgNjc3LjYgNzYuNkM2NzcuNyA3Ni4yIDY3OC4xIDc1LjQgNjc4LjQgNzVDNjc4LjcgNzQuNSA2NzkuMiA3My42IDY3OS40IDczQzY3OS41IDcyLjQgNjgwIDcxLjMgNjgwLjMgNzAuNkM2ODEuNiA2OC4yIDY4Mi44IDY1LjYgNjgyLjggNjUuMkM2ODIuOCA2NSA2ODMgNjQuNCA2ODMuNCA2My44QzY4My44IDYzLjMgNjg0LjIgNjIuNCA2ODQuNCA2MS43QzY4NC41IDYxLjEgNjg1IDYwLjEgNjg1LjMgNTkuNkM2ODUuNyA1OS4xIDY4NiA1OC41IDY4NiA1OC4yQzY4NiA1OCA2ODYuNCA1Ny4xIDY4Ni45IDU2LjFDNjg3LjQgNTUuMiA2ODcuNyA1NC4yIDY4Ny44IDU0QzY4Ny44IDUzLjMgNjg4LjcgNTIgNjg5LjYgNTEuNUM2OTAuMyA1MSA2OTAuOCA1MSA2OTcuMSA1MUM3MDQuOCA1MS4xIDcwNS42IDUxLjIgNzA2LjEgNTIuM0M3MDYuOSA1NC4yIDcwOC42IDU4IDcwOS4xIDU5QzcwOS40IDU5LjYgNzA5LjggNjAuNiA3MTAgNjEuMUM3MTAuMiA2MS42IDcxMC41IDYyLjQgNzEwLjggNjIuOUM3MTEgNjMuMyA3MTEuMyA2NC4xIDcxMS41IDY0LjZDNzExLjcgNjUuMiA3MTIuMSA2NiA3MTIuNCA2Ni41QzcxMi43IDY3IDcxMyA2Ny41IDcxMyA2Ny44QzcxMyA2OCA3MTMuNCA2OSA3MTMuOSA2OS45QzcxNC40IDcwLjkgNzE0LjcgNzEuOCA3MTQuNyA3MS45QzcxNC43IDcyLjEgNzE2IDc0LjcgNzE3LjQgNzcuNUM3MTcuOSA3OC40IDcxOC4yIDc5LjQgNzE4LjIgNzkuNkM3MTguMiA3OS44IDcxOC42IDgwLjUgNzE5IDgxLjNDNzE5LjQgODIgNzE5LjggODMuMSA3MjAgODMuNkM3MjAuMiA4NC4yIDcyMC41IDg0LjkgNzIwLjggODUuMkM3MjEgODUuNSA3MjEuNCA4Ni40IDcyMS42IDg3LjFDNzIxLjggODcuOCA3MjIuMiA4OC43IDcyMi41IDg5QzcyMi43IDg5LjQgNzIzLjEgOTAuMSA3MjMuMiA5MC42QzcyMy40IDkxLjIgNzIzLjkgOTIuMiA3MjQuMyA5M0M3MjQuNyA5My43IDcyNSA5NC41IDcyNSA5NC43QzcyNSA5NC44IDcyNS40IDk1LjcgNzI1LjkgOTYuNkM3MjYuNCA5Ny41IDcyNi44IDk4LjQgNzI2LjggOTguNkM3MjYuOCA5OC44IDcyNyA5OS40IDcyNy40IDk5LjlDNzI3LjggMTAwLjQgNzI4LjIgMTAxLjQgNzI4LjQgMTAyQzcyOC42IDEwMi43IDcyOC45IDEwMy41IDcyOS4yIDEwMy45QzcyOS41IDEwNC4zIDcyOS44IDEwNSA3MjkuOSAxMDUuNEM3MzAgMTA1LjggNzMwLjUgMTA2LjggNzMwLjkgMTA3LjdDNzMxLjQgMTA4LjYgNzMxLjggMTA5LjUgNzMxLjggMTA5LjdDNzMxLjggMTA5LjkgNzMyLjEgMTEwLjcgNzMyLjUgMTExLjVDNzMzLjMgMTEzIDczNC43IDExNiA3MzYgMTE5QzczNi40IDEyMCA3MzcuMSAxMjEuNSA3MzcuNSAxMjIuNEM3MzcuOSAxMjMuMiA3MzguMyAxMjQuMiA3MzguNCAxMjQuNUM3MzguNSAxMjQuOCA3MzguOCAxMjUuNiA3MzkuMSAxMjYuMkM3NDEuMSAxMzAgNzQxLjYgMTMxLjcgNzQwLjkgMTMyLjJDNzQwLjUgMTMyLjYgNzI1IDEzMi44IDcyMy41IDEzMi41Wk03NTEuNCAxMzEuOUw3NTAuOCAxMzEuM0w3NTAuOCA5MS42TDc1MC44IDUyTDc1MS40IDUxLjZDNzUyLjEgNTEuMiA3NTMuMyA1MS4xIDc3MC42IDUxLjFDNzkwLjEgNTEuMiA3OTMuNSA1MS4zIDc5Ni4yIDUyLjJDNzk3IDUyLjUgNzk4LjUgNTIuOSA3OTkuNSA1M0M4MDAuNSA1My4yIDgwMS45IDUzLjUgODAyLjUgNTMuOUM4MDMuMiA1NC4yIDgwNC4xIDU0LjUgODA0LjYgNTQuNkM4MDUuMSA1NC43IDgwNS44IDU1IDgwNi4xIDU1LjNDODA2LjQgNTUuNSA4MDcuMyA1NiA4MDguMSA1Ni4zQzgwOC45IDU2LjcgODA5LjUgNTcuMSA4MDkuNSA1Ny4yQzgwOS41IDU3LjQgODEwIDU3LjggODEwLjYgNTguMkM4MTkuOCA2My44IDgyMiA3OS4xIDgxNSA4OC45QzgxMy40IDkxLjIgODA5LjUgOTQuNiA4MDcuNiA5NS40QzgwNy4xIDk1LjYgODA2LjQgOTYgODA1LjkgOTYuM0M4MDUuNSA5Ni43IDgwNC42IDk3LjEgODA0IDk3LjJDODAyLjIgOTcuNyA3OTkuNiA5OSA3OTkuNiA5OS42Qzc5OS41IDEwMCA4MDAgMTAwLjggODAxIDEwMkM4MDEuOCAxMDMgODAyLjkgMTA0LjQgODAzLjQgMTA1LjFDODA0IDEwNS43IDgwNS40IDEwNy41IDgwNi42IDEwOC45QzgwOS4xIDExMS45IDgxMy42IDExNy40IDgxNC40IDExOC41QzgxNS41IDEyMCA4MTguMyAxMjMuNSA4MjIgMTI3LjlDODI0LjEgMTMwLjQgODI0LjUgMTMxIDgyNC40IDEzMS42TDgyNC40IDEzMi40TDgxNCAxMzIuNEw4MDMuNyAxMzIuNUw4MDIuOCAxMzEuNkM4MDIuNCAxMzEuMSA4MDEuNyAxMzAuMiA4MDEuMyAxMjkuNkM4MDAuOSAxMjkuMSA3OTkuNiAxMjcuNCA3OTguNCAxMjZDNzk3LjEgMTI0LjUgNzk1LjcgMTIyLjcgNzk1LjEgMTIxLjlDNzk0LjYgMTIxLjEgNzkzLjQgMTE5LjYgNzkyLjUgMTE4LjVDNzkxLjYgMTE3LjQgNzkwLjEgMTE1LjUgNzg5LjEgMTE0LjNDNzg4LjIgMTEzIDc4Ni44IDExMS4yIDc4NiAxMTAuM0M3ODUuMiAxMDkuMyA3ODQuMSAxMDcuOSA3ODMuNSAxMDcuMUM3ODIuOSAxMDYuMyA3ODIgMTA1LjIgNzgxLjUgMTA0LjZDNzgxIDEwNCA3ODAuMyAxMDMuMSA3NzkuOSAxMDIuNUM3NzkuNSAxMDEuOSA3NzguNyAxMDEgNzc4LjIgMTAwLjRDNzc3LjggOTkuOCA3NzYuOSA5OC43IDc3Ni40IDk4Qzc3NS44IDk3LjMgNzc0LjcgOTUuOSA3NzMuOSA5NUM3NzMuMSA5NCA3NzIuMyA5Mi44IDc3Mi4xIDkyLjRDNzcxLjcgOTEuMyA3NzAuNCA5MC42IDc2OS43IDkxQzc2OS4zIDkxLjIgNzY5LjMgOTIuNyA3NjkuMyAxMTEuNEM3NjkuMiAxMjkuNyA3NjkuMiAxMzEuNiA3NjguOCAxMzJDNzY4LjUgMTMyLjUgNzY3LjggMTMyLjUgNzYwLjIgMTMyLjVMNzUyIDEzMi41TDc1MS40IDEzMS45Wk03MDYuNCA5Ny4zQzcwNi42IDk3LjEgNzA2LjggOTYuNyA3MDYuOCA5Ni41QzcwNi44IDk2IDcwNS45IDkzLjYgNzA1LjQgOTIuNkM3MDUgOTEuOSA3MDQuMiA4OS44IDcwMy4xIDg3LjFDNzAyLjggODYuMiA3MDIuMiA4NC45IDcwMS45IDg0LjNDNzAxLjUgODMuNiA3MDEuMiA4Mi45IDcwMS4yIDgyLjdDNzAxLjIgODIuNSA3MDAuOSA4MS43IDcwMC41IDgwLjlDNzAwLjEgODAgNjk5LjYgNzguNyA2OTkuNCA3Ny45QzY5OC42IDc1LjIgNjk2LjggNzQuMiA2OTYuNCA3Ni4yQzY5Ni4zIDc2LjYgNjk1LjkgNzcuNSA2OTUuNSA3OC40QzY5NC43IDgwIDY5My43IDgyLjMgNjkyLjkgODQuNkM2OTIuNiA4NS41IDY5Mi4xIDg2LjQgNjkxLjkgODYuOEM2OTEuNiA4Ny4yIDY5MS4zIDg4IDY5MS4yIDg4LjZDNjkxLjEgODkuMSA2OTAuNyA5MCA2OTAuNCA5MC41QzY5MC4xIDkxIDY4OS43IDkxLjkgNjg5LjUgOTIuNUM2ODkuMyA5My4xIDY4OC45IDk0LjEgNjg4LjYgOTQuNkM2ODcuOSA5NS44IDY4Ny44IDk2LjkgNjg4LjQgOTcuNUM2ODguOSA5OC4xIDcwNiA5OCA3MDYuNCA5Ny4zWk0zODQuMSA5Ny4yQzM4NC42IDk2LjggMzg0LjYgOTYuNyAzODQgOTUuMUMzODMuNyA5NC4xIDM4My4yIDkzLjEgMzgzIDkyLjdDMzgyLjcgOTIuNCAzODIuNCA5MS42IDM4Mi4zIDkxQzM4Mi4xIDkwLjQgMzgxLjcgODkuNCAzODEuNCA4OC45QzM4MS4xIDg4LjMgMzgwLjcgODcuNCAzODAuNSA4Ni44QzM4MC4zIDg2LjIgMzc5LjkgODUuMyAzNzkuNiA4NC44QzM3OS4zIDg0LjMgMzc5IDgzLjUgMzc4LjkgODMuMUMzNzguOCA4Mi43IDM3OC40IDgxLjggMzc4IDgxQzM3Ny42IDgwLjIgMzc3LjIgNzkuMSAzNzcgNzguNEMzNzYuOSA3Ny43IDM3Ni40IDc2LjcgMzc2IDc2LjFDMzc0LjkgNzQuNSAzNzQuMyA3NC43IDM3My42IDc2LjVDMzczLjMgNzcuMyAzNzMgNzguMSAzNzIuOCA3OC41QzM3Mi42IDc4LjggMzcyLjMgNzkuNiAzNzIuMSA4MC4zQzM3MS45IDgxIDM3MS40IDgyIDM3MS4xIDgyLjdDMzcwLjggODMuMyAzNzAuNSA4NCAzNzAuNSA4NC4yQzM3MC41IDg0LjQgMzcwLjEgODUuMiAzNjkuNyA4NkMzNjkuMyA4Ni44IDM2OC44IDg3LjkgMzY4LjYgODguNkMzNjguNCA4OS4zIDM2OC4xIDkwLjEgMzY3LjkgOTAuNEMzNjcuNyA5MC43IDM2Ny40IDkxLjUgMzY3LjEgOTIuMkMzNjYuOSA5MyAzNjYuNCA5NC4xIDM2Ni4xIDk0LjZDMzY1LjQgOTUuOCAzNjUuMyA5Ni44IDM2NS45IDk3LjRDMzY2LjIgOTcuNyAzNjcuNCA5Ny44IDM3NSA5Ny44QzM4My40IDk3LjggMzgzLjcgOTcuNyAzODQuMSA5Ny4yWk00NTguOSA4N0M0NjMuNiA4Ni44IDQ2NC4zIDg2LjcgNDY1LjggODYuMkM0NjYuNiA4NS44IDQ2Ny44IDg1LjUgNDY4LjQgODUuNEM0NjkgODUuMyA0NzAuMSA4NC44IDQ3MC45IDg0LjJDNDcxLjcgODMuNyA0NzIuNCA4My4yIDQ3Mi41IDgzLjJDNDcyLjYgODMuMiA0NzMuMiA4Mi42IDQ3My44IDgxLjlDNDc1LjcgNzkuNCA0NzYuMyA3NS4xIDQ3NS4zIDcyLjFDNDczLjQgNjYuOCA0NjcuNiA2NSA0NTIuNSA2NUM0NDYuNSA2NSA0NDYgNjUgNDQ1LjUgNjUuNUw0NDQuOSA2Nkw0NDQuOCA3NS45QzQ0NC43IDg2LjggNDQ0LjcgODYuOSA0NDYuMiA4Ny4xQzQ0Ny40IDg3LjMgNDUzLjQgODcuMiA0NTguOSA4N1pNNzgzLjQgODdDNzg3LjQgODYuOSA3ODguOSA4Ni43IDc4OS42IDg2LjRDNzkwLjIgODYuMiA3OTEuNCA4NS44IDc5Mi4zIDg1LjVDNzk0LjMgODUgNzk1LjkgODQgNzk3LjYgODIuNEM3OTguOCA4MS4zIDc5OSA4MC45IDc5OS43IDc4LjZDODAwLjcgNzUuNiA4MDAuNyA3NC45IDc5OS44IDcyLjVDNzk3LjggNjYuOCA3OTIuNSA2NSA3NzcuMyA2NUM3NzAuNyA2NSA3NzAgNjUuMSA3NjkuNSA2Ni4xQzc2OS4yIDY2LjkgNzY5LjIgODUuNiA3NjkuNSA4Ni4zQzc3MCA4Ny4zIDc3Mi45IDg3LjQgNzgzLjQgODdaTTgzMyA1MUw4NTIgNTFMODUyIDg2LjFMODgzLjUgNTFMOTA3IDUxTDg2OC41IDkxLjVMOTEyLjEgMTMzTDg4Ny41IDEzM0w4NTIgOTcuNUw4NTIgMTMzTDgzMyAxMzNaIi8+PC9zdmc+';
+const PRT_QR = (function(){
+  var ECC = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  var BLK = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  function rawMods(v){ var r = (16 * v + 128) * v + 64; if(v >= 2){ var na = Math.floor(v / 7) + 2; r -= (25 * na - 10) * na - 55; if(v >= 7) r -= 36; } return r; }
+  function dataCw(v){ return Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v]; }
+  function mul(x, y){ var z = 0; for(var i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; }
+  function divisor(deg){ var r = [], i, j, root = 1; for(i = 0; i < deg - 1; i++) r.push(0); r.push(1);
+    for(i = 0; i < deg; i++){ for(j = 0; j < r.length; j++){ r[j] = mul(r[j], root); if(j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function remainder(data, dv){ var r = dv.map(function(){ return 0; }); data.forEach(function(b){ var f = b ^ r.shift(); r.push(0); dv.forEach(function(c, i){ r[i] ^= mul(c, f); }); }); return r; }
+  function bit(x, i){ return ((x >>> i) & 1) !== 0; }
+  function make(text){
+    var u = unescape(encodeURIComponent(String(text))), bytes = [], i, v = 0;
+    for(i = 0; i < u.length; i++) bytes.push(u.charCodeAt(i) & 0xFF);
+    for(var t = 1; t <= 40; t++){ if(4 + (t <= 9 ? 8 : 16) + bytes.length * 8 <= dataCw(t) * 8){ v = t; break; } }
+    if(!v) return null;
+    var bb = [], cap = dataCw(v) * 8;
+    function app(val, n){ for(var k = n - 1; k >= 0; k--) bb.push((val >>> k) & 1); }
+    app(4, 4); app(bytes.length, v <= 9 ? 8 : 16); bytes.forEach(function(b){ app(b, 8); });
+    app(0, Math.min(4, cap - bb.length)); app(0, (8 - bb.length % 8) % 8);
+    for(var pad = 0xEC; bb.length < cap; pad ^= 0xEC ^ 0x11) app(pad, 8);
+    var dat = []; for(i = 0; i < bb.length; i += 8){ var by = 0; for(var k = 0; k < 8; k++) by = (by << 1) | bb[i + k]; dat.push(by); }
+    /* แบ่งบล็อก + Reed–Solomon + สลับลำดับ */
+    var nb = BLK[v], el = ECC[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, sLen = Math.floor(raw / nb), dv = divisor(el), blocks = [], kk = 0;
+    for(i = 0; i < nb; i++){ var d0 = dat.slice(kk, kk + sLen - el + (i < nShort ? 0 : 1)); kk += d0.length; var ec = remainder(d0, dv); if(i < nShort) d0.push(0); blocks.push(d0.concat(ec)); }
+    var cw = []; for(i = 0; i < blocks[0].length; i++) blocks.forEach(function(b, j){ if(i !== sLen - el || j >= nShort) cw.push(b[i]); });
+    /* วาดโมดูล */
+    var n = v * 4 + 17, M = [], F = [], y, x;
+    for(y = 0; y < n; y++){ M.push([]); F.push([]); for(x = 0; x < n; x++){ M[y].push(false); F[y].push(false); } }
+    function fn(x, y, d){ M[y][x] = d; F[y][x] = true; }
+    for(i = 0; i < n; i++){ fn(6, i, i % 2 === 0); fn(i, 6, i % 2 === 0); }
+    function finder(cx, cy){ for(var dy = -4; dy <= 4; dy++) for(var dx = -4; dx <= 4; dx++){ var dd = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx + dx, yy = cy + dy; if(xx >= 0 && xx < n && yy >= 0 && yy < n) fn(xx, yy, dd !== 2 && dd !== 4); } }
+    finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+    var ap = []; if(v > 1){ var na = Math.floor(v / 7) + 2, st = Math.floor((v * 8 + na * 3 + 5) / (na * 4 - 4)) * 2; ap = [6]; for(var ps = n - 7; ap.length < na; ps -= st) ap.splice(1, 0, ps); }
+    for(i = 0; i < ap.length; i++) for(var j = 0; j < ap.length; j++){
+      if((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
+      for(var ay = -2; ay <= 2; ay++) for(var ax = -2; ax <= 2; ax++) fn(ap[i] + ax, ap[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+    }
+    function fmt(mask){ var dd = (0 << 3) | mask, rm = dd; for(var q = 0; q < 10; q++) rm = (rm << 1) ^ ((rm >>> 9) * 0x537); var b = ((dd << 10) | rm) ^ 0x5412;   /* ECC M = 00 */
+      for(q = 0; q <= 5; q++) fn(8, q, bit(b, q)); fn(8, 7, bit(b, 6)); fn(8, 8, bit(b, 7)); fn(7, 8, bit(b, 8)); for(q = 9; q < 15; q++) fn(14 - q, 8, bit(b, q));
+      for(q = 0; q < 8; q++) fn(n - 1 - q, 8, bit(b, q)); for(q = 8; q < 15; q++) fn(8, n - 15 + q, bit(b, q)); fn(8, n - 8, true); }
+    fmt(0);
+    if(v >= 7){ var rv = v; for(i = 0; i < 12; i++) rv = (rv << 1) ^ ((rv >>> 11) * 0x1F25); var vb = (v << 12) | rv;
+      for(i = 0; i < 18; i++){ var c = bit(vb, i), a = n - 11 + i % 3, b2 = Math.floor(i / 3); fn(a, b2, c); fn(b2, a, c); } }
+    var bi = 0;
+    for(var right = n - 1; right >= 1; right -= 2){ if(right === 6) right = 5;
+      for(var vert = 0; vert < n; vert++) for(var jj = 0; jj < 2; jj++){ x = right - jj; var up = ((right + 1) & 2) === 0; y = up ? n - 1 - vert : vert;
+        if(!F[y][x] && bi < cw.length * 8){ M[y][x] = bit(cw[bi >>> 3], 7 - (bi & 7)); bi++; } } }
+    function mask(m){ for(var yy = 0; yy < n; yy++) for(var xx = 0; xx < n; xx++){ var iv;
+      switch(m){ case 0: iv = (xx + yy) % 2 === 0; break; case 1: iv = yy % 2 === 0; break; case 2: iv = xx % 3 === 0; break; case 3: iv = (xx + yy) % 3 === 0; break;
+        case 4: iv = (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0; break; case 5: iv = xx * yy % 2 + xx * yy % 3 === 0; break;
+        case 6: iv = (xx * yy % 2 + xx * yy % 3) % 2 === 0; break; default: iv = ((xx + yy) % 2 + xx * yy % 3) % 2 === 0; }
+      if(!F[yy][xx] && iv) M[yy][xx] = !M[yy][xx]; } }
+    function hist(len, h){ if(h[0] === 0) len += n; h.pop(); h.unshift(len); }
+    function cnt(h){ var a = h[1], core = a > 0 && h[2] === a && h[3] === a * 3 && h[4] === a && h[5] === a; return (core && h[0] >= a * 4 && h[6] >= a ? 1 : 0) + (core && h[6] >= a * 4 && h[0] >= a ? 1 : 0); }
+    function term(col, len, h){ if(col){ hist(len, h); len = 0; } len += n; hist(len, h); return cnt(h); }
+    function score(){ var r = 0, yy, xx, dark = 0;
+      for(var pass = 0; pass < 2; pass++) for(yy = 0; yy < n; yy++){ var rc = false, rl = 0, h = [0, 0, 0, 0, 0, 0, 0];
+        for(xx = 0; xx < n; xx++){ var cl = pass ? M[xx][yy] : M[yy][xx];
+          if(cl === rc){ rl++; if(rl === 5) r += 3; else if(rl > 5) r++; } else { hist(rl, h); if(!rc) r += cnt(h) * 40; rc = cl; rl = 1; } }
+        r += term(rc, rl, h) * 40; }
+      for(yy = 0; yy < n - 1; yy++) for(xx = 0; xx < n - 1; xx++){ var c0 = M[yy][xx]; if(c0 === M[yy][xx + 1] && c0 === M[yy + 1][xx] && c0 === M[yy + 1][xx + 1]) r += 3; }
+      for(yy = 0; yy < n; yy++) for(xx = 0; xx < n; xx++) if(M[yy][xx]) dark++;
+      return r + (Math.ceil(Math.abs(dark * 20 - n * n * 10) / (n * n)) - 1) * 10; }
+    var best = 0, bs = Infinity;
+    for(i = 0; i < 8; i++){ mask(i); fmt(i); var sc = score(); if(sc < bs){ bs = sc; best = i; } mask(i); }
+    mask(best); fmt(best);
+    return { n:n, v:v, m:M };
+  }
+  /* SVG (ขอบขาว 4 โมดูล · ขนาดตามหน่วยที่ส่งมา เช่น 22mm) */
+  function svg(text, size, quiet){   /* v308: quiet = ขอบขาว (โมดูล) · ค่าเดิม 4 */
+    var q = make(text); if(!q) return '';
+    var z = quiet == null ? 4 : Math.max(1, quiet | 0), n = q.n, N = n + z * 2, d = '';
+    for(var y = 0; y < n; y++){ var x = 0; while(x < n){ if(q.m[y][x]){ var s0 = x; while(x < n && q.m[y][x]) x++; d += 'M' + (s0 + z) + ' ' + (y + z) + 'h' + (x - s0) + 'v1h-' + (x - s0) + 'z'; } else x++; } }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + N + ' ' + N + '" width="' + (size || '22mm') + '" height="' + (size || '22mm') + '" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="' + N + '" height="' + N + '" fill="#fff"/><path d="' + d + '" fill="#000"/><\/svg>';
+  }
+  return { make:make, svg:svg };
+})();
+const PRT_BRAND = '<img class="logo std" src="' + PRT_LOGO + '" alt="STARMARK">';
+function prtD(v) {
+  if (!v) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  if (m) return m[3] + '/' + m[2] + '/' + (+m[1] > 2400 ? +m[1] - 543 : +m[1]);
+  const d = new Date(v); if (isNaN(d)) return '';
+  return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
 }
+function prtDT(v) { const d = new Date(v); return !v || isNaN(d) ? '' : prtD(d) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function prtQ(v) { return String(Math.round((+v || 0) * 100) / 100); }
+function prtSnCode(u) { const m = /^https:\/\/([A-Za-z0-9.-]{3,120})((?:\/[A-Za-z0-9._-]{1,80}){0,8}\/?)\?view=([A-Za-z0-9_-]{4,40})$/.exec(String(u || '')); return m && /\./.test(m[1]) ? m[1] + m[2].replace(/\//g, '~') + '/' + m[3] : ''; }
+function prtQrUrl(k, ref, sn) { const c = prtSnCode(sn); return PRT_SPN + '#/qr/' + k + '/' + encodeURIComponent(String(ref)) + (c ? '/' + c : ''); }   /* หน้าเลือก 📋 เปิดใน PSN / 📐 ดูแบบผลิต (เหมือน QR ของ Production) */
+function prtQr(url) {
+  if (!url) return ''; let g = ''; try { g = PRT_QR.svg(url, url.length > 100 ? '20mm' : '18mm', 2); } catch (e) { g = ''; }
+  const L = (t) => '<div style="font-size:8px;font-weight:700;color:#334155;line-height:1.1;white-space:nowrap">' + t + '</div>';
+  return g ? '<div class="qr7" style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;break-inside:avoid">' + g + L('สแกน: เปิด PSN') + L('หรือ ดูแบบผลิต') + '</div>' : '';
+}
+function prtRt(inner, url) { const q = prtQr(url); return q ? '<div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:10px"><div>' + inner + '</div>' + q + '</div>' : inner; }
+const PRT_STL = { done: 'เสร็จ', doing: 'กำลังทำ', got: 'รับงานแล้ว' };
+function prtSt(st, h) {   /* ช่องสถานะ: ☐ ไว้ติ๊กด้วยปากกา · ☑ เขียว = เสร็จในแอปแล้ว */
+  return '<td class="stc' + (st === 'done' ? ' dn' : '') + '"><span class="ck' + (st === 'done' ? ' on' : '') + '"></span>' + (PRT_STL[st] ? '<span class="stt">' + PRT_STL[st] + '</span>' : '') +
+    (h ? '<span class="sth">⏸ ' + esc(PRD_HOLD_S[h.r] || PRD_HOLD_R[h.r] || 'ติด / รอ') + (h.mat ? ' · ' + esc(h.mat) : '') + '</span>' : '') + '</td>';
+}
+function prtSum(items) {
+  const c = { n: 0, done: 0, doing: 0, got: 0, sent: 0 }; (items || []).forEach((x) => { c.n++; c[c[x.st] != null && x.st !== 'n' ? x.st : 'sent']++; });
+  return c.n ? '<span><b>สถานะตอนพิมพ์</b> เสร็จ ' + c.done + '/' + c.n + (c.doing ? ' · กำลังทำ ' + c.doing : '') + (c.got ? ' · รับงานแล้ว ' + c.got : '') + (c.sent ? ' · ยังไม่รับ ' + c.sent : '') + '</span>' : '';
+}
+/* CSS = ของ Production (PCSS ใบสั่งตัด / สั่งทำ + lmPrintCSS + PRN_CSS + WD300_CSS) + ช่องสถานะ / แถบปุ่มพิมพ์ */
+const PRT_CSS = '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box}body{margin:0;font-family:Sarabun,Tahoma,"Leelawadee UI",sans-serif;color:#111;font-size:11.5px;background:#fff}' +
+  '.pg{padding:8mm 9mm;max-width:210mm;margin:0 auto;position:relative}table{border-collapse:collapse;width:100%}thead{display:table-header-group}tr{page-break-inside:avoid}' +
+  '.logo{max-height:52px;max-width:220px}.logo.std{display:inline-block;height:44px;width:auto;max-height:none;max-width:none;vertical-align:top;margin-bottom:-6px}' +
+  'h1{font:400 26px/1.1 Arial,sans-serif;margin:0}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}' +
+  '.lot .oidn{font-size:10.5px;color:#666;font-weight:400;margin-left:4px}' +
+  '.lot{font-size:16px;margin:8px 0 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.lot span{color:#555;font-size:12.5px}.lot b{font:700 19px/1.1 Arial,sans-serif;letter-spacing:.3px;overflow-wrap:anywhere}' +
+  '.rt{text-align:right;font-size:11.5px;line-height:1.6}' +
+  '.info{display:flex;flex-wrap:wrap;gap:4px 22px;margin:10px 0 4px;padding:6px 10px;border:1px solid #c7d0e4;border-radius:4px;font-size:11.5px;background:#f6f8fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}.info b{font-weight:700}' +
+  'h2{font:400 17px/1.2 Arial,sans-serif;margin:16px 0 6px;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}h2 span{white-space:nowrap}h2 small{font:400 11px/1.35 Sarabun,Tahoma,sans-serif;color:#555}' +
+  'table.t th{background:#4f6aa5;color:#fff;text-align:left;font-size:11px;padding:5px 6px;border:1px solid #c7d0e4;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+  'table.t td{padding:4px 6px;border-bottom:1px solid #c7d0e4;border-left:1px solid #e3e8f2;vertical-align:top;font-size:11px}' +
+  'table.t td.c{font-family:Menlo,Consolas,monospace;font-size:10.5px;word-break:break-all}.n{text-align:right;white-space:nowrap}' +
+  'table.t tr.band td{background:#e8edf8;border-top:1.5px solid #4f6aa5;font-weight:700;padding:5px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}table.t tr.band td .c{font-family:Menlo,Consolas,monospace;font-size:11px}' +
+  'table.t tr.tot td{border-top:1.5px solid #4f6aa5;font-weight:700;background:#f6f8fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+  '.sm{font-size:10px;color:#555}.ck{display:inline-block;width:11px;height:11px;border:1.2px solid #333;border-radius:2px;vertical-align:-1px}' +
+  '.signs{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:12px;break-inside:avoid}.signs>div{flex:1;text-align:center}.signs .dots{border-bottom:1px dotted #333;height:22px;margin:0 14px 4px}' +
+  '.foot{margin-top:10px;font-size:9.5px;color:#666;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ddd;padding-top:4px}' +
+  '.depb{display:inline-block;margin:4px 0 2px;padding:3px 12px;border:2px solid #111;border-radius:6px;font-size:17px;font-weight:800}' +
+  '.dueb{display:inline-block;margin:4px 0 2px 8px;padding:3px 12px;border:2.5px solid #b91c1c;border-radius:6px;font-size:17px;font-weight:800;color:#b91c1c;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dueb span{font-size:12px;font-weight:700;margin-right:6px}' +
+  '.wdt{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;font-size:9.5px;font-weight:700;vertical-align:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wdt.bar{background:#dbe6fb;color:#1e40af}.wdt.raw{background:#dcf3e4;color:#166534}.wdn{color:#334155}' +
+  'tr.cbr>td{border-top:0;padding:2px 8px 12px 6px;background:#fff}.cb{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cbh{font-size:13.5px;font-weight:700;color:#1e3a8a;margin:4px 0 3px}.cbh.p{color:#065f46;margin-top:10px}.cbh span{font-weight:400;color:#475569;font-size:11.5px;margin-left:4px}' +
+  'table.t table.cu{border-collapse:collapse;width:auto;min-width:64%;margin:0 0 2px}table.t table.cu tr td{font-size:13px;padding:3px 12px 3px 6px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;font-weight:400;vertical-align:middle;white-space:nowrap}table.t table.cu tr td b{font-size:15px}table.t table.cu tr td.cc{white-space:normal;font-weight:600;word-break:break-all}table.t table.cu tr td.cq{text-align:right}' +
+  '.sw{display:inline-block;width:15px;height:15px;border:2px solid;border-radius:3px;vertical-align:-3px;margin-right:7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.sm .sw{width:13px;height:13px;margin-right:5px}' +
+  '.cpr{display:flex;align-items:center;gap:10px;margin:5px 0;break-inside:avoid;page-break-inside:avoid}.cpn{flex:0 0 62px;text-align:right;font-size:13px;white-space:nowrap}.cpn b{font-size:18px}' +
+  '.cpb{flex:1 1 auto;display:flex;height:28px;border:2px solid #1f2937;border-radius:3px;overflow:hidden;background:#fff;min-width:0}.cpb .sg{flex:none;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;border-right:2px solid #1f2937;overflow:hidden;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+  '.cpb .lf{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-size:11px;color:#334155;white-space:nowrap;background:repeating-linear-gradient(135deg,#f8fafc 0 5px,#cbd5e1 5px 6px);-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+  '.cpt{flex:0 0 150px;font-size:12px;color:#1f2937;line-height:1.3}.cpt b{font-weight:700}.cpk{flex:0 0 auto;max-width:120px;line-height:1.1}.cpk .ck{margin:1px}' +
+  '.lmp .lot b{font-size:20px}.lmp .rt .no{font:700 13.5px/1.4 Menlo,Consolas,monospace;margin-top:6px}' +
+  '.lmp .rt .due{display:inline-block;margin:4px 0 2px;padding:2px 9px 3px;border:2px solid #111;border-radius:5px;background:#fff3bf;-webkit-print-color-adjust:exact;print-color-adjust:exact;font:700 13px/1.25 Sarabun,Tahoma,sans-serif;color:#111}' +
+  '.lmp .rt .due b{font:700 18px/1.15 Arial,sans-serif;letter-spacing:.3px;margin-left:4px}.lmp .pool{font:400 16px/1.3 Arial,sans-serif;margin-top:6px}.lmp .pool b{font-weight:700}.lmp .proj{text-align:center;font-size:13px;margin:12px 0 4px;padding:4px 10px}' +
+  '.lmp .via{color:#666;font-size:9.5px}.lmp .nob{color:#9a3412;font-style:italic}.note{margin-top:10px;font-size:11px}' +
+  '.lmp .signs .dt{margin-top:5px;font-size:10.5px;color:#333}' +
+  /* PSN: ช่องสถานะ + แถบปุ่มพิมพ์ (ไม่พิมพ์ · ชื่อ ptbar — .bar ชนกับป้าย “เส้นยาว” .wdt.bar) */
+  'td.stc{white-space:nowrap;font-size:10.5px;line-height:1.35}td.stc .ck{width:13px;height:13px;margin-right:4px;vertical-align:-2px}td.stc .stt{font-weight:700;color:#1e3a8a}td.stc.dn .stt{color:#15803d}' +
+  '.ck.on{background:#16a34a;border-color:#16a34a;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ck.on:after{content:"✓";position:absolute;inset:-2px 0 0 1px;color:#fff;font-size:10px;font-weight:900;line-height:1}' +
+  'td.stc .sth{display:block;white-space:normal;color:#92400e;font-weight:700;font-size:10px}' +
+  '.ptbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#EFF6FF;border-bottom:1px solid #BFDBFE;font-size:12.5px;color:#334155}.ptbar button{font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #2563EB;background:#2563EB;color:#fff;cursor:pointer}' +
+  '.pst{text-align:right;font-size:8.5px;color:#94a3b8;margin:-4px 0 2px;line-height:1.2}.void{position:absolute;top:38%;left:0;right:0;text-align:center;font:900 80px/1 Arial,sans-serif;color:rgba(220,38,38,.18);transform:rotate(-18deg);pointer-events:none}' +
+  '@media print{.ptbar{display:none}.pg{padding:0}}' +
+  '@media screen and (max-width:640px){.pg{padding:10px 8px}.top{flex-wrap:wrap}.rt{text-align:left}h1{font-size:22px}.cpt{flex-basis:110px}.cpk{max-width:80px}' +
+  '.pg{overflow-x:auto}table.t th,table.t td{padding:3px 4px;font-size:10.5px}table.t th{white-space:normal}td.stc{white-space:normal}table.t td.c{font-size:9.5px}.n{white-space:normal}table.t table.cu{min-width:0}table.t table.cu tr td{padding:3px 6px 3px 2px;font-size:12px}}';   /* มือถือ: ตารางไม่ล้นจอ (พิมพ์ A4 เหมือนเดิม) */
+function prtPage(title, body, foot) {
+  /* แท็กหัว / ท้ายเขียนแยก (<\/…) — ไฟล์นี้ฝังอยู่ในหน้าอื่น ห้ามมีข้อความปิดแท็กหน้าเว็บตรง ๆ */
+  return '<!DOCTYPE html><ht' + 'ml lang="th"><he' + 'ad><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '<\/title><style>' + PRT_CSS + '<\/style><\/he' + 'ad><bo' + 'dy>' +
+    '<div class="ptbar"><button type="button" onclick="window.print()">🖨 พิมพ์</button><span>สำเนาจาก Starmark PSN · แบบเดียวกับเอกสาร Production · A4 แนวตั้ง · ช่องสถานะ = สถานะในแอปตอนพิมพ์ (☑ เขียว = เสร็จแล้ว · ☐ ไว้ติ๊กด้วยปากกา)</span></div>' +
+    '<div class="pg"><div class="pst">พิมพ์จาก Starmark PSN เมื่อ ' + esc(prtDT(Date.now())) + '</div>' + body + '<div class="foot"><span>' + foot + '</span><span>Starmark PSN</span></div></div><\/bo' + 'dy><\/ht' + 'ml>';
+}
+/* ---------- ใบปิดผิว = รายการไม้ปิดผิว (ส่วนที่ 1 ไม้ · 2 แตก BOM · 3 รวมวัสดุ) ---------- */
+function prtLm(D, d) {
+  const o = D.order, oid = o.oid, E = esc, h = d.head || {}, L = d.lines || [], W = prdWork('lm', d.id, D), HM = prdHoldMap(D, 'lm', d.id), b = prdBrief(oid) || {};
+  const all1 = W && W.items.length === 1 && W.items[0].key === '__all', stOf = (i) => (W ? (all1 ? W.items[0] : W.items[i]) : null) || null;
+  const lot = o.lot || h.lot || oid, iid = o.iid || '', mu = (+d.orders || 1) > 1, due = (W && W.due) || h.due || '';
+  let sheets = 0; L.forEach((l) => { sheets += +l.qty || 0; });
+  const qr = mu ? '' : prtQr(prtQrUrl('lm', oid + '|' + d.no, o.snUrl || b.snUrl));
+  let H = '<div class="lmp"><div class="top"><div><h1>รายการไม้ปิดผิว</h1><div class="lot"><span>LOT :</span><b>' + E(lot) + '</b></div></div>' +
+    '<div class="rt">' + (qr ? '<div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:10px"><div>' : '') + PRT_BRAND + '<div class="no">' + E(d.no) + '</div><div>วันที่ออกเอกสาร ' + E(prtD(d.issuedAt)) + '</div>' +
+      (due ? '<div class="due">วันกำหนดเสร็จ(ปิดผิว) <b>' + E(prtD(due)) + '</b></div>' : '') + (h.prodPool ? '<div class="pool">Prod Pool <b>' + E(h.prodPool) + '</b></div>' : '') + (qr ? '</div>' + qr + '</div>' : '') + '</div></div>' +
+    (h.detail ? '<div class="proj">' + E(h.detail) + '</div>' : '') +
+    '<div class="info"><span><b>Order</b> ' + E(oid) + (mu ? ' (ใบรวม ' + d.orders + ' Order)' : '') + '</span>' + (iid ? '<span><b>Item Id</b> ' + E(iid) + '</span>' : '') + '<span><b>ไม้ปิดผิว</b> ' + L.length + ' รายการ · ' + prtQ(sheets) + ' แผ่น</span>' + (h.pdPool ? '<span><b>PD Pool</b> ' + E(h.pdPool) + '</span>' : '') + prtSum(W ? W.items : []) + '</div>';
+  H += '<h2>ส่วนที่ 1 · ไม้ปิดผิว <small>รหัสไม้ที่ต้องปิดผิว · จำนวนแผ่น</small></h2><table class="t"><thead><tr><th style="width:5%" class="n">#</th><th style="width:24%">รหัสไม้ปิดผิว</th><th>รายละเอียด</th><th style="width:8%" class="n">จำนวน</th><th style="width:6%">หน่วย</th><th style="width:8%">PD Pool</th><th style="width:13%">สถานะ</th></tr></thead><tbody>' +
+    L.map((l, i) => { const x = stOf(i); return '<tr><td class="n">' + (i + 1) + '</td><td class="c">' + E(l.code) + '</td><td>' + E(l.name || '') + (l.bom && l.bom.length ? '' : ' <span class="nob">(ไม่มี BOM)</span>') + (l.loc ? '<div class="sm">ที่เก็บ: ' + E(l.loc) + '</div>' : '') + '</td><td class="n">' + prtQ(l.qty) + '</td><td>' + E(l.unit || 'แผ่น') + '</td><td>' + E(l.pool || h.pdPool || '') + '</td>' + prtSt(x ? x.st : 'sent', x ? HM[x.key] : null) + '</tr>'; }).join('') +
+    '<tr class="tot"><td></td><td colspan="2">รวม ' + L.length + ' รายการ</td><td class="n">' + prtQ(sheets) + '</td><td>แผ่น</td><td></td><td></td></tr></tbody></table>';
+  if (L.some((l) => l.bom && l.bom.length)) {
+    H += '<h2>ส่วนที่ 2 · แตก BOM <small>วัสดุของไม้แต่ละรายการ (จาก BOM) · รวม = ต่อ 1 แผ่น × จำนวนแผ่น</small></h2><table class="t"><thead><tr><th style="width:28%">รหัสวัสดุ</th><th>รายละเอียด</th><th style="width:10%" class="n">ต่อ 1 แผ่น</th><th style="width:9%" class="n">รวม</th><th style="width:7%">หน่วย</th></tr></thead><tbody>';
+    L.forEach((l, i) => { const q = +l.qty || 0;
+      H += '<tr class="band"><td colspan="5">' + (i + 1) + '. <span class="c">' + E(l.code) + '</span> × ' + prtQ(q) + ' ' + E(l.unit || 'แผ่น') + (l.name ? ' — <span style="font-weight:400">' + E(l.name) + '</span>' : '') + '</td></tr>';
+      H += l.bom && l.bom.length ? l.bom.map((m) => '<tr><td class="c">' + E(m.code) + '</td><td>' + E(m.name || '') + '</td><td class="n">' + (q ? prdN4((+m.qty || 0) / q) : '—') + '</td><td class="n">' + prdN4(m.qty) + '</td><td>' + E(m.unit || '') + '</td></tr>').join('')
+        : '<tr><td colspan="5" class="nob">ไม่มี BOM — ใช้รหัสไม้เดิม</td></tr>'; });
+    H += '</tbody></table>';
+    const T = [], TM = {}; L.forEach((l) => (l.bom || []).forEach((m) => { const k = String(m.code).toUpperCase() + '|' + (m.unit || ''); if (!TM[k]) { TM[k] = { code: m.code, name: m.name || '', unit: m.unit || '', qty: 0 }; T.push(TM[k]); } TM[k].qty += +m.qty || 0; }));
+    const nob = L.filter((l) => !l.bom || !l.bom.length);
+    H += '<h2>ส่วนที่ 3 · รวมวัสดุทั้งใบ <small>รวมตามรหัสวัสดุ จากแตก BOM ของไม้ในใบนี้</small></h2><table class="t"><thead><tr><th style="width:5%" class="n">#</th><th style="width:28%">รหัสวัสดุ</th><th>รายละเอียด</th><th style="width:9%" class="n">รวม</th><th style="width:7%">หน่วย</th></tr></thead><tbody>' +
+      T.map((t, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="c">' + E(t.code) + '</td><td>' + E(t.name) + '</td><td class="n">' + prdN4(t.qty) + '</td><td>' + E(t.unit) + '</td></tr>').join('') +
+      (nob.length ? '<tr><td colspan="5" class="nob">ไม่รวมไม้ที่ไม่มี BOM ' + nob.length + ' รายการ (ใช้รหัสไม้เดิม): ' + nob.map((l) => E(l.code) + ' × ' + prtQ(l.qty)).join(' · ') + '</td></tr>' : '') + '</tbody></table>';
+  }
+  const nt = [h.note, (d.adm || {}).note].filter(Boolean);
+  if (nt.length) H += '<div class="note"><b>หมายเหตุ:</b> ' + nt.map(E).join(' · ') + '</div>';
+  H += '<div class="signs"><div><div class="dots">' + (h.who ? E(h.who) : '') + '</div>ผู้จัดทำ<div class="dt">วันที่ ...... / ...... / ........</div></div><div><div class="dots"></div>ผู้อนุมัติ<div class="dt">วันที่ ...... / ...... / ........</div></div><div><div class="dots"></div>ผู้จัดการวางแผน<div class="dt">วันที่ ...... / ...... / ........</div></div></div></div>';
+  return prtPage(d.no + ' — ' + (iid || oid), (d.cancelled ? '<div class="void">ยกเลิก</div>' : '') + H, 'เลขที่ในโปรแกรม ' + E(d.no) + ' · ' + E(oid) + ' · ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต');
+}
+/* ---------- ใบแผนก = ใบสั่งตัด / สั่งทำ (dep '' = รายการที่ยังไม่แยกแผนก) ---------- */
+function prtDp(id) { return String(id == null ? '' : id).slice(0, 24).replace(/[^a-zA-Z0-9]/g, '').toLowerCase(); }
+function prtMm(i) { const s = String((i && i.spec) || ''), m = /ตัด\s*([\d.,]+)\s*มม/.exec(s) || /^\s*([\d.,]+)\s*(?:มม\.?)?\s*$/.exec(s); return m ? +m[1].replace(/,/g, '') || 0 : 0; }
+function prtDep(D, dep) {
+  const o = D.order, oid = o.oid, E = esc, k = dep ? 'd.' + dep : 'mo', W = prdWork(k, oid, D); if (!W) return '';
+  const b = prdBrief(oid) || {}, P = (o.due && Object.keys(o.due).length ? o.due : b.pdue) || {}, HM = prdHoldMap(D, 'mo', ''), byK = {}; W.items.forEach((x) => { byK[x.key] = x; });
+  const live = (D.items || []).filter((i) => !i.gone && !i.removedAt && !i.dropAt && (i.dep || '') === dep);
+  const w = dep ? prdWdOf(D, dep) : null, pg = prdPg(D, dep), dno = W.docNo || '', due = dep ? prdDueOf(b, dep) : '', inst = P.show && b.install ? b.install : '';
+  const label = dep ? prdDepName(dep) : 'สั่งทำ (ยังไม่แยกแผนก)', grp = dep ? prdDepGrp(dep) : '', iid = o.iid || '', lot = o.lot || '';
+  const h1 = grp && grp !== 'สั่งตัด' && grp !== 'สั่งทำ' ? 'ใบสั่งงาน · ' + E(grp) : 'ใบสั่งตัด / สั่งทำ';
+  let B = '<div class="top"><div><h1>' + h1 + '</h1><div class="depb">ส่งเข้า: ' + E(label) + '</div>' + (due ? '<div class="dueb"><span>กำหนดจบ</span>' + E(prtD(due)) + '</div>' : '') +
+    (dno ? '<div class="lot"><span>เลขที่ :</span><b>' + E(dno) + '</b></div>' : '') + '<div class="lot"><span>Order :</span><b>' + E(iid || oid) + '</b>' + (iid && iid !== oid ? '<small class="oidn">' + E(oid) + '</small>' : '') + '</div>' +
+    (lot ? '<div class="lot"><span>LOT :</span><b>' + E(lot) + '</b></div>' : '') + (inst ? '<div class="lot"><span>วันติดตั้ง :</span><b>' + E(prtD(inst)) + '</b></div>' : '') + '</div>' +
+    '<div class="rt">' + prtRt(PRT_BRAND + '<div>วันที่ออกเอกสาร ' + E(prtD(o.moAt)) + '</div>', prtQrUrl(dep ? 'd.' + prtDp(dep) : 'o', oid, o.snUrl || b.snUrl)) + '</div></div>' +
+    '<div class="info"><span><b>แผนก</b> ' + E(label) + '</span><span><b>รายการ</b> ' + live.length + ' รายการ</span><span><b>ผู้ออกเอกสาร</b> ' + E(o.moBy || '—') + '</span>' + prtSum(W.items) + '</div>';
+  /* 1 · รายการเบิก (+ ภาพตัดใต้เส้นยาว แบบ Production V305) */
+  const bars = w ? w.bars || [] : [], raw = w ? w.raw || [] : [], col = prdCol([].concat(...bars.map((x) => (x.use || []).map(prdUseMm))));
+  const sw = (mm) => { const c = col[+mm]; return c ? '<i class="sw" style="background:' + c[0] + ';border-color:' + c[1] + '"></i>' : ''; };
+  const KS = prdKeys(bars), C = pg.cut || {}, ck1 = '<span class="ck' + (pg.wd ? ' on' : '') + '"></span>';
+  let n1 = 0;
+  const row1 = (code, name, tag, len, qty, unit) => { n1++; return '<tr><td class="n">' + n1 + '</td><td class="c">' + E(code) + '</td><td>' + E(name || '') + ' <span class="wdt ' + tag[0] + '">' + tag[1] + '</span></td><td class="n">' + E(len || '—') + '</td><td class="n"><b>' + qty + '</b></td><td>' + E(unit || 'EA') + '</td><td>' + ck1 + '</td></tr>'; };
+  const cut = (x, bi) => {
+    const U = (x.use || []).map((t) => { t = String(t); const m = /^(.*?) — ([\d.,]+) มม\. × ([\d.,]+) (\S+)$/.exec(t); return m ? { mm: +m[2].replace(/,/g, '') || 0, c: m[1], q: m[3], u: m[4] } : { mm: 0, c: t, q: '', u: '' }; }).sort((a, z) => z.mm - a.mm);
+    let nq = 0; U.forEach((u) => { nq += +String(u.q).replace(/,/g, '') || 0; });
+    const a = U.length ? '<div class="cbh">✂ ชิ้นที่ต้องตัดจากเส้นนี้ ' + U.length + ' รายการ · รวม ' + prtQ(nq) + ' ชิ้น</div><table class="cu">' + U.slice(0, 30).map((u) => '<tr><td class="cz">' + (u.mm ? sw(u.mm) + '<b>' + prtQ(u.mm) + '</b> มม.' : '') + '</td><td class="cc">' + E(u.c) + '</td><td class="cq">' + (u.q !== '' ? '× <b>' + E(u.q) + '</b> ' + E(u.u) : '') + '</td></tr>').join('') + '</table>' : '';
+    const Lm = +x.len || 0, G = prdPlanG(x.plan); let nb = 0; G.forEach((g) => { nb += g.n; });
+    const p = G.length ? '<div class="cbh p">♻ แผนตัด ' + nb + ' เส้น' + (Lm ? ' (เส้นละ ' + prtQ(Lm) + ' มม.)' : '') + (G.length > 1 ? ' · ' + G.length + ' แบบ' : '') + ' <span>ตัดเหมือนกันกี่เส้น → ตัดอะไรบ้างในเส้นเดียว · ☐ = 1 เส้น (☑ เขียว = ตัดแล้วในแอป)</span></div>' +
+      G.slice(0, 24).map((g) => { const dn = Math.min(g.n, +C[KS[bi][g.t + '|' + g.l]] || 0), lf = +String(g.l).replace(/,/g, '') || 0;
+        const seg = Lm ? '<span class="cpb">' + prdCuts(g.t).map((mm) => { const wp = mm / Lm * 100, c = col[mm] || PRD_CP[9]; return '<span class="sg" style="width:' + wp.toFixed(2) + '%;background:' + c[0] + ';color:' + c[1] + '">' + (wp >= 6 ? String(mm) : '') + '</span>'; }).join('') + '<span class="lf">' + (lf && lf / Lm >= .12 ? 'เศษ ' + E(g.l) : '') + '</span></span>' : '';
+        return '<div class="cpr"><span class="cpn"><b>' + g.n + '</b> เส้น</span>' + seg + '<span class="cpt">' + E(g.t) + (g.l !== '' ? ' · <b>เศษ ' + E(g.l) + '</b>' + (lf >= PRD_REM_MIN ? ' ♻' : '') : '') + '</span><span class="cpk">' + Array.from({ length: Math.min(g.n, 24) }, (_, i) => '<span class="ck' + (i < dn ? ' on' : '') + '"></span>').join('') + (g.n > 24 ? ' +' + (g.n - 24) : '') + '</span></div>'; }).join('') : '';
+    return a || p ? '<tr class="cbr"><td></td><td colspan="6"><div class="cb">' + a + p + '</div></td></tr>' : '';
+  };
+  if (bars.length || raw.length) B += '<h2><span>1 · รายการเบิก — วัตถุดิบที่ต้องใช้</span> <small>เส้นยาว + วัตถุดิบ (ไส้ใน AX) ของรายการในใบนี้ · ยอดรวมที่ต้องเบิก' + (pg.wd ? ' · ☑ เบิกครบแล้ว ' + E(prtDT(pg.wd.at)) + (pg.wd.by ? ' · ' + E(pg.wd.by) : '') : '') + '</small></h2>' +
+    '<table class="t"><thead><tr><th class="n" style="width:5%">#</th><th style="width:18%">รหัส</th><th>รายละเอียด</th><th class="n" style="width:9%">ยาว (มม.)</th><th class="n" style="width:8%">จำนวน</th><th style="width:6%">หน่วย</th><th style="width:5%">✓</th></tr></thead><tbody>' +
+    bars.map((x, bi) => row1(x.c, x.n, ['bar', 'เส้นยาว'], +x.len ? prtQ(x.len) : '', prtQ(x.q), x.u) + cut(x, bi)).join('') + raw.map((r) => row1(r.c, r.n, ['raw', 'วัตถุดิบ'], '', prdN4(r.q), r.u)).join('') + '</tbody></table>';
+  /* 2 · รายการที่ต้องตัด / ทำ + ช่องสถานะ */
+  const K = ['cut', 'sheet', 'glass', 'other', 'bom'], lab = { cut: 'ตัดเป็นเส้นสั้น', sheet: 'งานตัดแผ่น / อื่น ๆ', glass: 'กระจก (สั่งตามขนาด)', other: 'สั่งทำอื่น ๆ', bom: 'ไส้ใน AX (เบิก)' };
+  const ord = W.items.map((x) => live.find((i) => i.key === x.key)).filter(Boolean), secOf = (i) => K.indexOf(i.sec) >= 0 ? i.sec : 'other';
+  const many = K.filter((s) => ord.some((i) => secOf(i) === s)).length > 1, ttl = grp === 'สั่งตัด' ? 'รายการที่ต้องตัด' : grp === 'สั่งทำ' ? 'รายการที่ต้องทำ' : 'รายการที่ต้องตัด / ทำ';
+  let n2 = 0;
+  B += '<h2><span>' + (n1 ? '2' : '1') + ' · ' + ttl + '</span> <small>ทุกรายการบอกวัตถุดิบที่ใช้' + (n1 ? ' (ยอดเบิกรวมอยู่ในส่วนที่ 1)' : '') + '</small></h2>' +
+    '<table class="t"><thead><tr><th class="n" style="width:5%">#</th><th style="width:17%">รหัส</th><th>รายละเอียด</th><th style="width:12%">ขนาด / สเปก</th><th class="n" style="width:7%">จำนวน</th><th style="width:6%">หน่วย</th><th style="width:10%">ตู้</th><th style="width:13%">สถานะ</th></tr></thead><tbody>' +
+    K.map((s) => { const G = ord.filter((i) => secOf(i) === s); if (!G.length) return '';
+      return (many ? '<tr class="band"><td colspan="8">' + lab[s] + '</td></tr>' : '') + G.map((i) => { n2++; const x = byK[i.key] || {}, m = i.mat || {}, ra = Array.isArray(m.raw) ? m.raw : [], q0 = +(i.qtyOrig != null ? i.qtyOrig : i.qty) || 0;
+        const mt = m.bar ? 'วัตถุดิบ: ' + E(m.bar) + ' (เส้นยาว)' : ra.length ? 'วัตถุดิบ: ' + ra.map((c) => E(c.c) + ' · ใช้ <b>' + prdN4(q0 ? (+c.q || 0) / q0 : 0) + '</b> ' + E(c.u || 'EA') + ' ต่อ 1 ' + E(i.unit || 'EA')).join('<br>') : '';
+        const an = (i.adm || {}).note || '';
+        return '<tr><td class="n">' + n2 + '</td><td class="c">' + E(i.code) + '</td><td>' + E(i.name || '') + (mt ? '<div class="sm wdn">' + mt + '</div>' : '') + (an ? '<div class="sm">หมายเหตุ: ' + E(an) + '</div>' : '') + (i.qtyOrig != null && (i.adm || {}).qty != null ? '<div class="sm">Admin แก้จำนวน · เดิม ' + prtQ(i.qtyOrig) + '</div>' : '') + '</td>' +
+          '<td class="sm">' + sw(prtMm(i)) + E(i.spec || '') + '</td><td class="n"><b>' + prtQ(i.qty) + '</b></td><td>' + E(i.unit || 'EA') + '</td><td class="sm">' + E(i.cab || '') + '</td>' + prtSt(x.st || 'sent', HM[i.key]) + '</tr>'; }).join(''); }).join('') + '</tbody></table>';
+  const an = (o.adm || {}).note; if (an) B += '<div class="note"><b>หมายเหตุ:</b> ' + E(an) + '</div>';
+  B += '<div class="signs"><div><div class="dots"></div>ผู้จัดทำ</div><div><div class="dots"></div>ผู้ตรวจ</div><div><div class="dots"></div>ผู้รับงาน</div></div>';
+  return prtPage((dno || label) + ' — ' + (iid || oid), B, (dno ? 'เลขที่ ' + E(dno) + ' · ' : '') + E(oid) + ' · ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต · ออกเอกสาร ' + E(prtDT(o.moAt)));
+}
+
+function prdWdDoc(D, dep) { return prtDep(D, dep); }   /* PSN V2.0.16: แบบเดียวกับใบสั่งตัด / สั่งทำของ Production */
 /* SPN V1.8.6 (ผู้ใช้ 19/11 11:14 “เพิ่มปุ่มกดดูเอกสาร งานปิดผิว งานสั่งตัดสโตร์ งานสั่งทำเหล็ก อลู เผื่อเค้าทำใบงานหาย”)
    ดู / พิมพ์ใบงานซ้ำจาก SPN: หน้างาน (เอกสารทั้งงาน) มีแถบ 🖨 ใบงาน ทุกใบ · หน้าติ๊กมีปุ่ม “ดู / พิมพ์ใบงาน” ของใบนั้น · เปิดแท็บใหม่ (ไม่มีราคา · ข้อมูลล่าสุดที่แผนส่ง) */
 function prdJobList(D) {
@@ -5353,33 +5598,9 @@ function prdJobBar(oid, D) {
   return '<div class="prd-jobbar"><span class="prd-jobh">' + icon('print', 'sm') + ' <b>ใบงาน</b> <span class="xs muted">ดู / พิมพ์ซ้ำ (เผื่อใบหาย)</span></span>' +
     L.map((x) => '<button type="button" class="btn sm prd-jobb" data-act="prdJobPrint" data-oid="' + esc(oid) + '" data-k="' + esc(x.k) + '" data-ref="' + esc(x.ref) + '">' + icon('file', 'sm') + ' ' + esc(x.t) + (x.no ? ' <b class="mono">' + esc(x.no) + '</b>' : '') + '</button>').join('') + '</div>';
 }
-function prdJobDoc(D, k, ref) {   /* ใบปิดผิว / ใบรายการสั่งทำ (ไม่แยกแผนก) — แผนก = prdWdDoc (มีรายการเบิก + แผนตัด) */
-  const o = D.order, oid = o.oid, E = esc, d = k === 'lm' ? (D.docs || []).find((x) => x.id === ref) : null; if (k === 'lm' && !d) return '';
-  const W = prdWork(k, k === 'lm' ? ref : oid, D); if (!W) return '';
-  const h = (d && d.head) || {}, lot = k === 'lm' ? (o.lot || h.lot || '') : (o.lot || ''), lines = d ? (d.lines || []) : [], hasLoc = lines.some((l) => l.loc);
-  const rows = d ? lines.map((l, ix) => '<tr><td class="r">' + (ix + 1) + '</td><td class="mono b">' + E(l.code) + '</td><td>' + E(l.name || '') + '</td><td class="r nw"><b>' + prdQty(l.qty) + '</b> ' + E(l.unit || 'แผ่น') + '</td>' + (hasLoc ? '<td>' + E(l.loc || '') + '</td>' : '') + '<td class="c"><span class="ck"></span></td></tr>').join('')
-    : W.items.map((i, ix) => '<tr><td class="r">' + (ix + 1) + '</td><td class="mono b">' + E(i.a) + '</td><td>' + E(i.b) + '</td><td class="r nw"><b>' + E(i.c) + '</b></td><td class="c"><span class="ck"></span></td></tr>').join('');
-  const ttl = k === 'lm' ? 'ใบปิดผิว' : 'ใบรายการสั่งทำ', no = d ? d.no : (W.docNo || ''), due = W.due ? prdIso(W.due) : '';
-  const css = '*{box-sizing:border-box}body{font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;color:#0F172A;margin:0;padding:14px 18px;font-size:13px}' +
-    '.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;margin:-14px -18px 12px;background:#EFF6FF;border-bottom:1px solid #BFDBFE}.bar button{font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #2563EB;background:#2563EB;color:#fff;cursor:pointer}' +
-    '.pst{text-align:right;font-size:9.5px;color:#94a3b8}.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #0F172A;padding-bottom:8px;margin-bottom:10px}' +
-    '.ttl{font-size:22px;font-weight:800}.sub{font-size:13px;color:#334155;margin-top:3px}.kp{text-align:right;font-size:12px;color:#334155}.kp b{display:block;font-size:17px;color:#0F172A}' +
-    'table{width:100%;border-collapse:collapse}.t th,.t td{border:1px solid #CBD5E1;padding:6px 7px;text-align:left;vertical-align:top}.t th{background:#F8FAFC;font-size:12px}' +
-    '.r{text-align:right}.c{text-align:center;width:40px}.nw{white-space:nowrap}.mono{font-family:Consolas,"Courier New",monospace}.b{font-weight:700}' +
-    '.ck{display:inline-block;width:15px;height:15px;border:1.6px solid #334155;border-radius:3px;vertical-align:-2px}.nt{font-size:11px;color:#64748b;margin-top:8px}' +
-    '.sign{display:flex;gap:16px;margin-top:26px;break-inside:avoid}.sign div{flex:1;border-top:1px solid #334155;padding-top:4px;text-align:center;font-size:11.5px;color:#334155;margin-top:32px}' +
-    '@media print{.bar{display:none}body{padding:0}.t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
-  /* แท็กหัว / ท้ายเขียนแยก (<\/…) — ไฟล์นี้ฝังอยู่ในหน้าอื่น ห้ามมีข้อความปิดแท็กหน้าเว็บตรง ๆ */
-  return '<!DOCTYPE html><ht' + 'ml lang="th"><he' + 'ad><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + E(ttl + ' ' + (no || '') + ' ' + prdOno(o.iid, oid)) + '<\/title><style>' + css + '<\/style><\/he' + 'ad><bo' + 'dy>' +
-    '<div class="bar"><button type="button" onclick="window.print()">🖨 พิมพ์</button><span style="font-size:12.5px;color:#334155">สำเนาใบงานจาก Starmark PSN · A4 แนวตั้ง · ไม่มีราคา</span></div>' +
-    '<div class="pst">สำเนา — พิมพ์จาก Starmark PSN เมื่อ ' + E(fmtDT(Date.now())) + '</div>' +
-    '<div class="hd"><div><div class="ttl">' + E(ttl) + '</div><div class="sub">Order <b class="mono">' + E(prdOno(o.iid, oid)) + '</b>' + (lot ? ' · LOT <b class="mono">' + E(lot) + '</b>' : '') + (o.title && o.title !== oid ? ' · ' + E(o.title) : '') + '</div>' +
-      (d ? '<div class="sub">แผนส่ง ' + E(fmtDT(d.issuedAt)) + (h.project ? ' · ' + E(h.project) : '') + '</div>' : '') + (h.note ? '<div class="sub">หมายเหตุ: ' + E(h.note) + '</div>' : '') + '</div>' +
-      (no || due ? '<div class="kp">' + (no ? 'เลขที่<b class="mono">' + E(no) + '</b>' : '') + (due ? E(W.dueL || 'กำหนด') + '<b>' + E(due) + '</b>' : '') + '</div>' : '') + '</div>' +
-    '<table class="t"><thead><tr><th class="r" style="width:36px">#</th><th>รหัส</th><th>รายการ</th><th class="r">จำนวน</th>' + (hasLoc ? '<th>ที่เก็บ</th>' : '') + '<th class="c">เสร็จ</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<div class="nt">ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต · ' + W.items.length + ' รายการ</div>' +
-    '<div class="sign"><div>ผู้ส่งงาน · วันที่ ____/____/______</div><div>ผู้รับงาน · วันที่ ____/____/______</div><div>หัวหน้าแผนก · วันที่ ____/____/______</div></div>' +
-    '<\/bo' + 'dy><\/ht' + 'ml>';
+function prdJobDoc(D, k, ref) {   /* PSN V2.0.16: ใบปิดผิว = รายการไม้ปิดผิวแบบ Production · ใบรายการสั่งทำ (ไม่แยกแผนก) = แบบใบสั่งตัด / สั่งทำ */
+  if (k === 'lm') { const d = (D.docs || []).find((x) => x.id === ref); return d && !d.removedAt ? prtLm(D, d) : ''; }
+  return prtDep(D, '');
 }
 on('prdJobPrint', (el) => {
   const oid = el.dataset.oid, k = el.dataset.k, ref = el.dataset.ref || oid, D = PRD.det[oid];
@@ -5476,7 +5697,7 @@ function prdWork(k, ref, D) {
   if (k === 'lm') {
     const d = D.docs.find((x) => x.id === ref); if (!d || d.removedAt) return null;
     const h = d.head || {};
-    W = { no: d.no, docNo: d.no, lot: o.lot || h.lot || '', title: (o.title || o.oid), due: prdLmDue(Object.assign({}, d, { oid: o.oid }), !!(d.adm || {}).due), dueL: 'กำหนดเสร็จ', st: d.st, meta: 'แผนส่ง ' + fmtDT(d.issuedAt), off: d.cancelled || d.gone,
+    W = { no: d.no, docNo: d.no, lot: o.lot || h.lot || '', title: (o.title || o.oid), due: prdLmDue(Object.assign({}, d, { oid: o.oid }), !!(d.adm || {}).due), dueL: 'กำหนดเสร็จ', st: d.st, meta: 'ออกเอกสาร ' + fmtDT(d.issuedAt), off: d.cancelled || d.gone,
       items: mk(d.keys || ['__all'], d.lines || [], (l) => ({ a: l.code, b: l.name || '', c: prdQty(l.qty) + ' ' + (l.unit || 'แผ่น') }), ist(d.ist)),
       note: (d.adm || {}).note || '', warn: d.st !== 'sent' && d.gotAt && d.at && new Date(d.at) > new Date(d.gotAt) ? 'แผนแก้ใบหลังรับงาน ' + fmtDT(d.at) : '' };
   } else {
@@ -5500,7 +5721,7 @@ function prdWork(k, ref, D) {
       const dno = (live.find((i) => i.no) || {}).no || '';   /* V1.4: เลขที่เอกสารของแผนก (RM / SP-… จาก Production) */
       const ddw = dep ? prdDueOf(b, dep) : '';   /* V1.5 */
       W.wd = dep ? prdWdOf(D, dep) : null; W.wdNo = dno;   /* V1.8.1: รายการเบิกของแผนก */
-      Object.assign(W, { no: dno || W.no, docNo: dno, due: ddw || b.install || '', dueL: ddw ? 'กำหนดจบ' : 'วันติดตั้ง', meta: (k === 'mo' ? 'ใบรายการสั่งทำ' : prdStg(k).t) + ' · ' + live.length + ' รายการ · แผนส่ง ' + fmtDT(o.moAt),
+      Object.assign(W, { no: dno || W.no, docNo: dno, due: ddw || b.install || '', dueL: ddw ? 'กำหนดจบ' : 'วันติดตั้ง', meta: (k === 'mo' ? 'ใบรายการสั่งทำ' : prdStg(k).t) + ' · ' + live.length + ' รายการ · ออกเอกสาร ' + fmtDT(o.moAt),
         st: prdStFromCnt(live.reduce((c, i) => { const t = (ist(g.ist)[i.key] || {}).st; c.n++; if (t && c[t] != null) c[t]++; return c; }, { n: 0, got: 0, doing: 0, done: 0 })),
         items: keys.filter((x) => byKey[x]).map((x) => { const i = byKey[x];
           return { key: x, s: ist(g.ist)[x], a: i.code, b: (i.name || '') + (i.spec ? ' · ' + i.spec : '') + (i.cab ? ' · ตู้ ' + i.cab : '') + ' (' + (sec[i.sec] || i.sec) + ')', c: prdQty(i.qty) + ' ' + (i.unit || 'EA'), rm: true, mh: prdMatH(i),
@@ -5625,11 +5846,11 @@ function prdRemOpen(X, T, one) {
   modal({ title: icon('chat') + ' หมายเหตุ / ติดป้าย · ' + (one ? esc(T[0].b || T[0].a) : T.length + ' รายการ' + (X.sel.size ? 'ที่เลือก' : '')), sub: esc(prdStg(X.k).t + ' · ' + X.W.no),
     body: (one ? prdRemOne(T[0], X.k, X.HM[T[0].key], NM[T[0].key]) : prdHoldList(Object.assign({}, X, { T: T }))) +
       '<div id="phf"><div class="small muted">ประเภท</div><div class="prd-hr" role="radiogroup" aria-label="ประเภท">' +
-        PRD_REM_TYPES.map((x) => { const dis = x[0] !== 'note' && allDone; return '<label class="prd-hc t-' + x[0] + (dis ? ' dis' : '') + '"><input type="radio" name="hr" value="' + x[0] + '"' + (r0 === x[0] ? ' checked' : '') + (dis ? ' disabled' : '') + ' data-chg="prdRemT"> ' + (x[0] === 'note' ? icon('chat', 'xs') + ' ' : '') + x[1] + '</label>'; }).join('') + '</div>' +
+        PRD_REM_TYPES.filter((x) => !PRD_REM_PAINT[x[0]] || X.k === 'paint').map((x) => { const dis = x[0] !== 'note' && allDone; return '<label class="prd-hc t-' + x[0] + (dis ? ' dis' : '') + '"><input type="radio" name="hr" value="' + x[0] + '"' + (r0 === x[0] ? ' checked' : '') + (dis ? ' disabled' : '') + ' data-chg="prdRemT"> ' + (x[0] === 'note' ? icon('chat', 'xs') + ' ' : '') + x[1] + '</label>'; }).join('') + '</div>' +
         (allDone ? '<div class="xs muted" style="margin-top:6px">รายการเสร็จแล้ว — ใส่ได้เฉพาะหมายเหตุทั่วไป</div>' : anyDone ? '<div class="xs muted" style="margin-top:6px">ป้ายติดใช้กับรายการที่ยังไม่เสร็จเท่านั้น · หมายเหตุทั่วไปใช้ได้ทุกรายการ</div>' : '') +
       '<div class="field ph-mat" style="margin-top:12px"><label for="ph-mat">ติดวัตถุดิบ / อุปกรณ์ตัวไหน <span class="xs muted">(เลือกจากรายการในใบนี้ หรือพิมพ์เอง · ไม่เกิน 80 ตัว)</span></label><input class="input" id="ph-mat" maxlength="80" list="ph-matl" value="' + esc(h0.mat || '') + '" placeholder="เช่น อลู 25×140 เส้นยาว 6 ม."><datalist id="ph-matl">' + mats.map((m) => '<option value="' + esc(m) + '">').join('') + '</datalist></div>' +
       '<div class="field ph-due" style="margin-top:10px"><label for="ph-due">คาดว่าของเข้า / แก้เสร็จ <span class="xs muted">(ไม่บังคับ · เลยวันแล้วแจ้งเตือนแผนก)</span></label><input class="input" type="date" id="ph-due" value="' + esc(h0.due || '') + '"></div>' +
-      '<div class="field" style="margin-top:10px"><label for="ph-note">หมายเหตุ <span class="xs muted">(ไม่เกิน 120 ตัวอักษร · “อื่น ๆ” / หมายเหตุทั่วไป ต้องใส่)</span></label><input class="input" id="ph-note" maxlength="120" value="' + esc(r0 === 'note' ? (n0 && n0.note) || '' : h0.note || '') + '" placeholder="เช่น สโตร์แจ้งของหมด สั่งแล้ว"></div>' +
+      '<div class="field ph-notef" style="margin-top:10px"><label for="ph-note">หมายเหตุ<span class="req ph-req"> *</span> <span class="xs muted">(ไม่เกิน 120 ตัวอักษร<span class="ph-req"> · ประเภทนี้ต้องใส่</span>)</span></label><input class="input" id="ph-note" maxlength="120" value="' + esc(r0 === 'note' ? (n0 && n0.note) || '' : h0.note || '') + '" placeholder="เช่น สโตร์แจ้งของหมด สั่งแล้ว"></div>' +
       '<div class="xs muted" style="margin-top:10px;line-height:1.6">ป้ายติด: สถานะเดิมไม่เปลี่ยน · ติ๊ก “เสร็จแล้ว” = ป้ายหลุดเอง · แจ้งเตือนแผนกที่เปิดหัวข้อ “⏸ ติด / รอ” · ผู้จัดการเห็นในภาพรวม<br>หมายเหตุทั่วไป: ไม่หยุดงาน · ไม่แจ้งเตือน · อยู่จนกว่าจะลบ</div></div>',
     foot: '<button class="btn" data-act="closeOv">ยกเลิก</button>' + (nHas ? '<button class="btn" data-act="prdNoteDel">' + icon('trash', 'sm') + ' ลบหมายเหตุ' + (one ? '' : ' (' + nHas + ')') + '</button>' : '') +
       (hHas ? '<button class="btn" data-act="prdHoldOffDlg">' + icon('play', 'sm') + ' ปลดป้าย · ของมาแล้ว' + (one ? '' : ' (' + hHas + ')') + '</button>' : '') + '<button class="btn primary" data-act="prdHoldOk">' + icon('check', 'sm') + ' บันทึก</button>' });
@@ -5639,13 +5860,18 @@ function prdRemTSync(first) {
   const r = ($('#phf [name=hr]:checked') || {}).value || 'mat', m = $('#phf .ph-mat'), d = $('#phf .ph-due'), n = $('#ph-note'), H = PRD.hold;
   if (m) m.classList.toggle('hidden', !(r === 'mat' || r === 'part'));
   if (d) d.classList.toggle('hidden', r === 'note');
+  const nf = $('#phf .ph-notef'); if (nf) { nf.classList.toggle('need', r === 'note' || r === 'other'); if (!nf.classList.contains('need')) fClr(nf); }   /* PSN V2.0.16: * เฉพาะประเภทที่ต้องใส่ */
   if (!first && n && H && (n.value === H.n0 || n.value === H.h0)) n.value = r === 'note' ? H.n0 : H.h0;   /* สลับประเภท = หมายเหตุของประเภทนั้น (ถ้ายังไม่ได้พิมพ์เอง) */
 }
 Acts.prdRemT = () => prdRemTSync(false);
 async function prdHold2(a) {   /* SQL ส่วน 62 · ยังไม่รัน = ตัวเดิม */
   if (PRD.h62 !== false) {
     try { const d = await rpc('cn_prd_hold2', a); PRD.h62 = true; return d; }
-    catch (e) { if (!(e && (e.code === 'PGRST202' || e.status === 404 || /cn_prd_hold2/.test(e.message || '')))) throw e; PRD.h62 = false; }
+    catch (e) {
+      if (PRD_REM_PAINT[a.p_reason] && a.p_on !== false && e && (e.code === '23514' || /เลือกเหตุผลก่อน|prd_hold_reason_check/.test(e.message || ''))) {   /* PSN V2.0.16: ยังไม่รัน SQL ส่วน 63 = บันทึกเป็น “อื่น ๆ” + ชื่อป้ายในหมายเหตุ */
+        return rpc('cn_prd_hold2', Object.assign({}, a, { p_reason: 'other', p_note: [PRD_HOLD_R[a.p_reason], a.p_note].filter(Boolean).join(' · ').slice(0, 120) }));
+      }
+      if (!(e && (e.code === 'PGRST202' || e.status === 404 || /cn_prd_hold2/.test(e.message || '')))) throw e; PRD.h62 = false; }
   }
   if (a.p_reason === 'note') throw new Error('หมายเหตุทั่วไปต้องรัน SQL ส่วน 62 ก่อน (Admin รันไฟล์ SQL ล่าสุดใน Supabase) — ตอนนี้ติดป้ายได้อย่างเดียว');
   const old = { mat: 1, part: 1, plan: 1, other: 1 }, on = a.p_on !== false;
@@ -5667,8 +5893,8 @@ on('prdHoldOk', async () => {
   const H = PRD.hold; if (!H) return;
   const r = ($('#phf [name=hr]:checked') || {}).value || 'mat', note = (($('#ph-note') || {}).value || '').trim();
   const mat = r === 'mat' || r === 'part' ? (($('#ph-mat') || {}).value || '').trim() : '', due = r === 'note' ? null : (($('#ph-due') || {}).value || null);
-  if (r === 'note' && !note) { toast('พิมพ์หมายเหตุก่อน', 'err'); return; }
-  if (r === 'other' && !note) { toast('เหตุผล “อื่น ๆ” — ใส่หมายเหตุด้วย', 'err'); return; }
+  if (r === 'note' && !note) { fBad('#ph-note', 'พิมพ์หมายเหตุก่อน'); return; }
+  if (r === 'other' && !note) { fBad('#ph-note', 'เลือก “ติด / รอ (อื่น ๆ)” — พิมพ์หมายเหตุว่าติดอะไร'); return; }
   const keys = r === 'note' ? H.keys : H.keys.filter((x) => H.done.indexOf(x) < 0);
   if (!keys.length) { toast('รายการเสร็จแล้ว — ติดป้ายไม่ได้ (ใส่เป็นหมายเหตุทั่วไปได้)', 'err'); return; }
   let d; try { d = await prdHold2({ p_kind: prdSrvK(H.k), p_oid: H.oid, p_ref: H.k === 'lm' ? H.ref : '', p_keys: keys, p_on: true, p_reason: r, p_note: note, p_due: due, p_mat: mat, p_lbls: H.lbls }); }
@@ -5833,20 +6059,52 @@ function prdPpDue213(b, k, v) {   /* PSN V2.0.13: “จบ 20 พ.ย. 2569 · 
   if (prdDueKey(d) === '9999-99-99') return '';
   const open = v !== 'done', t = new Date(), q = prdDueKey(d), n = Math.round((Date.UTC(+q.slice(0, 4), +q.slice(5, 7) - 1, +q.slice(8, 10)) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
   const rush = (prdRushOf(b.oid) && prdDueKey(prdRushOf(b.oid)) === q) || prdFastK(b, dk);
-  return '<span class="pdue' + (!open ? ' dn' : n < 0 ? ' late' : n <= 1 ? ' soon' : '') + '"><b class="pdd">' + esc(prdDmy213(d)) + '</b><small>' + (lb === 'จบ' ? 'กำหนดจบ' : lb) + (open ? ' · ' + (n < 0 ? 'เลยมา ' + -n + ' วัน' : n === 0 ? 'วันนี้' : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน') : '') + (rush ? ' ⚡ ด่วน' : '') + '</small></span>';   /* PSN V2.0.14: วันที่บรรทัดเดียว */
+  const rel = open ? (n < 0 ? 'เลย ' + -n + ' วัน' : n === 0 ? 'วันนี้' : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน') : '';   /* PSN V2.0.16: “3 ธ.ค. · อีก 2 วัน” บรรทัดเดียว (ปี / คำว่ากำหนดจบ อยู่ในคำอธิบายเมื่อชี้) */
+  const full = (lb === 'จบ' ? 'กำหนดจบ' : lb) + ' ' + prdDmy213(d) + (open ? ' · ' + (n < 0 ? 'เลยมา ' + -n + ' วัน' : rel) : ' · เสร็จแล้ว') + (rush ? ' · ⚡ ด่วน' : '');
+  return '<span class="pdue' + (!open ? ' dn' : n < 0 ? ' late' : n <= 1 ? ' soon' : '') + '" title="' + esc(full) + '"><b class="pdd">' + esc(prdDm216(d)) + '</b>' + (rel ? '<small>· ' + esc(rel) + '</small>' : '') + (rush ? '<small class="rz">⚡</small>' : '') + '</span>';   /* PSN V2.0.14: วันที่บรรทัดเดียว */
 }
+function prdDm216(d) { const q = prdDueKey(d); if (q === '9999-99-99') return ''; return +q.slice(8, 10) + ' ' + ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][+q.slice(5, 7) - 1]; }   /* PSN V2.0.16: ไม่มีปี (ปีอยู่ในคำอธิบาย) */
 function prdDmy213(d) { const q = prdDueKey(d); if (q === '9999-99-99') return ''; return +q.slice(8, 10) + ' ' + ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][+q.slice(5, 7) - 1] + ' ' + String(+q.slice(0, 4) + 543).slice(2);
 }
-function prdPpIss215(b, k, v) {   /* PSN V2.0.15: กล่องแผนกบอกเรื่องที่ติดเป็นตัวหนังสือ (ผู้จัดการเห็นเลย) + 💬 หมายเหตุ */
+const PRD_HOLD_S = { mat: 'ติดวัตถุดิบ', frame: 'รอไม้โครงตู้', door: 'รอไม้หน้าบาน', part: 'รออะไหล่', plan: 'รอแก้แบบ', mach: 'เครื่องเสีย', bad: 'งานเสีย', other: 'ติด / รอ' };   /* PSN V2.0.16: คำย่อบนป้ายในภาพรวม (ชื่อเต็มอยู่ในหน้าต่างรายละเอียด) */
+function prdPpIss215(b, k, v) {   /* PSN V2.0.16 (ผู้ใช้ 16:28): ป้ายหัวข้อบรรทัดเดียว — กดป้าย = หน้าต่างรายละเอียด (เดิม V2.0.15 เขียนวัตถุดิบ / หมายเหตุเต็มในกล่อง) */
   const x = b && b.hold && b.hold[k]; if (!x) return '';
-  let s = '';
-  if (+x.n && v !== 'done' && v !== 'na') {
+  const hold = +x.n > 0 && v !== 'done' && v !== 'na', nn = +x.nn || 0;
+  if (!hold && !nn) return '';
+  const tip = [];
+  let ic = 'chat', t = 'หมายเหตุ' + (nn > 1 ? ' ' + nn : ''), cls = 'pp-iss nt';
+  if (hold) {
     const rs = x.rs && typeof x.rs === 'object' ? Object.keys(x.rs).sort((a, c) => x.rs[c] - x.rs[a]) : [x.r], top = rs[0] || x.r, late = !!x.late || prdHoldLate(x);
-    s += '<span class="pp-iss' + (late ? ' late' : '') + '"><b>' + icon(top === 'mach' || top === 'bad' ? 'tool' : 'pause', 'xs') + ' ' + esc(PRD_HOLD_R[top] || 'ติด / รอ') + ' ' + x.n + (rs.length > 1 ? ' · +' + (rs.length - 1) + ' แบบ' : '') + '</b>' +
-      (x.mat || x.note ? '<span>' + esc(x.mat || x.note) + '</span>' : '') + (x.due ? '<span>' + (late ? 'เลยวันคาด ' : 'คาดเข้า ') + esc(prdDM215(x.due)) + '</span>' : '') + '</span>';
+    ic = late ? 'alert' : top === 'mach' || top === 'bad' ? 'tool' : 'pause'; cls = 'pp-iss' + (late ? ' late' : '');
+    t = (PRD_HOLD_S[top] || 'ติด / รอ') + ' ' + x.n + (rs.length > 1 ? ' +' + (rs.length - 1) : '');
+    tip.push('⏸ ' + rs.map((r) => (PRD_HOLD_R[r] || 'ติด / รอ') + (x.rs && x.rs[r] ? ' ' + x.rs[r] : '')).join(' · ') + ' รายการ' + (x.mat ? ' — ' + x.mat : '') + (x.note ? ' — ' + x.note : '') + (x.due ? ' · ' + (late ? 'เลยวันคาด ' : 'คาดเข้า ') + prdIso(String(x.due).slice(0, 10)) : ''));
   }
-  if (+x.nn) s += '<span class="pp-nt">' + icon('chat', 'xs') + ' ' + esc(String(x.nt || '').slice(0, 60)) + (+x.nn > 1 ? ' +' + (x.nn - 1) : '') + '</span>';
-  return s;
+  if (nn) tip.push('💬 ' + String(x.nt || '') + (nn > 1 ? ' (+' + (nn - 1) + ')' : ''));
+  return '<button type="button" class="' + cls + '" data-act="prdIssCell" data-oid="' + esc(b.oid) + '" data-t="' + esc(k) + '" title="' + esc(tip.join('\n') + '\nแตะ = ดูรายละเอียด') + '">' + icon(ic, 'xs') + '<span>' + esc(t) + '</span>' + (hold && nn ? '<em>' + icon('chat', 'xs') + '</em>' : '') + '</button>';
+}
+function prdIssDet216(b, k) {   /* PSN V2.0.16: รายละเอียดเรื่องที่ติด / หมายเหตุ ของ Order × แผนก (แผง cn_prd_issues · ไม่มีสิทธิ์ / ยังไม่รัน SQL 62 = สรุปจากภาพรวม) */
+  const x = (b && b.hold && b.hold[k]) || {}, today = ISS.today || prdTodayIso();
+  let R = (ISS.rows || []).filter((r) => r.oid === b.oid && r.g === k), part = false;
+  if (!R.length) {
+    const L = Array.isArray(x.L) ? x.L : [];
+    if (+x.n) { R = L.map((l) => ({ r: l.r || x.r, mat: l.mat || '', note: x.note || '', due: l.due || x.due || '', lbl: l.lbl || '', by: x.by || '', at: x.at || '' }));
+      if (R.length < +x.n) { part = true; if (!R.length) R = [{ r: x.r, mat: x.mat || '', note: x.note || '', due: x.due || '', lbl: '', by: x.by || '', at: x.at || '', n: +x.n }]; } }
+    if (+x.nn) { R.push({ r: 'note', note: x.nt || '', lbl: '', by: x.nby || '', at: x.nat || '', n: +x.nn }); if (+x.nn > 1) part = true; }
+  }
+  const G = [], gm = {};
+  R.forEach((r) => { const nt = r.r === 'note', key = [r.r, nt ? r.note : (r.mat || ''), nt ? '' : (r.note || ''), r.due || ''].join('|');
+    if (!gm[key]) { gm[key] = { r: r.r, mat: r.mat || '', note: r.note || '', due: r.due ? String(r.due).slice(0, 10) : '', L: [], n: 0, by: r.by || '', at: r.at || '' }; G.push(gm[key]); }
+    const g = gm[key]; g.n += +r.n || 1; if (r.lbl && g.L.indexOf(r.lbl) < 0) g.L.push(r.lbl); if ((r.at || '') > g.at) { g.at = r.at; g.by = r.by || g.by; } });
+  G.forEach((g) => { g.late = g.r !== 'note' && !!g.due && g.due < today; });
+  G.sort((a, c) => (a.r === 'note') - (c.r === 'note') || (c.late - a.late) || String(a.due || '9999').localeCompare(String(c.due || '9999')) || String(c.at).localeCompare(String(a.at)));
+  if (!G.length) return '<div class="small muted">ตอนนี้ไม่มีเรื่องที่ติด / หมายเหตุ ในส่วนนี้</div>';
+  return G.map((g) => { const nt = g.r === 'note';
+    const tag = nt ? '<span class="pp-tg nt">' + icon('chat', 'xs') + ' หมายเหตุ</span>' : '<span class="pp-tg' + (g.late ? ' late' : '') + '">' + icon(g.late ? 'alert' : g.r === 'mach' || g.r === 'bad' ? 'tool' : 'pause', 'xs') + ' ' + esc(PRD_HOLD_R[g.r] || 'ติด / รอ') + '</span>';
+    const L = g.L.slice(0, 8).map(esc).join(' · ') + (g.L.length > 8 ? ' · และอีก ' + (g.L.length - 8) : '');
+    return '<div class="iss-dd' + (g.late ? ' late' : nt ? ' nt' : '') + '"><div class="iss-dh">' + tag + (g.mat ? '<b>' + esc(g.mat) + '</b>' : '') + '</div>' +
+      (g.note ? '<div class="iss-dn">' + esc(g.note) + '</div>' : '') +
+      '<div class="iss-dm">' + [(L ? 'รายการ (' + g.n + '): ' + L : g.n + ' รายการ'), !nt && g.due ? (g.late ? '⚠ เลยวันคาด ' : 'คาดเข้า ') + esc(prdIso(g.due)) : (!nt ? 'ไม่ระบุวันคาด' : ''), g.by ? 'โดย ' + esc(g.by) + (g.at ? ' ' + fmtDT(g.at) : '') : ''].filter(Boolean).join(' · ') + '</div></div>'; }).join('') +
+    (part ? '<div class="xs muted" style="margin-top:6px">ดูทุกรายการได้ที่หน้างาน (กด “เปิดหน้างาน”)</div>' : '');
 }
 function prdPipe(b, show) {   /* V1.8.0: ต่อแผนก + ป้ายรอ · V1.8.3: บล็อกสีทึบแบบตารางจอง + แถบ % + ป้ายรอที่มุม */
   const x = prdStaOf(b), na = { lm: 'ยังไม่มีใบ', cut: 'ยังไม่มีใบ', paint: 'ไม่มีงานสี' };
@@ -5856,9 +6114,9 @@ function prdPipe(b, show) {   /* V1.8.0: ต่อแผนก + ป้ายร
   const lmc = prdLmC(b);   /* V1.9.1: ตามรายการ (เหมือนหน้าใบ) */   /* V1.8.8 (ผู้ใช้ 16:57 “ทำไม % ไม่ขึ้น”): ปิดผิว % ตามสถานะใบ (รับงาน 10 · กำลังทำ 50 · เสร็จ 100) เหมือนหน้าใบ */
   const dt = (k) => !x[k] || x[k] === 'na' ? '' : k === 'lm' ? prdPct(lmc, x[k]) + '% · เสร็จ ' + lmc.done + '/' + lmc.n + (lmc.ln ? ' รายการ' : ' ใบ') : prdPct(cn(k), x[k]) + '% · ' + (k === 'paint' ? prdM2(b.cutM2) + ' ตร.ม.' : k === 'cut' ? prdQty(b.cutAll) + ' ชิ้น' : (+cn(k).n || 0) + ' รายการ');
   const pc = (k) => !x[k] || x[k] === 'na' ? -1 : k === 'lm' ? prdPct(lmc, x[k]) : prdPct(cn(k), x[k]);
-  return '<div class="prd-pipe" style="grid-template-columns:repeat(' + show.length + ',minmax(100px,1fr))">' + show.map((k) => { const v = x[k] || 'na', h = v !== 'done' && v !== 'na' ? prdHoldOf(b, k) : null, p = pc(k);
+  return '<div class="prd-pipe" style="grid-template-columns:repeat(' + show.length + ',minmax(' + (show.length >= 6 ? 104 : 118) + 'px,1fr))">' + show.map((k) => { const v = x[k] || 'na', h = v !== 'done' && v !== 'na' ? prdHoldOf(b, k) : null, p = pc(k);
     return '<span class="pp pp-' + PRD_DOT[v][1] + (v === 'na' ? (prdNa(b, k).no ? ' pp-no' : ' pp-wait') : '') + (h ? ' pp-hold' : '') + '"' + (v === 'na' ? '' : ' data-act="prdGoDoc" data-oid="' + esc(b.oid) + '" data-t="' + esc(k) + '" role="button" tabindex="0"') + ' title="' + esc((v === 'na' ? '' : 'แตะ = เปิดเอกสาร ') + prdOvT(k) + ': ' + st(k) + (dt(k) ? ' · ' + dt(k) : '') + (ex(k) ? ' — ' + ex(k) : '') + (h ? ' · ⏸ ' + (PRD_HOLD_R[h.r] || 'รอ') + ' ' + h.n + ' รายการ' + (h.mat ? ' — ' + h.mat : '') + (h.note ? ' — ' + h.note : '') + (h.due ? ' · คาดเข้า ' + prdIso(h.due) : '') : '')) + '">' + (v === 'done' ? '<i>' + icon('check', 'xs') + '</i>' : '') +
-      '<b class="pp-k">' + esc(prdOvT(k)) + '</b>' + prdPpDue213(b, k, v) + '<span class="ps">' + (v === 'na' ? icon(prdNa(b, k).no ? 'x' : 'clock', 'xs') + ' ' : '') + esc(st(k)) + '</span>' + (dt(k) ? '<span class="pd">' + esc(dt(k)) + '</span>' : '') +
+      '<b class="pp-k">' + esc(prdOvT(k)) + '</b>' + prdPpDue213(b, k, v) + '<span class="ps">' + (v === 'na' ? icon(prdNa(b, k).no ? 'x' : 'clock', 'xs') + ' ' : '') + esc(st(k)) + '</span>' + (dt(k) ? '<span class="pd">' + esc(dt(k).replace(/(เสร็จ \d+\/\d+) (รายการ|ใบ)$/, '$1')) + '</span>' : '') +
       (() => { const a = v !== 'na' && v !== 'sent' ? prdStAt(b, k) : null; return a ? '<span class="pt" title="' + esc('กดสถานะล่าสุด ' + fmtDT(a.at) + (a.by ? ' · โดย ' + a.by : '')) + '">🕑 ' + esc(prdAtTxt(a.at)) + (a.by ? ' · ' + esc(a.by) : '') + '</span>' : ''; })() +   /* PSN V2.0.5 */
       (p >= 0 ? '<span class="pp-bar" aria-hidden="true"><s style="width:' + p + '%"></s></span>' : '') + prdPpIss215(b, k, v) + '</span>'; }).join('') + '</div>';
 }
@@ -5956,7 +6214,7 @@ function prdOverview(r, all, tb, sub) {
       '<div class="card" style="margin-top:12px"><div class="card-b">' +
         '<div class="sbox">' + icon('search', 'sm') + '<input class="input" type="search" id="prd-q" data-inp="prdQ" value="' + esc(PRD.q) + '" placeholder="ค้นเลขงาน / ชื่องาน / Item Id / LOT" aria-label="ค้นหางาน"></div>' +
         '<div class="prd-flt"><div class="chips">' + chips + '</div>' + sorts + '</div>' + tick + atChips + '</div>' +
-        '<div class="table-wrap"><table class="t resp prd-tbl prd-tbl-all"><thead><tr><th>งาน (Order)</th><th>ค้างอยู่ที่' + tipI(spnTip('ov_at'), 'ค้างอยู่ที่') + '</th><th class="prd-pipe-th">สถานะแต่ละส่วน' + tipI(spnTip('ov_st'), 'สถานะแต่ละส่วน') + '<div class="prd-pipe-h" style="grid-template-columns:repeat(' + show.length + ',minmax(100px,1fr))">' + show.map((k) => '<span>' + esc(prdOvT(k)) + '</span>').join('') + '</div></th><th>วันติดตั้ง</th><th aria-label="ดูเอกสาร"></th><th>อัปเดต</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="t resp prd-tbl prd-tbl-all"><thead><tr><th>งาน (Order)</th><th>ค้างอยู่ที่' + tipI(spnTip('ov_at'), 'ค้างอยู่ที่') + '</th><th class="prd-pipe-th">สถานะแต่ละส่วน' + tipI(spnTip('ov_st'), 'สถานะแต่ละส่วน') + '<div class="prd-pipe-h" style="grid-template-columns:repeat(' + show.length + ',minmax(' + (show.length >= 6 ? 104 : 118) + 'px,1fr))">' + show.map((k) => '<span>' + esc(prdOvT(k)) + '</span>').join('') + '</div></th><th>วันติดตั้ง</th><th aria-label="ดูเอกสาร"></th><th>อัปเดต</th></tr></thead><tbody>' +
           (rows || '<tr><td colspan="6">' + (all.length ? empty('search', 'ไม่มีงานตามที่ติ๊ก', 'กด “ล้างตัวกรอง” หรือเลือก “ทั้งหมด”') : empty('factory', 'ยังไม่มีงานจากแผน', 'งานที่แผนกด “📤 ส่งเอกสารเข้า App ไลน์ผลิต” ใน Production จะขึ้นที่นี่')) + '</td></tr>') +
           '<tr id="prd-none" class="hidden"><td colspan="6">' + empty('search', 'ไม่พบงานที่ค้น', 'ลองคำค้นอื่น') + '</td></tr></tbody></table></div></div>' + prdRemCard() };   /* V1.8.5 */
 }
@@ -6406,7 +6664,7 @@ function bkInsEd(x) {
 on('plInsEd', (el) => {
   const oid = el.dataset.oid; if (el.dataset.clear) { bkInsAsk(oid, ''); return; }
   const box = el.closest('.pl-ins-ed'), v = box ? ((box.querySelector('[data-pl=ins]') || {}).value || '') : '';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { toast('เลือกวันติดตั้งใหม่ก่อน', 'err'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { fBad(box && box.querySelector('[data-pl=ins]'), 'เลือกวันติดตั้งใหม่ก่อน'); return; }
   bkInsAsk(oid, v);
 });
 /* ส่วนงานของ Order: ปิดผิว · งานสี · แต่ละแผนก — กำหนดจบเดิม / ใหม่ · ตั้งเอง (ไม่ขยับ) · เสร็จแล้ว */
@@ -6923,6 +7181,24 @@ function prdTDragInit() {   /* ลากแท็บ: pointer (เมาส์ /
 }
 on('prdF', (el) => { PRD.f[el.dataset.t] = el.dataset.f; rerender(); });
 on('prdSo', (el) => { PRD.so[el.dataset.t] = el.dataset.s; rerender(); });
+function fBad(el, msg) {   /* PSN V2.0.16 (ผู้ใช้ 16:53): ช่องที่ต้องใส่แต่ยังไม่ได้ใส่ = กรอบแดง + ข้อความใต้ช่อง · แก้ช่องนั้น = หายเอง */
+  el = typeof el === 'string' ? $(el) : el; if (!el) { toast(msg, 'err'); return; }
+  const f = el.closest('.field') || el.parentElement; el.classList.add('bad');
+  if (f) { f.classList.add('f-bad'); let m = f.querySelector(':scope > .f-err'); if (!m) { m = document.createElement('div'); m.className = 'f-err'; m.setAttribute('role', 'alert'); f.appendChild(m); } m.textContent = msg; }
+  try { if (el.focus) el.focus(); el.scrollIntoView({ block: 'center' }); } catch (e) { /* */ }
+  toast(msg, 'err');
+}
+function fClr(f) { if (!f) return; f.classList.remove('f-bad'); f.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad')); const m = f.querySelector(':scope > .f-err'); if (m) m.remove(); }
+['input', 'change'].forEach((t) => document.addEventListener(t, (e) => { const f = e.target && e.target.closest ? e.target.closest('.f-bad') : null; if (f) fClr(f); }));
+on('prdIssCell', async (el) => {   /* PSN V2.0.16: กดป้ายในกล่องแผนก (ภาพรวม) = หน้าต่างรายละเอียด · กดส่วนอื่นของกล่อง = เปิดเอกสารเหมือนเดิม */
+  const oid = el.dataset.oid, k = el.dataset.t, b = prdBrief(oid); if (!b) return;
+  if (!ISS.rows || !ISS.at || Date.now() - ISS.at > 60000) { try { await prdIssLoad(true); } catch (e) { /* ใช้สรุปจากภาพรวม */ } }
+  const x = (b.hold && b.hold[k]) || {}, hold = +x.n > 0;
+  modal({ title: icon(hold ? 'pause' : 'chat') + ' ' + esc(prdOvT(k)) + ' · ' + (hold ? 'เรื่องที่ติด' + (+x.nn ? ' / หมายเหตุ' : '') : 'หมายเหตุ'), sub: 'Order <b class="mono">' + esc(prdOno(b.iid, oid)) + '</b>' + (b.title && b.title !== oid ? ' · ' + esc(b.title) : ''),
+    body: '<div class="iss-dl">' + prdIssDet216(b, k) + '</div>',
+    foot: '<button class="btn" data-act="closeOv">ปิด</button><button class="btn primary" data-act="prdIssGo" data-oid="' + esc(oid) + '" data-t="' + esc(k) + '">' + icon('file', 'sm') + ' เปิดหน้างาน</button>' });
+});
+on('prdIssGo', (el) => { const oid = el.dataset.oid; closeOverlay(); PRD.tab[oid] = el.dataset.t; go('#/prd/o/' + encodeURIComponent(oid)); });
 on('prdGoDoc', (el) => { PRD.tab[el.dataset.oid] = el.dataset.t; go('#/prd/o/' + encodeURIComponent(el.dataset.oid)); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('prd-row')) { PRD.tab[e.target.dataset.oid] = e.target.dataset.t; go('#/prd/o/' + encodeURIComponent(e.target.dataset.oid)); } });
 /* Admin: ตั้งค่าไลน์ผลิต — งานสีเข้าแผนกสีก่อนวันติดตั้งกี่วัน (มาตรฐาน 21) · ส่วนงานของบัญชีฝ่ายผลิต */
@@ -7050,11 +7326,12 @@ on('puSave', async (el) => {
   if (!isNew && !u0) return;
   const d = { name: g('name').value.trim(), phone: g('phone').value.trim(), username: g('username').value.trim().toLowerCase(), password: g('password').value, role: 'production', cid: '', active: g('active').checked };
   const st = $$('#pu [name=st]').filter((x) => x.checked).map((x) => x.value), ro = g('ro').checked, mgr = !!(g('mgr') && g('mgr').checked);
-  if (!d.name || !/^[a-z0-9._-]{3,32}$/.test(d.username)) { toast('กรอกชื่อ และ Username (a-z, 0-9, . _ - ยาว 3–32 ตัว)', 'err'); return; }
-  if (liveUsers().some((u) => u.username === d.username && u.id !== el.dataset.id)) { toast('Username นี้มีผู้ใช้แล้ว (รวมบัญชีใน CN)', 'err'); return; }
-  if ((isNew || d.password) && d.password.length < 4) { toast('Password อย่างน้อย 4 ตัวอักษร', 'err'); return; }   /* V2.0.0: เดิม 8 */
+  if (!d.name) { fBad(g('name'), 'กรอกชื่อ-นามสกุล'); return; }
+  if (!/^[a-z0-9._-]{3,32}$/.test(d.username)) { fBad(g('username'), 'Username ใช้ a-z 0-9 . _ - ยาว 3–32 ตัว'); return; }
+  if (liveUsers().some((u) => u.username === d.username && u.id !== el.dataset.id)) { fBad(g('username'), 'Username นี้มีผู้ใช้แล้ว (รวมบัญชีใน CN)'); return; }
+  if ((isNew || d.password) && d.password.length < 4) { fBad(g('password'), 'Password อย่างน้อย 4 ตัวอักษร'); return; }   /* V2.0.0: เดิม 8 */
   if (d.password) d.password = pwStore(d.password);   /* V2.0.0: 4–7 ตัว = ต่อท้ายให้ยาวพอสำหรับระบบล็อกอิน (เข้าระบบพิมพ์แค่ 4–7 ตัว) */
-  if (!st.length && !g('stall').checked) { toast('เลือกแผนก / ส่วนงานอย่างน้อย 1 อย่าง หรือ “ทุกส่วนงาน”', 'err'); return; }
+  if (!st.length && !g('stall').checked) { fBad($('#pu .pu-st'), 'เลือกแผนก / ส่วนงานอย่างน้อย 1 อย่าง หรือ “ทุกส่วนงาน”'); return; }
   if (!isNew) d.id = u0.id;
   await callFn('cn-users', { action: isNew ? 'create' : 'update', user: d });
   await refresh();
@@ -7249,7 +7526,7 @@ function archDetail(x) {
   const docs = (Array.isArray(v.docs) && v.docs.length ? v.docs : (r.docs || []).filter((d) => d.kind === 'lm').map((d) => ({ no: d.no, lines: d.lines, ist: d.ist, st: d.lm_st, gotAt: d.got_at, gotBy: d.got_by, doingAt: d.doing_at, doingBy: d.doing_by, doneAt: d.done_at, doneBy: d.done_by, issuedAt: d.issued_at, cancelled: d.cancelled })));
   const lmH = safe(() => docs.map((d) => {
     const L = Array.isArray(d.lines) ? d.lines : [], K = Array.isArray(d.keys) && d.keys.length === L.length ? d.keys : archKeys(L), I = d.ist || {};
-    ev(d.issuedAt, '', 'ออกใบปิดผิว ' + (d.no || ''), 'lm');
+    ev(d.issuedAt, '', 'ออกเอกสารใบปิดผิว ' + (d.no || ''), 'lm');   /* PSN V2.0.17 */
     [['got', 'รับงาน'], ['doing', 'เริ่มทำ'], ['done', 'เสร็จ']].forEach((s) => ev(d[s[0] + 'At'], d[s[0] + 'By'], 'ใบปิดผิว ' + (d.no || '') + ' · ' + s[1] + ' (ทั้งใบ)', 'lm'));
     const rows = L.map((ln, i) => { const s = I[K[i]] || {}; if (s.at) ev(s.at, s.by, 'ใบปิดผิว ' + (d.no || '') + ' · ' + (ln.code || '') + ' → ' + (ARCH_SK[s.st] || s.st || ''), 'lm');
       return '<tr><td class="r">' + (i + 1) + '</td><td data-l="รหัส" class="mono">' + archT(ln.code) + '</td><td data-l="รายการ">' + archT(ln.name) + '</td><td data-l="จำนวน" class="r nw">' + archT(ln.qty) + ' ' + archT(ln.unit || '') + '</td><td data-l="สถานะ">' + archStH(s.st, s.at, s.by) + '</td></tr>'; });
@@ -7672,7 +7949,7 @@ on('prdPurgeOk', async (el) => {
 on('prdRmGo', (el) => { closeOverlay(); go('#/prd/o/' + encodeURIComponent(el.dataset.oid)); });
 on('prdTab', (el) => { PRD.tab[el.dataset.oid] = el.dataset.t; rerender(); });
 on('prdReload', async (el) => { const oid = el.dataset.oid; PRD.err[oid] = ''; await refresh(); await prdLoad(oid, true); rerender(); });
-function prdSent(at, by, t) { return '<div class="prd-moh small muted">' + icon('clock', 'sm') + '<span>' + (t || 'แผนส่งจาก Production') + ' ' + (at ? fmtDT(at) + (by ? ' · ' + esc(by) : '') : '—') + '</span></div>'; }
+function prdSent(at, by, t) { return '<div class="prd-moh small muted">' + icon('clock', 'sm') + '<span>' + (t || 'ออกเอกสารจาก Production') + ' ' + (at ? fmtDT(at) + (by ? ' · ' + esc(by) : '') : '—') + '</span></div>'; }
 function prdProg(k, ref, st, c) {   /* ความคืบหน้า + ปุ่มไปหน้าติ๊กสถานะ */
   return '<div class="spn-jp"><div class="spn-wp-h"><span>ความคืบหน้า · ' + prdCntTxt(c) + '</span><b>' + prdPct(c, st) + '%</b></div>' + prdBar(c, true) +
     '<a class="btn ' + (prdCan(k) ? 'primary' : '') + ' spn-jgo" href="' + prdWHref(k, ref) + '">' + icon(prdCan(k) ? 'check' : 'eye', 'sm') + ' ' + (prdCan(k) ? 'ติ๊กสถานะ' : 'ดูรายการ') + ' ' + icon('chevRight', 'xs') + '</a></div>';
@@ -7712,7 +7989,7 @@ function prdLmHtml(oid, docs, r, o) {
     return '<div class="card prd-doc' + (off ? ' off' : d.st === 'done' ? ' ok' : '') + '"><div class="card-h"><h2><span class="mono">' + esc(d.no) + '</span> ' +
         (d.removedAt ? '<span class="badge t-red">Admin ลบแล้ว (ซ่อนจากทุกคน)</span>' : off ? '<span class="badge t-gray">' + (d.gone ? 'ไม่อยู่ในรอบที่แผนส่งล่าสุด' : 'ยกเลิกแล้ว') + '</span>' : prdBadge('lm', d.st) + prdTmB(prdTmAt(d, d.st, d.ist))) +
         (edited ? ' <span class="badge t-red">แผนแก้ใบหลังรับงาน ' + fmtDT(d.at) + '</span>' : '') + (+d.orders > 1 ? ' <span class="badge t-violet">รวม ' + d.orders + ' Order</span>' : '') + (a.due || a.note ? ' ' + prdAdmTag() : '') + '</h2>' +
-        '<span class="small muted">ออกใบ ' + prdD(d.issuedAt) + ab + '</span></div><div class="card-b">' + (d.removedAt ? '<div class="small muted" style="margin-bottom:8px">ลบโดย ' + esc(d.removedBy || 'Admin') + ' ' + fmtDT(d.removedAt) + '</div>' : '') +
+        '<span class="small muted">ออกเอกสาร ' + prdD(d.issuedAt) + ab + '</span></div><div class="card-b">' + (d.removedAt ? '<div class="small muted" style="margin-bottom:8px">ลบโดย ' + esc(d.removedBy || 'Admin') + ' ' + fmtDT(d.removedAt) + '</div>' : '') +
 
       '<div class="prd-lmh">' + (ldu ? '<div class="prd-due' + (d.st !== 'done' && prdLate(ldu) ? ' late' : '') + '"><span>วันกำหนดเสร็จ (ปิดผิว)</span><b>' + prdIso(ldu) + '</b>' + (lin ? '<span class="xs">วันติดตั้ง ' + prdIso(lin) + '</span>' : '') +
           (a.due ? '<span class="xs">Admin แก้ · เดิม ' + ((d.headOrig || {}).due ? prdIso(d.headOrig.due) : '—') + '</span>' : '') + '</div>' : '') +
@@ -7753,11 +8030,15 @@ function prdCutHtml(oid, D) {
 }
 
 /* ใบส่งทำสี (คัดเฉพาะชิ้นที่มี N00S · ฟอร์มเดียวกับในใบสั่งตัดของ Production) */
+function prdPaintSt(D) {   /* PSN V2.0.16: สถานะงานสีต่อรหัสสี (ใบส่งทำสีที่พิมพ์จาก PSN) */
+  const W = prdWork('paint', D.order.oid, D), c = (D.cut || {}).colors || [], HM = prdHoldMap(D, 'paint', ''), m = {}; if (!W) return m;
+  W.items.forEach((x, i) => { const v = { st: x.st, h: HM[x.key] || null }; if (x.key === '__all') c.forEach((z) => { m[z.code] = v; }); else if (c[i]) m[c[i].code] = v; }); return m;
+}
 function prdPaintData(D) {
   const c = D.cut || {}, o = D.order;
   const b = prdBrief(o.oid) || {}, P = o.due || b.pdue || {};   /* V1.5: กำหนดจบงานสี · วันติดตั้งออกเฉพาะเมื่อ Production เปิด “แสดงวันติดตั้งในเอกสาร” */
   return { no: prdPnoOk(o.pno) || prdPnoOk(b.pno) || '', job: o.oid, title: o.title, iid: o.iid, lot: o.lot || '', ref: c.paintOnly ? 'งานสีจากแผน' : 'ใบสั่งตัด + งานสี จากแผน', sentAt: o.cutAt, sentBy: o.cutBy, colors: c.colors || [], parts: c.parts || [], more: c.more || 0,
-    due: prdDueOf(Object.assign({}, b, { pdue: P }), 'paint'), install: b.install || '', showInstall: !!P.show };
+    due: prdDueOf(Object.assign({}, b, { pdue: P }), 'paint'), install: b.install || '', showInstall: !!P.show, st: prdPaintSt(D) };   /* PSN V2.0.16: + สถานะต่อสี */
 }
 on('prdPaintPrint', (el) => { const D = PRD.det[el.dataset.oid]; if (!D) return; if (!PAINTDOC_open(prdPaintData(D))) toast('เปิดแท็บใหม่ไม่ได้ — อนุญาตป๊อปอัปของเว็บนี้ก่อน', 'err'); });
 function prdPaintHtml(oid, D) {
@@ -7769,7 +8050,7 @@ function prdPaintHtml(oid, D) {
   const cf = PRD.cf[oid] || '', PL = cf ? P.filter((p) => p.top === cf || p.bot === cf) : P;
   const face = (v) => v ? '<span class="prd-cc">' + prdSw(v) + '<span class="mono">' + esc(v) + '</span></span>' : '<span class="muted">—</span>';
   const side = (p) => p.top && p.bot ? (p.top === p.bot ? '2 หน้า' : 'บน / ล่าง ต่างสี') : p.top ? 'หน้าบน' : 'หน้าล่าง';
-  return prdCutAdm(oid, D) + prdSent(o.cutAt, o.cutBy, c.paintOnly ? 'แผนส่งงานสี' : 'แผนส่งใบสั่งตัดไม้ + งานสี (เดิม)') + prdStageCard('paint', oid, x, prdEditedAfter(D, 'paint'), Object.values(prdHoldMap(D, 'paint', ''))) +
+  return prdCutAdm(oid, D) + prdSent(o.cutAt, o.cutBy, c.paintOnly ? 'ออกเอกสารงานสี' : 'ออกเอกสารใบสั่งตัดไม้ + งานสี (เดิม)') + prdStageCard('paint', oid, x, prdEditedAfter(D, 'paint'), Object.values(prdHoldMap(D, 'paint', ''))) +
     '<div class="card prd-paint"><div class="card-h"><h2><span>ใบส่งทำสี ' + (prdPnoOk(o.pno) ? prdIdl(prdPnoOk(o.pno)) + ' ' : '') + '— ' + prdQty(c.pcs) + ' ชิ้น · ' + C.length + ' สี · รวม <span class="prd-big">' + prdM2(c.total) + '</span> ตร.ม.</span></h2>' +
       '<button class="btn primary" data-act="prdPaintPrint" data-oid="' + esc(oid) + '">' + icon('print', 'sm') + ' พิมพ์ใบส่งทำสี</button></div><div class="card-b">' +
       '<div class="table-wrap"><table class="t resp prd-lines"><thead><tr><th>รหัสสี</th><th>ชื่อสี</th><th class="r">ชิ้น</th><th class="r">ตร.ม.</th><th>สเปกไม้</th></tr></thead><tbody>' +
