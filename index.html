@@ -1475,6 +1475,18 @@ a.spn-row .sr-p b{font-size:19px;min-width:52px}
 .upd-b .ico{width:19px;height:19px}.upd-b i{display:none;position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#EF4444;border:2px solid #fff}.upd-b.new{background:#16A34A;border-color:#16A34A;color:#fff}.upd-b.new i{display:block}
 .upd-b.side{margin-left:auto;margin-right:4px}.upd-b.spin .ico{animation:updspin .8s linear infinite}@keyframes updspin{to{transform:rotate(360deg)}}
 #updBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);background:#065F46;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-size:14.5px;font-weight:700;box-shadow:0 8px 24px rgba(2,6,23,.3)}
+#updPop{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:16px}
+#updPop .up-bg{position:absolute;inset:0;background:rgba(14,22,36,.45)}
+#updPop .up-box{position:relative;width:min(420px,calc(100vw - 32px));background:#fff;border:2px solid #A7F3D0;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 18px 48px rgba(2,6,23,.3);color:#1E293B}
+#updPop .up-ic{font-size:40px;line-height:1}
+#updPop .up-ti{font-size:20px;font-weight:800;margin:8px 0 6px;color:#065F46}
+#updPop .up-v{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:10px}#updPop .up-v b{font-size:22px;color:#047857;background:#ECFDF5;border-radius:10px;padding:2px 12px}#updPop .up-v span{font-size:14px;color:#64748B;font-weight:600}
+#updPop .up-t{font-size:15.5px;line-height:1.55;color:#334155;margin-bottom:16px}
+#updPop .up-bt{display:flex;flex-direction:column;gap:8px}
+#updPop .up-bt button{font:inherit;font-size:17px;font-weight:800;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:48px}
+#updPop .up-go{background:#059669;color:#fff;border:0}#updPop .up-go:disabled{opacity:.75;cursor:wait}
+#updPop .up-no{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;font-size:16px!important}
+#updBar button{white-space:nowrap}
 #updBar button{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:9px;padding:7px 14px;background:#fff;color:#065F46;cursor:pointer}#updBar button.x{background:transparent;color:#D1FAE5;padding:7px 8px}
 .si-cn{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.si-no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;border-radius:999px;background:#E2E8F0;color:#1E293B;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;line-height:1}   /* V2.0.8 เลขลำดับรายการ */
 .spn-item.st-done .si-no{background:#DCFCE7;color:#166534}.spn-item.sel .si-no{background:#2563EB;color:#fff}
@@ -2002,7 +2014,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.18' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.19' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -2911,6 +2923,7 @@ function updHtml(cls) {
 function updPaint() {
   document.querySelectorAll('.upd-b').forEach((b) => b.classList.toggle('new', !!UPD.v));
   let bar = document.getElementById('updBar');
+  if (!UPD.v) updPopOff();   /* PSN V2.0.19 */
   if (!UPD.v || UPD.hide === UPD.v) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'updBar'; bar.setAttribute('role', 'status'); document.body.appendChild(bar); }
   bar.innerHTML = '<span>🆕 มีเวอร์ชันใหม่ <b>' + esc(UPD.v) + '</b><span class="cd">' + (UPD.cd ? ' · อัปเดตใน ' + UPD.n + ' วิ' : '') + '</span></span><button type="button" data-act="appUpd">อัปเดตเลย</button><button type="button" class="x" data-act="updHide" aria-label="ไว้ทีหลัง">✕</button>';
@@ -2936,9 +2949,34 @@ async function updNow() {
   try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) { /* */ }
   location.reload();
 }
-on('appUpd', () => { updNow(); });
-on('updHide', () => { UPD.hide = UPD.v; if (UPD.cd) { clearInterval(UPD.cd); UPD.cd = 0; } updPaint(); });   /* ✕ = ไว้ทีหลัง (กลับเข้าแอปครั้งหน้าอัปเอง) */
-function updAuto(v) {   /* ผู้ใช้ 10:56 “30 วิ / 1 นาที / real time”: เจอระหว่างเปิดอยู่ + ไม่ได้กรอกอะไร = นับถอยหลัง 10 วิ แล้วอัปเดตเอง */
+/* PSN V2.0.19 (ผู้ใช้ 02/12 09:01): เจอเวอร์ชันใหม่ระหว่างเปิดแอปอยู่ = popup กลางจอให้กดอัปเดต (ไม่โหลดใหม่เองระหว่างใช้งาน) */
+function updPopIdle() {   /* ว่าง = ไม่ได้กรอกฟอร์ม / ไม่มีหน้าต่างเปิด / ช่องที่โฟกัสอยู่ยังว่าง (หน้าเข้าสู่ระบบโฟกัสช่องชื่อให้เอง) — กันกด Enter แล้วโหลดใหม่ทับงานที่พิมพ์ */
+  try { const o = document.getElementById('overlay'), a = document.activeElement; if (isEditing() || (o && o.classList.contains('on'))) return false;
+    if (a && a.tagName === 'SELECT') return false; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && String(a.value || '').trim()) return false; return true; } catch (e) { return false; }
+}
+function updPopOff() { const p = document.getElementById('updPop'); if (p) p.remove(); }
+function updPop219(v) {
+  if (!v || !UPD.ok || document.getElementById('updPop') || document.visibilityState !== 'visible') return;
+  if (UPD.snz && UPD.snz.v === v && Date.now() < UPD.snz.t) return;   /* ไว้ทีหลัง = เตือนอีกใน 30 นาที */
+  if (!updMayAuto(v) || !updPopIdle()) return;   /* เพิ่งกดอัปเดต (< 10 นาที) / กำลังพิมพ์ / เปิดหน้าต่างอยู่ = แถบด้านบนพอ (เด้งรอบหน้าเมื่อว่าง) */
+  const o = document.createElement('div'); o.id = 'updPop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'updPopTi');
+  o.innerHTML = '<div class="up-bg" data-act="updLater"></div><div class="up-box"><div class="up-ic" aria-hidden="true">🆕</div>'
+    + '<div class="up-ti" id="updPopTi">มีโปรแกรมเวอร์ชันใหม่</div>'
+    + '<div class="up-v"><b>' + esc(v) + '</b><span>เครื่องนี้ใช้ ' + esc(APP_VERSION) + '</span></div>'
+    + '<div class="up-t">กด “อัปเดตเลย” เพื่อโหลดเวอร์ชันล่าสุด<br>ใช้เวลาไม่กี่วินาที · งานที่บันทึกแล้วไม่หาย</div>'
+    + '<div class="up-bt"><button type="button" class="up-go" data-act="appUpd">🔄 อัปเดตเลย</button><button type="button" class="up-no" data-act="updLater">ไว้ทีหลัง</button></div></div>';
+  document.body.appendChild(o);
+  try { o.querySelector('.up-go').focus(); } catch (e) { /* */ }
+}
+function updLater() { UPD.snz = { v: UPD.v, t: Date.now() + 1800000 }; updPopOff(); updPaint(); }
+on('updLater', () => { updLater(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('updPop')) { e.stopPropagation(); updLater(); } }, true);
+on('appUpd', () => { document.querySelectorAll('#updPop .up-go').forEach((b) => { b.disabled = true; b.textContent = '⏳ กำลังโหลด…'; }); updNow(); });
+on('updHide', () => { UPD.hide = UPD.v; UPD.snz = { v: UPD.v, t: Date.now() + 1800000 }; if (UPD.cd) { clearInterval(UPD.cd); UPD.cd = 0; } updPopOff(); updPaint(); });   /* ✕ = ไว้ทีหลัง (กลับเข้าแอปครั้งหน้าอัปเอง) */
+function updAuto(v) {   /* PSN V2.0.19: เจอระหว่างเปิดอยู่ = แถบด้านบน + popup ให้กดอัปเดต (ไม่นับถอยหลังโหลดเอง) */
+  if (v && document.visibilityState === 'visible') { updPaint(); updPop219(v); }
+}
+function updAuto208(v) {   /* เดิม V2.0.8 (ไม่ได้เรียกแล้ว): ผู้ใช้ 10:56 “30 วิ / 1 นาที / real time”: เจอระหว่างเปิดอยู่ + ไม่ได้กรอกอะไร = นับถอยหลัง 10 วิ แล้วอัปเดตเอง */
   if (!v || UPD.hide === v || UPD.cd || !updMayAuto(v) || document.visibilityState !== 'visible') return;
   UPD.n = 10; UPD.cd = setInterval(() => {
     UPD.n--; const t = document.querySelector('#updBar .cd'); if (t) t.textContent = UPD.n > 0 ? ' · อัปเดตใน ' + UPD.n + ' วิ' : '';
@@ -5333,8 +5371,10 @@ on('prdRemT', async (el) => { if (el.dataset.lk === '1') { toast('ยังไ�
 on('prdAck', async (el) => { await prdProgSet(el, 'ack', el.dataset.key, true); });
 /* พิมพ์ใบเบิก + แผนตัดของแผนก (ข้อมูลเดียวกับหน้าจอ · ไม่มีราคา) */
 const PRD_MOBCSS = '<style>@media screen and (max-width:640px){body{padding:10px 8px!important;font-size:12.5px}.bar{margin:-10px -8px 10px!important}td{overflow-wrap:anywhere}td.r,td.c,td.nw,th.r,th.c{overflow-wrap:normal;white-space:nowrap}.t th,.t td{padding:4px!important}.mono{word-break:break-all}.ed{width:100%!important;max-width:230px}.box{min-width:0!important;width:100%}.pt{flex-basis:110px!important}.pk{flex-basis:96px!important}.hd{flex-wrap:wrap}}<\/style>';   /* V2.0.8: ใบพิมพ์บนมือถือ */
+const PRT_PICK219 = "(function () {\n  /* PSN V2.0.19 (ผู้ใช้ 02/12 09:42–09:43 “ตอนพิมพ์ใน PSN ให้เลือกปริ้นแต่ละส่วนได้เหมือนโปรแกรมโปรดักชั่น เช่น ส่วนที่ 1 อย่างเดียว”)\n     ใบพิมพ์ที่มีหลายส่วน (หัวข้อ h2 · ใบส่งทำสี = สรุปตามสี + แต่ละสี) → แถบบนสุดมีช่องติ๊ก “เลือกส่วนที่จะพิมพ์” · ติ๊กออก = ซ่อนทั้งบนจอและตอนพิมพ์\n     หัวใบ / ข้อมูล Order / ลายเซ็น พิมพ์เสมอ · ไม่เลือกเลย = ปุ่มพิมพ์กดไม่ได้ · ไม่จำค่า (เปิดใหม่ = ครบทุกส่วน) */\n  var bar = document.querySelector('.ptbar') || document.querySelector('.bar'); if (!bar || document.getElementById('pskBox')) return;\n  var STOP = /(^|\\s)(note|signs|sign|nt|foot|sec|pst|bar|ptbar|empty)(\\s|$)/;\n  var secs = [], i;\n  var lab = function (h) { var c = h.cloneNode(true), sm = c.querySelectorAll('small'); for (var k = 0; k < sm.length; k++) sm[k].parentNode.removeChild(sm[k]); return String(c.textContent || '').replace(/\\s+/g, ' ').trim(); };\n  var hs = document.querySelectorAll('h2');\n  for (i = 0; i < hs.length; i++) {\n    var g = [hs[i]], n = hs[i].nextElementSibling;\n    while (n && n.tagName !== 'H2' && !STOP.test(n.className || '')) { g.push(n); n = n.nextElementSibling; }\n    secs.push({ lab: lab(hs[i]), els: g });\n  }\n  var cs = document.querySelectorAll('.sec');\n  for (i = 0; i < cs.length; i++) {\n    var b = cs[i].querySelector('.band'), m = b ? b.querySelector('.mono') : null, t = '';\n    if (m) { var x = m.nextSibling; while (x && !(x.nodeType === 1 && /(^|\\s)sp(\\s|$)/.test(x.className || ''))) { t += x.textContent || ''; x = x.nextSibling; } }\n    secs.push({ lab: 'สี ' + (m ? String(m.textContent || '').trim() : String(i + 1)) + (t.replace(/\\s+/g, ' ').trim() ? ' ' + t.replace(/\\s+/g, ' ').trim() : ''), els: [cs[i]] });\n  }\n  if (secs.length < 2) return;\n  var st = document.createElement('style');\n  st.textContent = '.pskip{display:none!important}.bar{flex-wrap:wrap}#pskBox{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;margin-top:2px;background:#fff;border:1.5px solid #93C5FD;border-radius:10px;font-size:14px;color:#1e293b}'\n    + '#pskBox b{font-size:14px;color:#1e3a8a;margin-right:2px}#pskBox label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;padding:3px 0;min-height:30px}#pskBox input{width:19px;height:19px;margin:0;flex:none;accent-color:#2563EB}'\n    + '#pskBox .pa{font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:7px;border:1px solid #93C5FD;background:#EFF6FF;color:#1d4ed8;cursor:pointer}#pskBox .pw{color:#b91c1c;font-weight:700;font-size:13px}'\n    + '@media print{#pskBox{display:none!important}}';\n  document.head.appendChild(st);\n  var box = document.createElement('div'); box.id = 'pskBox'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'เลือกส่วนที่จะพิมพ์');\n  var h = '<b>🖨 เลือกส่วนที่จะพิมพ์:<\/b>';\n  for (i = 0; i < secs.length; i++) h += '<label><input type=\"checkbox\" data-psk=\"' + i + '\" checked> <span><\/span><\/label>';\n  h += '<button type=\"button\" class=\"pa\" data-pska=\"1\">ทุกส่วน<\/button><span class=\"pw\" hidden>ยังไม่ได้เลือกส่วน — เลือกอย่างน้อย 1 ส่วน<\/span>';\n  box.innerHTML = h;\n  var sp = box.querySelectorAll('label span'); for (i = 0; i < sp.length; i++) sp[i].textContent = secs[i].lab;\n  bar.appendChild(box);\n  var pbs = bar.querySelectorAll('button[onclick*=\"print\"]');\n  var paint = function () {\n    var on = 0, L = box.querySelectorAll('[data-psk]');\n    for (var k = 0; k < L.length; k++) { var s = secs[+L[k].getAttribute('data-psk')]; if (L[k].checked) on++; for (var j = 0; j < s.els.length; j++) { if (L[k].checked) s.els[j].classList.remove('pskip'); else s.els[j].classList.add('pskip'); } }\n    var w = box.querySelector('.pw'); if (w) w.hidden = on > 0;\n    for (var q = 0; q < pbs.length; q++) { pbs[q].disabled = on === 0; pbs[q].style.opacity = on === 0 ? '.45' : ''; }\n  };\n  box.addEventListener('change', paint);\n  box.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('[data-pska]') : null; if (!a) return; var L = box.querySelectorAll('[data-psk]'); for (var k = 0; k < L.length; k++) L[k].checked = true; paint(); });\n})();\n";   /* PSN V2.0.19: แถบ “เลือกส่วนที่จะพิมพ์” ในใบพิมพ์ (src/prtpick219.js) */
+function prdPick219(html) { const i = html.lastIndexOf('<\/bo' + 'dy>'); return i < 0 ? html : html.slice(0, i) + '<scr' + 'ipt>' + PRT_PICK219 + '<\/scr' + 'ipt>' + html.slice(i); }
 function prdOpenDoc(html) {   /* PSN V2.0.8: เปิดเป็นหน้าของตัวเอง (blob) — มือถือเต็มจอ (เดิมเขียนลงแท็บว่าง = ซูมค้างแบบจอคอม เล็ก ⅓ จอ) */
-  html = String(html).replace('<\/he' + 'ad>', PRD_MOBCSS + '<\/he' + 'ad>');   /* มือถือ: ตารางย่อพอดีจอ (พิมพ์ A4 เหมือนเดิม) */
+  html = prdPick219(String(html).replace('<\/he' + 'ad>', PRD_MOBCSS + '<\/he' + 'ad>'));   /* PSN V2.0.19: + เลือกส่วนที่จะพิมพ์ */   /* มือถือ: ตารางย่อพอดีจอ (พิมพ์ A4 เหมือนเดิม) */
   let w = null, u = '';
   try { u = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' })); w = window.open(u, '_blank'); } catch (e) { w = null; }
   if (w) { setTimeout(() => { try { URL.revokeObjectURL(u); } catch (e) { /* */ } }, 900000); return true; }   /* 15 นาที (กดรีเฟรชแท็บพิมพ์หลังจากนั้น = ว่าง → กดพิมพ์ใหม่จากแอป) */
