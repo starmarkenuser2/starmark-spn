@@ -1597,6 +1597,10 @@ a.spn-row .sr-p b{font-size:19px;min-width:52px}
 a.prd-mgo{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line);border-left:5px solid var(--s-sent);border-radius:9px;background:#fff;color:inherit;text-decoration:none}
 a.prd-mgo:hover{border-color:#A78BFA;text-decoration:none}a.prd-mgo.st-got{border-left-color:var(--s-got)}a.prd-mgo.st-doing{border-left-color:var(--s-doing)}a.prd-mgo.st-done{border-left-color:var(--s-done)}a.prd-mgo.on{outline:2px solid #7C3AED;outline-offset:1px}
 .prd-mgw .prd-mg{margin:8px 0 0;border:1px dashed #C4B5FD;border-radius:10px}
+/* PSN V2.0.23: แบบผลิตใบรวม — เลือก Order */
+.prd-snn{display:inline-block;min-width:18px;margin-left:2px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.28);font-size:12px;line-height:18px;text-align:center}
+.prd-snl{display:flex;flex-direction:column;gap:8px}.prd-snr{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.prd-snt{display:flex;flex-direction:column;min-width:0}.prd-snt b{font-size:15px}.prd-snb{display:flex;gap:6px;flex-wrap:wrap}
 /* V1.9.5: 1 ช่อง (คำนำหน้า + ค่า) = 1 ก้อน — ไม่ตัดกลางค่า เช่น “RE- / 0069-…” · ยาวกว่าจอจริง ๆ ถึงตัดในก้อน */
 .sr-h b.prd-idl,.spn-wt b.prd-idl,b.prd-idl{overflow-wrap:normal;word-break:normal}
 .prd-idl .prd-idp{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:baseline}
@@ -2026,7 +2030,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.22' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.23' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5231,8 +5235,8 @@ function prdUnits(k) {
     if (!PRD.lq.open) return null;
     return prdLmSet(PRD.lq.open.concat(PRD.lq.done || [])).map((g) => { const d = g.lead, h = d.head || {}, O = prdLmOrd(g), mu = O.length > 1;   /* PSN V2.0.22: ใบรวม (เลขเดียวกันหลาย Order) = การ์ดเดียว */
       const w1 = d.st !== 'sent' && d.gotAt && d.at && new Date(d.at) > new Date(d.gotAt) ? 'แผนแก้ใบหลังรับงาน ' + fmtDT(d.at) : '', w2 = mu && O.some((x) => x.st !== d.st) ? 'สถานะแต่ละ Order ในใบยังไม่ตรงกัน — ติ๊กที่ใบนี้ครั้งถัดไป = ทุก Order ตรงกัน' : '';
-      return { k, ref: d.id, oid: d.oid, no: d.no, docNo: d.no, lot: LOTS[d.oid] || h.lot || '', sn: prdSnOf(prdBrief(d.oid)), job: d.oid, iid: mu ? O.map((x) => prdOno(x.iid, x.oid)).join(', ') : d.iid || '', title: mu ? O.map((x) => name(x.oid, x.title)).filter(Boolean).join(' · ') : name(d.oid, d.title),
-        due: mu ? prdLmDueMin(O) : prdLmDue(d, d.adm === true), dueL: 'กำหนดเสร็จ', cnt: d.cnt || prdCnt0, st: d.st, adm: d.adm === true, mu: mu ? O.length : 0,
+      return { k, ref: d.id, oid: d.oid, no: d.no, docNo: d.no, lot: mu ? Array.from(new Set(O.map((x) => LOTS[x.oid] || h.lot || '').filter(Boolean))).join(', ') : LOTS[d.oid] || h.lot || '', sn: prdSnOf(prdBrief(d.oid)), job: d.oid, iid: mu ? O.map((x) => prdOno(x.iid, x.oid)).join(', ') : d.iid || '', title: mu ? O.map((x) => name(x.oid, x.title)).filter(Boolean).join(' · ') : name(d.oid, d.title),
+        due: mu ? prdLmDueMin(O) : prdLmDue(d, d.adm === true), dueL: 'กำหนดเสร็จ', sns: mu ? O.map((x) => ({ n: prdOno(x.iid, x.oid), t: name(x.oid, x.title), u: prdSnOf(prdBrief(x.oid)) })) : null,   /* V2.0.23 */ cnt: d.cnt || prdCnt0, st: d.st, adm: d.adm === true, mu: mu ? O.length : 0,
         meta: (prdLmMu(d) ? 'ใบรวม ' + (mu ? O.length : d.orders) + ' Order · ' : '') + d.lines.length + ' รายการ · ออกเอกสาร ' + fmtDT(d.issuedAt) + (h.reqNo ? ' · เลขที่ใบเบิก ' + h.reqNo : ''), note: d.note || '',   /* V1.9.4: LOT อยู่หัวงาน */
         warn: [w1, w2].filter(Boolean).join(' · '), pq: [d.no, h.lot, h.reqNo].concat(...O.map((x) => [x.oid, x.title, x.iid])).join(' ').toUpperCase() }; });
   }
@@ -5734,7 +5738,7 @@ route(/^\/prd\/orders$/, 'prd', () => {
     body = '<div class="prd-flt"><div class="chips">' + chips + '</div><span class="xs muted">เรียงตามวันกำหนด (ใกล้สุดก่อน)' + (f === 'todo' ? ' · แบ่งกลุ่ม เลยกำหนด / วันนี้–พรุ่งนี้ / 7 วัน' : '') + ' · แตะเพื่อดูรายการและติ๊กสถานะ</span></div>' +
       '<div class="spn-list">' + (rows.length ? rows.map((u, ix) => { const done = prdUnitDone(u), gk = f === 'todo' ? prdDg(u) : '';   /* V1.8.5: หัวกลุ่มวันกำหนด */
         return (gk && (!ix || prdDg(rows[ix - 1]) !== gk) ? prdDgHead(gk, rows) : '') + '<a class="spn-row prd-qc st-' + (done ? 'done' : (u.st || 'sent')) + (u.hold ? ' st-hold' : '') + '" href="' + prdWHref(u.k, u.ref) + '" data-pq="' + esc(u.pq) + '"' + (gk ? ' data-g="' + gk + '"' : '') + '>' + prdDueBox(u, done) +
-          '<span class="sr-h">' + prdIdl(u.docNo, u.lot, u.iid, u.job) + folMark(u.oid) + '<span class="sr-st"><span class="sr-st1">' + prdBadge(u.k, u.st) + prdSnChip(u.sn, prdOno(u.iid, u.job)) + '</span>' + prdStTmH(u.oid, u.k, u.st) + '</span></span><span class="sr-b">' +   /* V1.9.5: หัวงานเป็นลูกตรงของการ์ด (จัดวางด้วย grid) · 📐 แบบผลิต + แชร์ */   /* V1.9.4: เลขที่เอกสาร / LOT / Item ID */
+          '<span class="sr-h">' + prdIdl(u.docNo, u.lot, u.iid, u.job) + folMark(u.oid) + '<span class="sr-st"><span class="sr-st1">' + prdBadge(u.k, u.st) + (u.sns ? prdSnChipM(u.sns, u.docNo) : prdSnChip(u.sn, prdOno(u.iid, u.job))) + '</span>' + prdStTmH(u.oid, u.k, u.st) + '</span></span><span class="sr-b">' +   /* V1.9.5: หัวงานเป็นลูกตรงของการ์ด (จัดวางด้วย grid) · 📐 แบบผลิต + แชร์ */   /* V1.9.4: เลขที่เอกสาร / LOT / Item ID */
             '<span class="sr-j">' + (u.mu ? '<span class="badge t-violet">ใบรวม ' + u.mu + ' Order</span> ' : '') + esc(u.title) + (!u.iid || u.iid === u.job || u.mu ? '' : (u.title ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(u.job) + '</span>') + (u.adm ? ' ' + prdAdmTag() : '') + '</span>' +
             '<span class="sr-m">' + esc(u.meta) + '</span>' + (u.note ? '<span class="prd-anote small">' + icon('edit', 'xs') + ' ' + esc(u.note) + '</span>' : '') +
             (u.warn ? '<span class="sr-w">' + esc(u.warn) + '</span>' : '') + prdHoldSum(u.hold) +
@@ -5786,6 +5790,7 @@ function prdLmW(W, d, o) {   /* หน้าติ๊กใบปิดผิว
     W.mu = O.length > 1 ? O.length : +d.orders; W.iids = O.map((x) => prdOno(bf(x).iid, x)).join(', ');
     W.title = O.map((x) => { const t = bf(x).title || ''; return t && t !== x ? t : ''; }).filter(Boolean).join(' · ');
     W.meta = 'ใบรวม ' + W.mu + ' Order · ' + W.meta;
+    W.sns = O.map((x) => { const b = bf(x); return { n: prdOno(b.iid, x), t: b.title && b.title !== x ? b.title : '', u: prdSnOf(b) }; });   /* V2.0.23 */
     if (!(d.adm || {}).due) { const du = prdLmDueMin(O.map((x) => Object.assign({}, d, { oid: x, adm: false }))); if (du) W.due = du; }
     if (W.items.length === L.length) W.items.forEach((it, i) => { const by = L[i] && L[i].by; if (by && typeof by === 'object') it.mh = prdLmByH(by, L[i].unit); });
   }
@@ -5799,7 +5804,8 @@ function prdMoSet(k, U) {   /* งานแผนก: เลขที่เอ�
     const all = S.every(prdUnitDone), st0 = prdStFromCnt(c), st = all ? 'done' : st0 === 'done' ? 'doing' : st0;
     const lead = S.find((u) => !prdUnitDone(u)) || S[0], due = S.map((u) => u.due).filter(Boolean).sort((a, b) => prdDueKey(a).localeCompare(prdDueKey(b)))[0] || '';
     const hs = S.map((u) => u.hold).filter(Boolean), hold = hs.length ? Object.assign({}, hs[0], { n: hs.reduce((a, x) => a + (+x.n || 0), 0) }) : null;
-    return Object.assign({}, lead, { cnt: c, st, due, dueL: (S.find((u) => u.due === due) || lead).dueL, iid: S.map((u) => prdOno(u.iid, u.oid)).join(', '), mu: S.length, subs: S, hold, adm: S.some((u) => u.adm),
+    return Object.assign({}, lead, { cnt: c, st, due, dueL: (S.find((u) => u.due === due) || lead).dueL, iid: S.map((u) => prdOno(u.iid, u.oid)).join(', '), mu: S.length, subs: S, hold, lot: Array.from(new Set(S.map((u) => u.lot).filter(Boolean))).join(', '),   /* V2.0.23: LOT ทุกตัว */
+      sns: S.map((u) => ({ n: prdOno(u.iid, u.oid), t: u.title, u: u.sn })), adm: S.some((u) => u.adm),
       title: S.map((u) => u.title).filter(Boolean).join(' · '), meta: prdStg(k).t + ' · ใบรวม ' + S.length + ' Order · ' + c.n + ' รายการ', warn: S.map((u) => u.warn).filter(Boolean)[0] || '', note: '', pq: S.map((u) => u.pq).join(' ') });
   });
 }
@@ -5816,6 +5822,53 @@ function prdMgWork(k, oid) {   /* หน้าติ๊กงานแผนก�
   return '<div class="card prd-mgw"><div class="card-b"><b>ใบรวม <span class="mono">' + esc(g.docNo) + '</span> · ' + g.subs.length + ' Order</b> <span class="xs muted">รายการแยกตาม Order — หน้านี้ = ' + esc(prdOno((g.subs.find((s) => s.oid === oid) || {}).iid, oid)) + ' · แตะเพื่อไป Order อื่น</span>' +
     '<div class="prd-mg">' + g.subs.map((s) => prdMgA(s, oid)).join('') + '</div></div></div>';
 }
+/* PSN V2.0.23 (ผู้ใช้ 03/12 “แบบผลิต ถ้าแบบนี้ เค้าจะเลือกได้แค่ตัวเดียว สามารถทำให้เลือกได้หลายเลขตามรายการที่ส่งมาได้ไหม รวมถึงแชร์ลิงค์ด้วย”):
+   การ์ด / หน้าติ๊กของใบรวม — 📐 แบบผลิต · แชร์ลิงก์ = หน้าต่างเลือก Order (เปิด / แชร์ทีละ Order · แชร์ทุกลิงก์ในข้อความเดียว)
+   ทุก Order ลิงก์เดียวกัน = ปุ่มเดิม · ยังไม่มีลิงก์ = “รอลิงก์” ในหน้าต่าง */
+const PRD_SNM = {}; let PRD_SNN = 0;
+function prdSnSet(L, doc) {   /* [{ n: Item ID, t: ชื่องาน, u: ลิงก์ }] → { one } = ปุ่มเดิม · { id, n } = หน้าต่างเลือก */
+  const has = L.filter((x) => prdSnOk(x.u)), U = Array.from(new Set(has.map((x) => x.u)));
+  if (!U.length) return { one: '' };
+  if (U.length === 1 && has.length === L.length) return { one: U[0] };
+  const key = (doc || '') + '|' + L.map((x) => x.n + '=' + (x.u || '')).join('|');
+  let id = Object.keys(PRD_SNM).find((k) => PRD_SNM[k].key === key);
+  if (!id) { id = 's' + (++PRD_SNN); PRD_SNM[id] = { key, doc: doc || '', L: L.map((x) => ({ n: String(x.n || ''), t: String(x.t || ''), u: x.u || '' })) }; }
+  return { id, n: has.length };
+}
+function prdSnChipM(L, doc) {   /* การ์ดใบรวม (อยู่ในลิงก์การ์ด — span + data-act) */
+  const s = prdSnSet(L, doc); if (!s.id) return prdSnChip(s.one, L.map((x) => x.n).join(', '));
+  return '<span class="prd-sncw"><span class="prd-snc" role="button" tabindex="0" data-act="prdSnPick" data-i="' + s.id + '"' + tipA('📐 **แบบผลิตแยกตาม Order** (' + s.n + ' ลิงก์)\nกดเพื่อเลือก Order ที่จะเปิด') + '>' + icon('drawing', 'xs') + ' แบบผลิต <b class="prd-snn">' + s.n + '</b></span>' +
+    '<span class="prd-snc sh" role="button" tabindex="0" data-act="prdSnPick" data-i="' + s.id + '" data-m="sh" aria-label="แชร์ลิงก์แบบผลิต"' + tipA('แชร์ลิงก์แบบผลิต — เลือกทีละ Order หรือแชร์ทุกลิงก์ในข้อความเดียว') + '>' + icon('share', 'xs') + ' แชร์ลิงก์ <b class="prd-snn">' + s.n + '</b></span></span>';
+}
+function prdSnBtnM(L, doc) {   /* หัวหน้าติ๊กใบรวม */
+  const s = prdSnSet(L, doc);
+  if (!s.id) return prdSnBtn(s.one ? { snUrl: s.one, iid: L.map((x) => x.n).join(', '), oid: '' } : {});
+  return '<button type="button" class="btn sm prd-sn" data-act="prdSnPick" data-i="' + s.id + '"' + tipA('📐 **แบบผลิตแยกตาม Order** (' + s.n + ' ลิงก์) — กดเพื่อเลือก Order') + '>' + icon('drawing', 'sm') + ' ดูแบบผลิต <b class="prd-snn">' + s.n + '</b></button>' +
+    '<button type="button" class="btn sm prd-snsh" data-act="prdSnPick" data-i="' + s.id + '" data-m="sh"' + tipA('แชร์ลิงก์แบบผลิต — เลือกทีละ Order หรือแชร์ทุกลิงก์ในข้อความเดียว') + '>' + icon('share', 'sm') + ' แชร์ลิงก์ <b class="prd-snn">' + s.n + '</b></button>';
+}
+on('prdSnPick', (el) => {
+  const x = PRD_SNM[el.dataset.i]; if (!x) return;
+  const sh = el.dataset.m === 'sh', ok = x.L.filter((y) => prdSnOk(y.u));
+  modal({ title: icon(sh ? 'share' : 'drawing') + ' ' + (sh ? 'แชร์ลิงก์แบบผลิต' : 'แบบผลิต') + (x.doc ? ' · <span class="mono">' + esc(x.doc) + '</span>' : ''),
+    sub: 'ใบรวม ' + x.L.length + ' Order — แบบผลิตแยกตาม Order · เลือก Order ที่ต้องการ',
+    body: '<div class="prd-snl">' + x.L.map((y) => '<div class="prd-snr"><div class="prd-snt"><b class="mono">' + esc(y.n) + '</b>' + (y.t ? '<span class="xs muted">' + esc(y.t) + '</span>' : '') + '</div>' +
+      (prdSnOk(y.u) ? '<span class="prd-snb"><button type="button" class="btn sm prd-sn" data-act="prdSnGo" data-u="' + esc(y.u) + '">' + icon('drawing', 'sm') + ' เปิดแบบผลิต</button>' +
+          '<button type="button" class="btn sm prd-snsh" data-act="prdSnShare" data-u="' + esc(y.u) + '" data-n="' + esc(y.n) + '">' + icon('share', 'sm') + ' แชร์ลิงก์</button></span>'
+        : '<span class="prd-sn-off xs">' + icon('drawing', 'xs') + ' รอลิงก์ — แผนกด 📤 ส่ง Order นี้จาก Production อีกครั้ง</span>') + '</div>').join('') + '</div>',
+    foot: (ok.length > 1 ? '<button type="button" class="btn prd-snsh" data-act="prdSnShareAll" data-i="' + esc(el.dataset.i) + '">' + icon('share', 'sm') + ' แชร์ทุกลิงก์ (' + ok.length + ' Order) ในข้อความเดียว</button>' : '') +
+      '<button class="btn primary" data-act="closeOv">ปิด</button>' });
+});
+on('prdSnShareAll', (el) => {
+  const x = PRD_SNM[el.dataset.i]; if (!x) return; const ok = x.L.filter((y) => prdSnOk(y.u)); if (!ok.length) return;
+  const t = '📐 แบบผลิต' + (x.doc ? ' ใบรวม ' + x.doc : '') + ' (' + ok.length + ' Order · StarNexus)\n' + ok.map((y) => '• ' + y.n + (y.t ? ' ' + y.t : '') + '\n' + y.u).join('\n');
+  const d = { title: 'แบบผลิต' + (x.doc ? ' ' + x.doc : ''), text: t };
+  const copy = () => copyText(t).then((r) => { if (r) toast('คัดลอกลิงก์แบบผลิต ' + ok.length + ' Order แล้ว — วางส่งต่อได้เลย'); else toast('คัดลอกอัตโนมัติไม่ได้ — กดแชร์ทีละ Order แทน', 'err'); });
+  let can = false;
+  try { can = typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(d)); } catch (e) { can = false; }
+  if (!can) { copy(); return; }
+  let p; try { p = navigator.share(d); } catch (e) { copy(); return; }
+  Promise.resolve(p).then(() => {}, (e) => { if (e && e.name === 'AbortError') return; copy(); });
+});
 function prdLmLeft2(L) { return prdSum('lmSent', L) + prdSum('lmGot', L) + prdSum('lmDoing', L); }
 
 /* ---------- หน้าติ๊กสถานะ (#/prd/w/<สถานี>/<ใบ / งาน>) ---------- */
@@ -5920,7 +5973,7 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
     : '<div class="card"><div class="card-b small muted">' + icon('lock', 'sm') + ' ' + (W.off ? 'ใบนี้ยกเลิก / ไม่อยู่ในรอบที่แผนส่งล่าสุด — ติ๊กไม่ได้' : (prdMyRo() ? 'บัญชีนี้ติดตามอย่างเดียว — ดูได้ แต่ติ๊กสถานะ / ติดป้ายรอไม่ได้' : 'ดูอย่างเดียว — งาน' + prdStg(k).t + 'ไม่ใช่ส่วนงานของบัญชีนี้ (Admin ตั้งได้ที่หน้าบัญชีผู้ใช้)')) + '</div></div>';
   const wdBox = W.wd ? '<details class="card prd-wdc" data-prdtg="' + esc('wdo|' + wk) + '"' + (PRD['wdo|' + wk] ? ' open' : '') + '><summary>' + icon('layers', 'sm') + ' <b>รายการเบิก — วัตถุดิบที่ต้องใช้</b><span class="xs muted">' + esc(prdWdSum(W.wd)) + (W.wd.mc > 1 ? ' · ใบรวม ' + W.wd.mc + ' Order' : '') + ' · กดดู</span>' + prdWdTag(PG5, W.wd) + icon('chevRight', 'sm chev') + '</summary>' +
     prdWdHtml(W.wd, W.wdNo, dep5 ? { oid, dep: dep5, pg: PG5, can: can && !!dep5, lk: W.st === 'sent' } : null) + '</details>' : '';   /* V1.8.1 · V1.8.5: ติ๊กตัด / เบิกครบ / เศษ / พิมพ์ · จำว่ากางไว้ */
-  return { nav: '#/prd/orders', html: pageHead(esc(prdStg(k).doc) + ' · ' + '<span class="mono">' + esc(W.no) + '</span>', '', prdSnBtn(D.order) + back) + head + prdMgWork(k, oid) + wdBox + list + drop + bar };
+  return { nav: '#/prd/orders', html: pageHead(esc(prdStg(k).doc) + ' · ' + '<span class="mono">' + esc(W.no) + '</span>', '', (W.sns ? prdSnBtnM(W.sns, W.no) : prdSnBtn(D.order)) + back) + head + prdMgWork(k, oid) + wdBox + list + drop + bar };
 });
 on('prdLtGo', (el) => { PRD.lt = el.dataset.t; go('#/prd/orders'); });
 Acts.prdPickOne = (el) => { const s = prdPick(el.dataset.w); if (el.checked) s.add(el.dataset.key); else s.delete(el.dataset.key); delete PRD.msg[el.dataset.w]; rerender(); };   /* V1.8.6: ข้อความผลกดครั้งก่อนหาย (ไม่สับสนว่าทำกับรายการไหน) */
