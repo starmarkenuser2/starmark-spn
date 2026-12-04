@@ -522,6 +522,12 @@ a.sn-chip{text-decoration:none;color:var(--action)}a.sn-chip:hover{border-color:
 .pdf-ext{display:flex;align-items:center;gap:12px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2);color:var(--text-2)}
 .side .foot .nx-nav{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
 .side .foot .nx-nav:empty{display:none}
+/* PSN V2.0.25: พื้นที่ Supabase (Admin) */
+.side .foot .sbu{display:block;width:100%;margin:0 0 10px;padding:5px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#C9D4E3;font-size:12px;line-height:1.4;text-align:left}
+.side .foot .sbu[hidden]{display:none}
+.side .foot .sbu b{color:#fff}
+.side .foot .sbu.sbu1{background:#F59E0B;border-color:#B45309;color:#111827}.side .foot .sbu.sbu1 b{color:#111827}
+.side .foot .sbu.sbu2{background:#DC2626;border-color:#991B1B;color:#fff}
 /* V7.9.2: ลิงก์สำหรับผู้รับเหมา — แถบ "คุณกำลังดูหน้าจอผู้รับเหมา" (มุมขวาบนของหน้าผู้รับเหมา) */
 .viewas .cn-link{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
 .viewas .cn-link .cl-t{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -992,6 +998,8 @@ body.slv-on{overflow:hidden}
 .prd-mo{display:flex;align-items:center;gap:8px;min-width:150px}.prd-mo .prog{flex:1;min-width:60px}
 .prd-pills{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
 .prd-sync{margin-top:10px;display:flex;gap:6px;align-items:center}
+/* PSN V2.0.24: ส่งคู่ PSN บน Odoo */
+.prd-mir{margin-top:4px;flex-wrap:wrap}.prd-mir>span{flex:1 1 200px;min-width:0}.prd-mir.off{color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;border-radius:8px;padding:6px 8px}.prd-mir .btn{margin-left:auto}.prd-mir.err{color:var(--red)}
 .prd-head .prd-hrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .prd-head .prd-hb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.prd-head .prd-hb .prd-mob{width:100%}
 .prd-tabs{margin:14px 0 12px}
@@ -2030,7 +2038,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.23' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.25' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -2264,6 +2272,7 @@ async function download(path) {
   return r.ok ? r.blob() : null;
 }
 async function signOut() {
+  try { mirOut(); } catch (e) { /* PSN V2.0.24: ส่วน Odoo ยังไม่โหลด */ }
   const s = AUTH.s; AUTH.s = null; saveAuth();
   if (s) { try { await fetch(CN.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CN.key, Authorization: 'Bearer ' + s.access } }); } catch (e) { /* ออฟไลน์ */ } }
 }
@@ -3459,7 +3468,7 @@ window.addEventListener('message', (ev) => {
     if (d.ev === 'cur') { SNB.cur = String(d.oid || ''); if (!SNB.list && !SNB.det && !SNB.loading) snbPaint(); }
     if (d.ev === 'pick') snbPick(String(d.oid || ''), !!d.copied);
     if (d.ev === 'odoo' && d.order && typeof d.order === 'object') odooApply(d.order, { lock: d.lock !== false });   /* V7.12: Sale Order จาก Odoo (เตรียมไว้) */
-    if (d.ev === 'prd') prdSync(true);   /* V7.17: Production กด “ส่งเข้าไลน์ผลิต” / บันทึกเอกสาร → ส่งขึ้นทันที */
+    if (d.ev === 'prd') { prdSync(true); setTimeout(() => { mirSync(true).finally(mirPaint); }, 1500); }   /* V7.17: Production กด “ส่งเข้าไลน์ผลิต” / บันทึกเอกสาร → ส่งขึ้นทันที · PSN V2.0.24: + PSN บน Odoo */
     if (d.ev === 'ping') { const h = SNB.hidden; SNB.hidden = false; poll(); SNB.hidden = h; snbSumSoon(); } /* หน้าเลือกขอตัวเลขล่าสุด */
   }
 });
@@ -3827,12 +3836,13 @@ const SPN_LOGO = (cls) => '<span class="spn-logo' + (cls ? ' ' + cls : '') + '" 
 function shell(area, active, inner) {
   const nav = navFor(area), u = S.user;
   setTimeout(() => avLoad(), 0);   /* PSN V2.0.5: รูปโปรไฟล์ (ทุก 5 นาที) */
+  setTimeout(() => sbuLoad(), 0);   /* PSN V2.0.25: พื้นที่ Supabase (Admin · ทุก 10 นาที) */
   return '<div class="shell spn' + (FRAMED ? ' framed' : '') + '">' +
     '<aside class="side ' + (S.navOpen ? 'open' : '') + '"><div class="brand">' + SPN_LOGO() + '<div class="spn-vh"><b>' + APP_SHORT + '</b><span>Plan &amp; Support Nexus</span></div>' + backBtnHtml('') + snbHomeHtml('') + '</div>' +
     '<div class="who"><button type="button" class="av-btn" data-act="avMine" title="แตะ = เปลี่ยนรูปโปรไฟล์" aria-label="เปลี่ยนรูปโปรไฟล์">' + avHtml(u.id, u.name, ROLES[u.role].color) + '</button><div style="min-width:0"><div class="nm">' + esc(u.name) + '</div><div class="xs" style="color:#93A3BA">' + esc(ROLES[u.role].label + (u.super ? ' (Super Admin)' : '')) + '</div></div>' + updHtml('side') + bellSafe('side') + '</div>' +
     '<nav class="nav">' + navHtml(nav, active) + '</nav>' +
     '<div class="foot">' + (FRAMED ? '<div class="nx-nav">' + snbNavHtml('') + '</div>' : '') + '<button type="button" class="f-share" data-act="appShare">' + icon('share', 'sm') + ' แชร์ลิงก์โปรแกรม</button>' +
-      '<button data-act="logout">' + icon('logout', 'sm') + ' ออกจากระบบ</button><div style="margin-top:6px">' + APP_SHORT + ' ' + APP_VERSION + '</div></div></aside>' +
+      '<button data-act="logout">' + icon('logout', 'sm') + ' ออกจากระบบ</button>' + sbuHtml() + '<div style="margin-top:6px">' + APP_SHORT + ' ' + APP_VERSION + '</div></div></aside>' +
     '<div class="app-main"><div class="mtop"><button data-act="navToggle" aria-label="เมนู">' + icon('menu') + '</button>' + SPN_LOGO('sm') + '<b>' + APP_SHORT + '</b><span class="spacer"></span>' + backBtnHtml('mt') + snbHomeHtml('mt') + updHtml('mt') + bellSafe('') + roleTag(u.role) + '</div>' +
     '<div class="content">' + inner + '</div></div>' + (S.navOpen ? '<div class="scrim" data-act="navToggle"></div>' : '') + '</div>';
 }
@@ -3869,6 +3879,7 @@ on('doLogin', async () => {
   const u = S.user;
   if (!SPN_ROLES[u.role]) { await signOut(); DB = null; S.user = null; lastState = ''; f.p.value = ''; e.textContent = 'บัญชี ' + ((ROLES[u.role] || {}).label || u.role) + ' ใช้ Contractor Nexus — Starmark PSN สำหรับฝ่ายผลิต / Support / Admin'; return; }
   LOGIN.fails = 0; rpc('cn_touch_login').catch(() => {});
+  if (mirOn()) mirLogin(name, pw).then(() => mirSync(true), () => {}).finally(mirPaint);   /* PSN V2.0.24: เข้า PSN บน Odoo ด้วยรหัสเดียวกัน (ไม่ได้ = ปุ่มใส่รหัสที่แถบ) */
   toast('เข้าสู่ระบบเป็น ' + u.name + ' (' + ROLES[u.role].label + ')');
   go(ROLES[u.role].home);
 });
@@ -4786,7 +4797,10 @@ async function prdKick() {
   try { await rpc('cn_prd_kick'); }
   catch (e) { if (e.code === 'session') throw e; if (e.code === 'PGRST202' || e.status === 404 || /cn_prd_kick/.test(e.message || '')) PRDS.kickOff = Date.now() + 600000; }   /* ยังไม่ได้รัน SQL ส่วน 50 */
 }
-const PRD_HEAD = ['lot', 'date', 'due', 'endDate', 'prodPool', 'pdPool', 'detail', 'note', 'ax', 'who'];
+const PRD_HEAD = ['lot', 'date', 'due', 'endDate', 'prodPool', 'pdPool', 'detail', 'note', 'ax', 'who', 'reqNo'];   /* PSN V2.0.24: + เลขที่ใบเบิก (Production V454) */
+/* PSN V2.0.24: ใบปิดผิวใบรวม (Production V455) — head.oids = Order ในใบ · lines[].by = จำนวนของแต่ละ Order (SQL ส่วน 66 รับแล้ว · V2.0.22–23 ตัดทิ้งก่อนส่ง) */
+function prdOidsC(v) { const L = (Array.isArray(v) ? v : []).filter((o) => typeof o === 'string' && o.trim()).slice(0, 20).map((o) => o.slice(0, 160)); return L.length > 1 ? { oids: L } : {}; }
+function prdByC(v) { if (!v || typeof v !== 'object' || Array.isArray(v)) return {}; const o = {}; let n = 0; Object.keys(v).forEach((k) => { const q = Number(v[k]); if (k && k.length <= 160 && isFinite(q) && q > 0 && n < 20) { o[k] = q; n++; } }); return n ? { by: o } : {}; }
 function prdTxtC(L, n, w) { return (Array.isArray(L) ? L : []).filter((t) => typeof t === 'string' && t).slice(0, n).map((t) => t.slice(0, w)); }
 function prdMatC(m) {   /* SPN V1.8.1 / CN V7.18.12: วัตถุดิบที่ใช้ต่อรายการ (Production V302) — เส้นยาว + ไส้ใน AX (ยอดรวมของแถว) · ไม่มีราคา */
   const o = {}; if (m.bar != null && typeof m.bar !== 'object' && String(m.bar)) o.bar = String(m.bar).slice(0, 60);
@@ -4808,8 +4822,8 @@ function prdClean(x) {   /* ส่งเฉพาะช่องที่กำ�
   const out = pick(x, ['oid', 'title', 'itemIdSet', 'sig']);
   if (typeof x.renFrom === 'string' && x.renFrom.length < 1200) out.renFrom = x.renFrom;   /* PSN V2.0.3 (Production V379): ชื่อเดิมของ Order ที่ Rename (คั่นบรรทัด) → Server ย้ายงาน + สถานะที่ติ๊กไปชื่อใหม่ (SQL ส่วน 54) */
   if (prdSnOk(x.sn)) out.sn = x.sn;   /* V1.9.3: ลิงก์แบบผลิตทั้ง Order (StarNexus) จาก Production V329 */
-  if (x.lm && typeof x.lm === 'object') out.lm = Object.assign(pick(x.lm, ['at', 'by']), { docs: arr(x.lm.docs, 200).filter((d) => d && (!d.type || d.type === 'lm')).map((d) => Object.assign(pick(d, ['no', 'type', 'at', 'cancel', 'orders']), { head: pick(d.head, PRD_HEAD),
-    lines: arr(d.lines, 400).map((l) => Object.assign(pick(l, ['code', 'name', 'qty', 'unit', 'loc', 'pool']), Array.isArray(l.bom) ? { bom: l.bom.slice(0, 30).map((b) => pick(b, ['code', 'name', 'qty', 'unit'])) } : {})) })) });
+  if (x.lm && typeof x.lm === 'object') out.lm = Object.assign(pick(x.lm, ['at', 'by']), { docs: arr(x.lm.docs, 200).filter((d) => d && (!d.type || d.type === 'lm')).map((d) => Object.assign(pick(d, ['no', 'type', 'at', 'cancel', 'orders']), { head: Object.assign(pick(d.head, PRD_HEAD), prdOidsC(d.head && d.head.oids)),
+    lines: arr(d.lines, 400).map((l) => Object.assign(pick(l, ['code', 'name', 'qty', 'unit', 'loc', 'pool']), Array.isArray(l.bom) ? { bom: l.bom.slice(0, 30).map((b) => pick(b, ['code', 'name', 'qty', 'unit'])) } : {}, prdByC(l && l.by))) })) });
   if (x.cut && typeof x.cut === 'object') out.cut = Object.assign(pick(x.cut, ['paintOnly', 'at', 'by', 'total', 'pcs', 'rows', 'all', 'more']), {   /* V1.3: paintOnly = ส่งเฉพาะงานสี */
     colors: arr(x.cut.colors, 80).map((c) => Object.assign(pick(c, ['code', 'short', 'name', 'm2', 'pcs', 'rows']), { specs: arr(c.specs, 20).map((s) => pick(s, ['spec', 'name', 'm2', 'pcs'])) })),
     parts: arr(x.cut.parts, 1500).map((p) => pick(p, ['cab', 'name', 'bc', 'pid', 'w', 'l', 't', 'q', 'mat', 'top', 'bot', 'm2'])),
@@ -4941,6 +4955,255 @@ async function prdSync(force) {
   }
 }
 if (SNB_FRAMED) setInterval(() => { prdSync(); }, 30000);
+
+/* =====================================================================
+   PSN V2.0.24 (ผู้ใช้ 03/12 “ตอนนี้ให้ชี้ไปทั้ง odoo และ supabase เลย จนกว่าผมจะบอกให้ชี้ไปแค่ Odoo”):
+   กรอบ PSN ใน Production ส่งเอกสารไลน์ผลิตเข้า 2 ที่ — Supabase (หลัก · ทำเหมือนเดิมทุกอย่าง) + PSN บน Odoo (ชุดทดสอบ /nexus/cnx)
+   · ส่งผ่านหน้า Production (คำสั่ง cnx — Production V457 · โดเมนเดียวกับ Odoo) เพราะกรอบ sandbox เรียก Odoo ตรงไม่ได้
+   · ลายเซ็นของ Odoo แยก (cn_prd_sigs ของ Odoo) = Order ที่ Odoo ยังไม่มี / ไม่ตรง ส่งให้ครบเอง — ไม่แตะลายเซ็น / รอบส่งของ Supabase
+   · เข้าระบบ Odoo ด้วย Username / รหัสเดียวกันตอนเข้าระบบ PSN · เข้าระบบค้างไว้ก่อน V2.0.24 = ใส่รหัสครั้งเดียว (แถบใต้ “ส่งเอกสารจาก Production”)
+   · งานที่ลบ / วันติดตั้งที่เลื่อน ที่ส่งกลับ Production ยังอ่านจาก Supabase · ติ๊กสถานะในแอปไม่คัดลอกไป Odoo (เฉพาะเอกสารที่ Production ส่ง)
+   · เครื่องที่ไม่มี PSN บน Odoo / ยังไม่นำข้อมูลเข้า / Production รุ่นเก่า = ไม่แสดง ไม่ส่ง (ถามซ้ำทุก 10 นาที) · Supabase ทำงานตามเดิม
+   · เปลี่ยนเป็น Odoo อย่างเดียวภายหลัง = ลบส่วนนี้ + ชี้ CN.url ไป Odoo
+   ===================================================================== */
+const MIR = { s: null, dead: '', ready: null, why: '', probeAt: 0, sigs: null, sigsAt: 0, at: 0, busy: false, again: false, last: null, off: 0, depSig: '', pno: {}, pnoTry: {}, snSent: {}, optErr: '' };
+const MIR_K = 'psn_cnx_v1';
+function mirOn() { return SNB_FRAMED && !/\/nexus\/cnx$/.test(String(CN.url)); }
+function mirLoad() {
+  if (MIR.s && AUTH.s && MIR.s.uid && AUTH.s.uid && MIR.s.uid !== AUTH.s.uid) MIR.s = null;   /* คนละบัญชีกับ PSN = ไม่ใช้ */
+  if (MIR.s) return MIR.s;
+  let x = null; try { x = JSON.parse(kvGet(MIR_K) || 'null'); } catch (e) { x = null; }
+  MIR.s = x && x.access && x.refresh && x.refresh !== MIR.dead && (!x.uid || !AUTH.s || !AUTH.s.uid || x.uid === AUTH.s.uid) ? x : null;
+  return MIR.s;
+}
+function mirSave(d) {
+  MIR.s = d && d.access_token ? { access: d.access_token, refresh: d.refresh_token, exp: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), uid: d.user && d.user.id } : null;
+  if (MIR.s) MIR.dead = '';
+  try { kvSet(MIR_K, MIR.s ? JSON.stringify(MIR.s) : null); } catch (e) { /* เก็บไม่ได้ = ใช้รอบนี้ */ }
+}
+function mirWhy() {
+  return MIR.why === 'old' ? 'Production ในแท็บนี้ยังส่งเข้า Odoo ไม่ได้ (ต้อง Production V457 ขึ้นไป)' : MIR.why === 'notready' ? 'PSN บน Odoo ยังไม่ได้นำข้อมูลเข้า' : 'เครื่องนี้ไม่มี PSN บน Odoo';
+}
+async function mirHttp(p, b, t) {   /* → { s: สถานะ HTTP, d: คำตอบ } ผ่าน Production */
+  let r;
+  try { r = await snbCall('cnx', { p, b: b || {}, t: t || '' }, 60000); }
+  catch (e) {
+    if (/ไม่รู้จักคำสั่ง/.test(e.message || '')) { MIR.ready = false; MIR.why = 'old'; MIR.probeAt = Date.now(); }   /* Production ก่อน V457 */
+    throw new ApiError('ส่งเข้า PSN บน Odoo ไม่ได้: ' + ((e && e.message) || e), 0, 'network');
+  }
+  r = r && typeof r === 'object' ? r : { s: 0, d: null };
+  const d = r.d && typeof r.d === 'object' ? r.d : {};
+  if (r.s === 404 || (r.s === 503 && (d.code === 'not_ready' || d.error === 'not_ready'))) { MIR.ready = false; MIR.why = r.s === 404 ? 'none' : 'notready'; MIR.probeAt = Date.now(); }
+  else if (r.s > 0 && r.s < 500) MIR.ready = true;
+  return r;
+}
+async function mirLogin(user, pw) {   /* รหัสเดียวกับ PSN (Odoo ใช้รหัสที่คัดลอกจาก Supabase ตอนนำข้อมูลเข้า) · กติการหัสสั้นเหมือน signIn */
+  pw = String(pw == null ? '' : pw); const L = pw.length;
+  const tok = (p) => mirHttp('auth/v1/token?grant_type=password', { email: String(user || '').trim().toLowerCase() + '@' + CN.domain, password: p });
+  let r = await tok(L > 0 && L < 6 ? pw + PW200_PAD : pw);
+  if (r.s === 400 && L >= 6 && L < 8) { const r2 = await tok(pw + PW200_PAD); if (r2.s === 200 || r2.s === 429) r = r2; }
+  if (r.s !== 200 || !r.d || !r.d.access_token) {
+    const t = JSON.stringify(r.d || {});
+    throw new ApiError(MIR.ready === false ? mirWhy() : r.s === 429 ? 'ลองบ่อยเกินไป — รอสักครู่แล้วลองใหม่' : /banned/i.test(t) ? 'บัญชีนี้ถูกปิดใช้งานใน PSN บน Odoo'
+      : r.s === 400 ? 'รหัสผ่านไม่ตรงกับ PSN บน Odoo (Odoo ใช้รหัสตอนนำข้อมูลเข้าครั้งล่าสุด)' : 'เข้าระบบ PSN บน Odoo ไม่ได้ (' + r.s + ')', r.s);
+  }
+  mirSave(r.d); MIR.off = 0; MIR.sigs = null; MIR.last = null; MIR.depSig = ''; return MIR.s;
+}
+let mirRef = null;
+function mirRefresh() {
+  if (!mirRef) mirRef = (async () => {
+    const s = mirLoad(); if (!s) throw new ApiError('ยังไม่ได้เข้าระบบ PSN บน Odoo', 401, 'mir');
+    const r = await mirHttp('auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh });
+    if (r.s === 200 && r.d && r.d.access_token) { mirSave(r.d); return; }
+    if (r.s === 400 || r.s === 401 || r.s === 403) { MIR.dead = s.refresh; MIR.s = null; throw new ApiError('หมดเวลาเข้าระบบ PSN บน Odoo — ใส่รหัสผ่านอีกครั้ง', 401, 'mir'); }   /* ไม่ลบที่เก็บ (แท็บอื่นอาจต่ออายุไปแล้ว) */
+    throw new ApiError('PSN บน Odoo ต่ออายุการเข้าระบบไม่ได้ชั่วคราว (' + r.s + ')', r.s);
+  })().finally(() => { mirRef = null; });
+  return mirRef;
+}
+async function mirRpc(fn, args, retry) {
+  if (!mirLoad()) throw new ApiError('ยังไม่ได้เข้าระบบ PSN บน Odoo', 401, 'mir');
+  if (Date.now() / 1000 > (+MIR.s.exp || 0) - 60) await mirRefresh();
+  const r = await mirHttp('rest/v1/rpc/' + fn, args || {}, MIR.s.access);
+  if (r.s === 401 && !retry) { await mirRefresh(); return mirRpc(fn, args, true); }
+  if (r.s < 200 || r.s >= 300) {
+    const d = r.d && typeof r.d === 'object' ? r.d : {};
+    throw new ApiError(MIR.ready === false ? mirWhy() : String(d.message || d.msg || 'PSN บน Odoo ตอบผิดพลาด (' + r.s + ')').slice(0, 200), r.s, r.s === 401 ? 'mir' : d.code);
+  }
+  return r.d;
+}
+async function mirOpt(fn, args) {   /* ส่วนเสริม (แผนก · LOT · ลิงก์ · กู้คืน …) ไม่สำเร็จ = จดไว้ ส่งเอกสารต่อ */
+  try { return { ok: true, d: await mirRpc(fn, args) }; }
+  catch (e) { if (e.code === 'mir' || e.code === 'network' || MIR.ready === false) throw e; MIR.optErr = fn + ': ' + e.message; return { ok: false }; }
+}
+async function mirProbe() {   /* ยังไม่ได้เข้าระบบ Odoo — ถามว่าเครื่องนี้มี PSN บน Odoo ไหม (ปุ่มใส่รหัสขึ้นเฉพาะเครื่องที่มี) */
+  if (MIR.ready === true || Date.now() - MIR.probeAt < 600000) return;
+  MIR.probeAt = Date.now();
+  try { await mirHttp('rest/v1/rpc/cn_prd_sigs', {}, ''); } catch (e) { /* ถามรอบหน้า */ }
+  mirPaint();
+}
+async function mirPno(m, done) {   /* เลขที่ใบสารเคมีทำสี (เหมือน prdPnoPush) */
+  const now = Date.now(), L = [];
+  Object.keys(m).slice(0, 3000).forEach((o) => { const v = prdPnoOk(m[o]), k = String(o).trim().slice(0, 160);
+    if (v == null || !k || (MIR.pno[k] === v && !done[k]) || (!done[k] && now - (MIR.pnoTry[k] || 0) < 600000)) return; L.push({ oid: k, pno: v }); });
+  for (let i = 0; i < L.length && i < 400; i += 40) {
+    const part = L.slice(i, i + 40), g = await mirOpt('cn_prd_pno', { p_rows: part }); if (!g.ok) return;
+    const ok = {}; ((g.d && g.d.ok) || []).forEach((o) => { ok[o] = 1; });
+    part.forEach((x) => { if (ok[x.oid]) { MIR.pno[x.oid] = x.pno; delete MIR.pnoTry[x.oid]; } else MIR.pnoTry[x.oid] = now; });
+  }
+}
+async function mirSnOld(m) {   /* ลิงก์แบบผลิต Order เก่า (เหมือน prdSnPush) */
+  const L = [];
+  Object.keys(m).slice(0, 3000).forEach((o) => { const v = typeof m[o] === 'string' ? m[o].trim() : '', k = String(o).trim().slice(0, 160);
+    if (!k || !prdSnOk(v) || MIR.snSent[k] === v) return; L.push({ oid: k, sn: v }); });
+  for (let i = 0; i < L.length && i < 400; i += 40) {
+    const part = L.slice(i, i + 40), g = await mirOpt('cn_prd_sn', { p_rows: part }); if (!g.ok) return;
+    part.forEach((x) => { MIR.snSent[x.oid] = x.sn; });
+  }
+}
+async function mirSync(force) {
+  if (!mirOn() || !snsOk()) return;
+  if (!mirLoad()) { await mirProbe(); return; }
+  if (MIR.ready === false && Date.now() - MIR.probeAt < 600000) return;
+  if (MIR.busy) { if (force) MIR.again = true; return; }
+  if (!force && (Date.now() - MIR.at < 30000 || Date.now() < MIR.off)) return;
+  MIR.busy = true; MIR.at = Date.now();
+  try {
+    if (!MIR.sigs || Date.now() - MIR.sigsAt > 600000) { MIR.sigs = (await mirRpc('cn_prd_sigs')) || {}; MIR.sigsAt = Date.now(); }
+    let n = 0, r0 = null; const done = {};
+    for (let round = 0; round < 10; round++) {
+      const r = await snbCall('prd', { have: MIR.sigs, ren: 1 }, 30000);
+      if (!(r && r.v >= 2)) break;
+      if (round === 0) {
+        r0 = r;
+        if (Array.isArray(r.deps) && r.depsSig && r.depsSig !== MIR.depSig) {
+          const g = await mirOpt('cn_prd_deps_set', { p_deps: r.deps.slice(0, 30).map((d) => ({ id: d.id, name: d.name, grp: d.grp, label: d.label, pos: d.pos })) });
+          if (g.ok) MIR.depSig = r.depsSig;
+        }
+      }
+      const rows = ((r && r.rows) || []).slice(0, 40).map(prdClean).filter((x) => x.oid);
+      if (!rows.length) break;
+      const out = await mirRpc('cn_prd_sync', { p_rows: rows });
+      rows.forEach((x) => { done[x.oid] = 1; });
+      Object.assign(MIR.sigs, (out && out.sigs) || {}); n += rows.length;
+      const nr = rows.filter((x) => x.none).map((x) => ({ oid: x.oid, title: x.title, none: x.none }));
+      if (nr.length) await mirOpt('cn_prd_none', { p_rows: nr });
+      const lr = rows.filter((x) => typeof x.lot === 'string').map((x) => ({ oid: x.oid, lot: x.lot }));
+      if (lr.length) await mirOpt('cn_prd_lot', { p_rows: lr });
+      const sr = rows.filter((x) => typeof x.sn === 'string').map((x) => ({ oid: x.oid, sn: x.sn }));
+      if (sr.length) await mirOpt('cn_prd_sn', { p_rows: sr });
+      const rr = rows.filter((x) => x.rs).map((x) => ({ oid: x.oid, rs: x.rs }));
+      if (rr.length) await mirOpt('cn_prd_restore', { p_rows: rr });
+      const pr = rows.filter((x) => x.plan).map((x) => ({ oid: x.oid, plan: x.plan }));
+      if (pr.length) await mirOpt('cn_prd_plan_in', { p_rows: pr });
+      if (!(r && r.more)) break;
+    }
+    if (r0 && r0.pnos && typeof r0.pnos === 'object' && !Array.isArray(r0.pnos)) await mirPno(r0.pnos, done);
+    if (r0 && r0.sns && typeof r0.sns === 'object' && !Array.isArray(r0.sns)) await mirSnOld(r0.sns);
+    if (n) await mirOpt('cn_prd_kick');
+    MIR.last = { at: Date.now(), n };
+  } catch (e) {
+    MIR.last = Object.assign({}, MIR.last || {}, { err: e.message, errAt: Date.now() });
+    if (e.code !== 'mir' && MIR.ready !== false) MIR.off = Date.now() + 120000;   /* ผิดพลาดชั่วคราว = พัก 2 นาที (แผนกด 📤 ส่ง = ลองทันที) */
+  } finally {
+    MIR.busy = false;
+    if (MIR.again) { MIR.again = false; setTimeout(() => { mirSync(true); }, 400); }
+  }
+}
+function mirOut() { MIR.s = null; MIR.dead = ''; MIR.sigs = null; MIR.last = null; MIR.depSig = ''; try { kvSet(MIR_K, null); } catch (e) { /* */ } }
+function mirNote() {   /* แถบใต้ “ส่งเอกสารจาก Production” */
+  if (!mirOn() || !SNB.on || MIR.ready !== true && !MIR.s) return '';
+  const row = (cls, txt, btn) => '<div class="xs prd-sync prd-mir' + cls + '"><span>' + icon('refresh', 'xs') + ' ' + txt + '</span>' + (btn ? '<button type="button" class="btn sm" data-act="mirLogin">ใส่รหัสผ่าน</button>' : '') + '</div>';
+  if (MIR.ready === false) return row(' muted', 'PSN บน Odoo: ' + esc(mirWhy()) + ' — ส่งเข้า Supabase อย่างเดียว');
+  if (!mirLoad()) return row(' off', 'ช่วงทดสอบ: เอกสารยังไม่เข้า <b>PSN บน Odoo</b> — เข้าระบบ Odoo ครั้งเดียว (รหัสเดียวกับ PSN)', true);
+  const L = MIR.last;
+  if (L && L.err && (!L.at || L.errAt >= L.at)) return row(' err', 'ส่งเข้า PSN บน Odoo ไม่สำเร็จ: ' + esc(L.err), /รหัสผ่าน/.test(L.err));
+  return row(' muted', L ? 'ส่งเข้า PSN บน Odoo ด้วย — ล่าสุด ' + fmtTime(L.at) + (L.n ? ' (' + L.n + ' งาน)' : ' · ตรงกันแล้ว') : 'กำลังส่งเข้า PSN บน Odoo ด้วย…');
+}
+on('mirLogin', () => {
+  const u = (S.user && S.user.username) || '';
+  modal({ title: icon('refresh') + ' ส่งเอกสารเข้า PSN บน Odoo ด้วย', sub: 'ช่วงทดสอบย้ายไป Odoo — เอกสารที่ Production ส่ง เข้า Supabase (เหมือนเดิม) และ PSN บน Odoo พร้อมกัน',
+    body: '<form id="mirf" onsubmit="return false"><div class="field"><label for="mirf-u">Username</label><input class="input" id="mirf-u" name="u" value="' + esc(u) + '"' + (u ? ' readonly' : '') + ' autocomplete="username" autocapitalize="off" spellcheck="false"></div>' +
+      '<div class="field" style="margin-top:12px"><label for="mirf-p">Password (รหัสเดียวกับที่ใช้เข้า PSN)</label><input class="input" id="mirf-p" name="p" type="password" autocomplete="current-password"></div>' +
+      '<div id="mirf-err" class="small" role="alert" style="color:var(--red);margin-top:8px;min-height:18px"></div></form>',
+    foot: '<button class="btn" data-act="closeOv">ภายหลัง</button><button class="btn primary" data-act="mirLoginGo">เข้าระบบ Odoo</button>',
+    onOpen: (b) => { const p = b.querySelector(u ? '#mirf-p' : '#mirf-u'); if (p) p.focus();
+      b.querySelectorAll('#mirf input').forEach((i) => i.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); Acts.mirLoginGo(b.querySelector('[data-act=mirLoginGo]')); } })); } });
+});
+on('mirLoginGo', async (el) => {
+  const f = $('#mirf'), e = $('#mirf-err'); if (!f || !e) return;
+  const u = f.u.value.trim().toLowerCase(), p = f.p.value;
+  if (!/^[a-z0-9._-]{3,32}$/.test(u) || !p) { e.textContent = 'กรอก Username และ Password'; return; }
+  if (el) el.disabled = true; e.textContent = 'กำลังเข้าระบบ…';
+  try { await mirLogin(u, p); }
+  catch (er) { e.textContent = er.message; f.p.value = ''; if (el) el.disabled = false; return; }
+  closeOverlay(); toast('เข้าระบบ PSN บน Odoo แล้ว — กำลังส่งเอกสาร…');
+  await mirSync(true);
+  const L = MIR.last; if (L && L.err && (!L.at || L.errAt >= L.at)) toast('ส่งเข้า PSN บน Odoo ไม่สำเร็จ: ' + L.err, 'err'); else if (L) toast('ส่งเข้า PSN บน Odoo แล้ว' + (L.n ? ' (' + L.n + ' งาน)' : ' — ตรงกันแล้ว'));
+  mirPaint();
+});
+function mirPaint() {   /* แถบสถานะ Odoo บนหน้าที่เปิดอยู่ (ไม่วาดทั้งหน้า) */
+  try { const h = mirNote(), el = $('#app .prd-mir'); if (el) { if (h) el.outerHTML = h; else el.remove(); } else if (h) { const s = $('#app .prd-sync'); if (s) s.insertAdjacentHTML('afterend', h); } } catch (e) { /* */ }
+}
+if (SNB_FRAMED) setInterval(() => { mirSync().finally(mirPaint); }, 30000);
+
+/* PSN V2.0.25 (ผู้ใช้ 04/12/2026: “อยากให้โชว์ปริมาณการใช้งาน ของ supabase ด้วย ว่า max 500M ใช้ไปแล้วเท่าไหร่ กี่ % … จะได้ย้ายไป Odoo ทัน”)
+   ปุ่มท้ายเมนูซ้าย (เฉพาะ Admin · เฉพาะตัวที่ใช้ Supabase) “พื้นที่ Supabase 3.6% · ไฟล์ 8.4%” → แตะ = ฐานข้อมูล / ไฟล์แนบ เทียบเพดานแพ็ก · เพิ่มเฉลี่ย · คาดว่าเต็มเมื่อไร
+   ตัวเลขมาจาก Odoo (วัด Supabase ทุก 10 นาที อ่านอย่างเดียว · GET /nexus/cnx/mirror ไม่ต้องเข้าระบบ · ไม่มี SQL ใหม่)
+   ในกรอบ Production = ผ่านหน้า Production (V469 ขึ้นไป · โดเมนเดียวกับ Odoo) · เปิดจากลิงก์ GitHub = เรียก Odoo C1 ตรง
+   ตัวบน Odoo (ลิงก์ /nexus/psn-odoo/) มีแถบบนหน้าอยู่แล้ว → ไม่แสดงซ้ำ · ดึงไม่ได้ = ไม่แสดง */
+const SBU = { d: null, at: 0, busy: false };
+const SBU_ODOO = 'https://c1stmdev.stmm.work';
+const SBU_MO = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+function sbuOn() { return !!(S.user && S.user.role === 'admin' && /\.supabase\.co/.test(CN.url)); }
+async function sbuLoad(force) {
+  if (!sbuOn() || SBU.busy || (!force && Date.now() - SBU.at < 600000)) return;
+  SBU.busy = true; SBU.at = Date.now();
+  try {
+    let d = null;
+    if (SNB_FRAMED) { const r = await snbCall('cnx', { p: 'mirror' }, 15000); d = r && r.s === 200 ? r.d : null; }
+    else { const r = await fetch(SBU_ODOO + '/nexus/cnx/mirror', { cache: 'no-store', credentials: 'omit' }); d = r.ok ? await r.json() : null; }
+    const u = d && d.usage && d.usage.db_max ? d.usage : null;
+    if (JSON.stringify(u) !== JSON.stringify(SBU.d)) { SBU.d = u; sbuPaint(); }
+  } catch (e) { /* Production รุ่นเก่า / Odoo ไม่ตอบ = ไม่แสดง */ }
+  finally { SBU.busy = false; }
+}
+function sbuLvl(a, m, e) { const v = a * 100 / m; return v >= 85 || (e != null && e < 30) ? 2 : v >= 70 || (e != null && e < 60) ? 1 : 0; }
+function sbuPc(a, m) { const v = a * 100 / m; return v < 1 ? '<1%' : (v < 10 ? v.toFixed(1) : String(Math.round(v))) + '%'; }
+function sbuMb(x) { x = Number(x) / 1048576; return x >= 1000 ? (x / 1024).toFixed(2) + ' GB' : (x < 100 ? x.toFixed(1) : String(Math.round(x))) + ' MB'; }
+function sbuWhen(d) {
+  if (d > 3650) return 'คาดว่าอีกเกิน 10 ปีถึงเต็ม';
+  const x = new Date(Date.now() + d * 864e5), n = d < 60 ? '~' + Math.round(d) + ' วัน' : d < 730 ? '~' + Math.round(d / 30.4) + ' เดือน' : '~' + (d / 365).toFixed(1) + ' ปี';
+  return 'คาดว่าเต็มราว <b>' + SBU_MO[x.getMonth()] + ' ' + x.getFullYear() + '</b> (อีก ' + n + ')';
+}
+function sbuHtml() {
+  const u = sbuOn() ? SBU.d : null;
+  if (!u) return '<span class="sbu" hidden></span>';
+  const L = Math.max(sbuLvl(u.db, u.db_max, u.db_eta), sbuLvl(u.files, u.file_max, u.file_eta));
+  return '<button type="button" class="sbu sbu' + L + '" data-act="sbuOpen" title="พื้นที่ Supabase (ระบบเดิม) — แตะดูรายละเอียด">พื้นที่ Supabase <b>' + sbuPc(u.db, u.db_max) + '</b> · ไฟล์ <b>' + sbuPc(u.files, u.file_max) + '</b>' + (L ? ' · ใกล้เต็ม' : '') + '</button>';
+}
+function sbuPaint() { try { const el = $('#app .sbu'); if (el) el.outerHTML = sbuHtml(); } catch (e) { /* */ } }
+function sbuRow(n, a, m, r, days, e) {
+  const v = Math.min(100, a * 100 / m), L = sbuLvl(a, m, e), col = ['#2563EB', '#D97706', '#DC2626'][L];
+  const x = e === 0 ? '<b style="color:#B91C1C">เต็มแล้ว</b> — Supabase บันทึกเพิ่มไม่ได้ ย้ายไปลิงก์ Odoo'
+    : r == null ? 'กำลังเก็บสถิติ — ครบ 2 วันจะประมาณได้ว่าเต็มเมื่อไร'
+    : r <= 0 ? 'ช่วง ' + Math.round(days) + ' วันที่ผ่านมาไม่เพิ่มขึ้น'
+    : 'เพิ่มเฉลี่ย ~' + sbuMb(r * 30) + '/เดือน (ดูย้อนหลัง ' + Math.round(days) + ' วัน) · ' + sbuWhen(e);
+  return '<div style="margin:2px 0 14px"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + n + '</b><span>' + sbuMb(a) + ' / ' + sbuMb(m) + ' · <b style="color:' + col + '">' + sbuPc(a, m) + '</b></span></div>' +
+    '<div style="height:8px;background:#E5E7EB;border-radius:4px;overflow:hidden;margin:5px 0"><div style="height:100%;width:' + v.toFixed(1) + '%;background:' + col + '"></div></div>' +
+    '<div class="xs muted">' + x + '</div></div>';
+}
+on('sbuOpen', () => {
+  const u = SBU.d; if (!u) return;
+  const o = u.odoo || {}, L = Math.max(sbuLvl(u.db, u.db_max, u.db_eta), sbuLvl(u.files, u.file_max, u.file_eta));
+  modal({ title: 'พื้นที่ Supabase (ระบบเดิม)', sub: 'เพดานแพ็ก: ฐานข้อมูล ' + sbuMb(u.db_max) + ' · ไฟล์แนบ ' + sbuMb(u.file_max) + ' — เต็มแล้วบันทึกเพิ่มไม่ได้',
+    body: sbuRow('ฐานข้อมูล', u.db, u.db_max, u.db_rate, u.db_days, u.db_eta) + sbuRow('ไฟล์แนบ (' + Number(u.files_n || 0) + ' ไฟล์)', u.files, u.file_max, u.file_rate, u.file_days, u.file_eta) +
+      (L ? notice(L > 1 ? 'danger' : 'warn', 'ใกล้เต็ม — ควรเตรียมให้ฝ่ายผลิตย้ายไปใช้ลิงก์ Odoo') : '') +
+      '<div class="xs muted" style="margin-top:10px">บน Odoo: ข้อมูลชุดนี้ ' + sbuMb(o.db || 0) + ' · ไฟล์ ' + sbuMb(o.files || 0) + (o.disk_free ? ' · ดิสก์เครื่องเหลือ ' + sbuMb(o.disk_free) : '') +
+      '<br>วัดล่าสุด ' + fmtTime(u.at) + ' · Odoo วัดจาก Supabase ทุก 10 นาที (อ่านอย่างเดียว)</div>',
+    foot: '<button class="btn" data-act="closeOv">ปิด</button>' });
+  sbuLoad(true);
+});
+setInterval(() => { if (document.visibilityState === 'visible') sbuLoad(); }, 600000);
 
 /* =====================================================================
    Starmark PSN V1.0 (Support Production Nexus) — ไลน์ผลิต · แยกจาก Contractor Nexus (V7.18)
@@ -8433,9 +8696,9 @@ function prdSyncNote() {
   const L = PRDS.last;
   return '<div class="xs muted prd-sync">' + icon('refresh', 'xs') + ' ' + (!SNB.on ? 'ยังไม่ได้เชื่อม Production' : L && L.err && (!L.at || L.errAt > L.at) ? 'ส่งจาก Production ไม่สำเร็จ: ' + esc(L.err)
     : L && L.old ? 'Production ในแท็บนี้เป็นรุ่นเก่า (ก่อน V272) — อัป Production V272 แล้วให้แผนกด “📤 ส่ง…เข้าไลน์ผลิต”'
-    : L ? 'ส่งเอกสารจาก Production ล่าสุด ' + fmtTime(L.at) + (L.n ? ' (' + L.n + ' งาน)' : ' — ไม่มีอะไรเปลี่ยน') : 'กำลังตรวจเอกสารที่แผนส่งจาก Production…') + '</div>';
+    : L ? 'ส่งเอกสารจาก Production ล่าสุด ' + fmtTime(L.at) + (L.n ? ' (' + L.n + ' งาน)' : ' — ไม่มีอะไรเปลี่ยน') : 'กำลังตรวจเอกสารที่แผนส่งจาก Production…') + '</div>' + mirNote();   /* PSN V2.0.24 */
 }
-on('prdSyncNow', async () => { PRDS.sigsAt = 0; PRDS.off = 0; await prdSync(true); if (PRDS.last && PRDS.last.err && PRDS.last.errAt >= PRDS.last.at) toast(PRDS.last.err, 'err'); else toast('ดึงจาก Production แล้ว'); rerender(); });
+on('prdSyncNow', async () => { PRDS.sigsAt = 0; PRDS.off = 0; MIR.sigsAt = 0; MIR.off = 0; mirSync(true).catch(() => {}); await prdSync(true); if (PRDS.last && PRDS.last.err && PRDS.last.errAt >= PRDS.last.at) toast(PRDS.last.err, 'err'); else toast('ดึงจาก Production แล้ว'); rerender(); });
 
 /* =====================================================================
    Starmark PSN V1.2 — คำอธิบาย (ชี้ / แตะ ⓘ) + วิธีใช้ 3 ขั้น (ผู้ใช้ 15/11 15:34–15:36)
