@@ -73,7 +73,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mtop b{font-size:15px}
 .content{padding:22px 26px 40px;max-width:1320px;width:100%}
 .viewas{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 26px;background:var(--brass-bg);border-bottom:1px solid #EBD9B0;font-size:13.5px;color:#6B4E15}
-.viewas b{color:#4B360B}.viewas select{border:1px solid #D9C08A;border-radius:7px;padding:3px 8px;background:#fff}
+.viewas b{color:#4B360B}.psn-va select{max-width:100%;font:inherit;font-weight:600;color:#4B360B}.psn-va.on{background:#FFE7A8;border-bottom-color:#D9A93A}.psn-va.on select{border-color:#B8862B;box-shadow:0 0 0 2px rgba(184,134,43,.25)}.psn-va .btn{margin-left:auto}.viewas select{border:1px solid #D9C08A;border-radius:7px;padding:3px 8px;background:#fff}
 .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .page-head .sub{color:var(--text-2);font-size:14px;margin-top:4px;max-width:760px}
 .crumb{font-size:13px;color:var(--text-3);margin-bottom:4px}
@@ -2038,7 +2038,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.25' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.26' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -3727,12 +3727,44 @@ snbInit();
    เฉพาะไลน์ผลิต: บัญชี Admin · ฝ่ายผลิต (ปิดผิว · ตัด · ทำสี · Support) · จัดซื้อ / คลัง (ดูอย่างเดียว) — บัญชีอื่นบอกให้ใช้ CN
    ===================================================================== */
 const SPN_ROLES = { admin: 1, production: 1, purchasing: 1, warehouse: 1 };
+/* PSN V2.0.26 (ผู้ใช้ 07/12/2026 “ตัว PSN ทำให้เหมือน CN ได้ไหม ตรง ฟังก์ชั่น admin ให้ดู แบบ ให้เห็นจอ เฉพาะแต่ละแผนกได้”):
+   Admin เลือกแผนกจากแถบบน (ดูหน้าจอ ▾) → หน้าจอเหมือนพนักงานแผนกนั้น (แท็บ / ตัวเลข / ปุ่ม) ไม่ต้องสลับบัญชี — จำในเครื่อง (psn_as)
+   s:<ส่วนงาน> = บัญชีฝ่ายผลิตที่ตั้งส่วนงานนั้น (lm · cut · paint · d.<แผนก> · mo = สั่งตัด / สั่งทำทุกแผนก) · r:ro = จัดซื้อ / คลัง (ดูอย่างเดียว)
+   Server ยังเป็นสิทธิ์ Admin (ติ๊กสถานะ = บันทึกในชื่อ Admin) · หน้าบัญชีผู้ใช้ / ตั้งค่า / เก็บถาวร ยังเป็นของ Admin ตามจริง */
+const PVA = { raw: 0, m: null };
+function pvaGet() {
+  if (PVA.raw || !S.user || S.user.role !== 'admin') return '';
+  const v = kvGet('psn_as') || ''; if (v === 'r:ro') return v; if (v.indexOf('s:') !== 0 || v.length < 3) return '';
+  const L = prdList(); if (PVA.m && PVA.m.v === v && PVA.m.L === L && PVA.m.s === PRD.stnAt && PVA.m.o === PRD.stn) return PVA.m.ok ? v : '';
+  let ok = false; PVA.raw++; try { const k = v.slice(2); ok = prdAllTabs().some((x) => prdStVis(x[0], [k])); } catch (e) { ok = false; } finally { PVA.raw--; }   /* แผนกถูกลบ / ยังไม่มีงาน = ดูแบบ Admin */
+  PVA.m = { v, L, s: PRD.stnAt, o: PRD.stn, ok }; return ok ? v : '';
+}
+function uiRole() { const r = S.user && S.user.role, v = pvaGet(); return !v ? r : v === 'r:ro' ? 'warehouse' : 'production'; }
+function pvaSt() { const v = pvaGet(); return v.indexOf('s:') === 0 ? [v.slice(2)] : null; }
+function pvaRaw(f) { PVA.raw++; try { return f(); } finally { PVA.raw--; } }
+function pvaOpts() {
+  const T = pvaRaw(prdAllTabs), O = [['', '🛡️ Admin — ทุกแผนก (ปกติ)']];
+  T.forEach((x) => { if (x[0] !== 'mo') O.push(['s:' + x[0], (depIcSt(x[0]) || '🏭') + ' ' + prdStName(x[0])]); });
+  if (T.some((x) => x[0] === 'mo' || prdIsDep(x[0]))) O.push(['s:mo', '📋 ' + prdStName('mo')]);
+  O.push(['r:ro', '🛒 จัดซื้อ / คลัง (ดูอย่างเดียว)']); return O;
+}
+function pvaBar() {
+  if (!S.user || S.user.role !== 'admin' || !/^\/prd\/(orders|o\/|all|plan)/.test(curPath())) return '';
+  const v = pvaGet(), O = pvaOpts();
+  return '<div class="viewas psn-va' + (v ? ' on' : '') + '">' + icon('eye', 'sm') + '<span>ดูหน้าจอ</span><select data-chg="pvaSet" aria-label="ดูหน้าจอของแผนก"' + tipA('Admin: เลือกแผนก = เห็นหน้าจอเหมือนพนักงานแผนกนั้น (แท็บ / ตัวเลข / ปุ่ม) ไม่ต้องสลับบัญชี') + '>' +
+    O.map((o) => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>' +
+    (v ? '<span class="xs">เห็นเหมือนพนักงาน' + (v === 'r:ro' ? 'จัดซื้อ / คลัง — ดูอย่างเดียว' : 'แผนกนี้ · ติ๊กสถานะ = บันทึกในชื่อ Admin') + '</span><button type="button" class="btn sm" data-act="pvaOff">' + icon('x', 'sm') + ' กลับเป็น Admin</button>'
+      : '<span class="xs">ในฐานะ Admin (เห็นทุกแผนก / ทุกปุ่ม)</span>') + '</div>';
+}
+function pvaSet(v) { kvSet('psn_as', v || null); PVA.m = null; S.navOpen = false; rerender(); toast(v ? 'ดูหน้าจอแผนก — เหมือนที่พนักงานเห็น (กลับได้ที่แถบบน)' : 'กลับมาดูแบบ Admin (ทุกแผนก)'); }
+on('pvaSet', (el) => pvaSet(el.value));
+on('pvaOff', () => pvaSet(''));
 Object.keys(ROLES).forEach((r) => { ROLES[r].home = SPN_ROLES[r] ? psnHome() : '#/spn/no'; });   /* PSN V1.9.0: 📌 เปิดหน้าแผนผลิตเป็นหน้าแรกได้ (จำในเครื่อง) */
 function canSee(area) { return area === 'prd' && !!S.user && !!SPN_ROLES[S.user.role]; }
 function counts() { return { prd: prdNavCount(), open: 0, toApprove: 0, check: 0, dispatch: 0, ihWait: 0, ihSign: 0, ihTodo: 0, whDue: 0, drafts: 0, payDue: 0, signups: 0 }; }
 function navFor() {
   const c = counts(), L = [prdPlanNav(), prdNavItem(c), (() => { try { return prdOvNavItem(); } catch (e) { return { h: '#/prd/all', i: 'chart', t: 'ภาพรวมทุกงาน', s: 'ภาพรวม' }; } })()];   /* V1.8.9: เลยกำหนด = เลขแดง */
-  if (S.user && S.user.role === 'admin') L.push({ h: '#/prd/users', i: 'users', t: 'บัญชีผู้ใช้', s: 'ผู้ใช้' }, { h: '#/prd/set', i: 'settings', t: 'ตั้งค่าไลน์ผลิต', s: 'ตั้งค่า' });   /* V1.8.0: บัญชีฝ่ายผลิตจัดการใน SPN */
+  if (S.user && uiRole() === 'admin') L.push({ h: '#/prd/users', i: 'users', t: 'บัญชีผู้ใช้', s: 'ผู้ใช้' }, { h: '#/prd/set', i: 'settings', t: 'ตั้งค่าไลน์ผลิต', s: 'ตั้งค่า' });   /* V1.8.0: บัญชีฝ่ายผลิตจัดการใน SPN */
   return L;
 }
 /* PSN V2.0.5 (ผู้ใช้ 26/11 13:52 “ทำให้เพิ่มรูปได้ด้วยนะ” · 14:03 “ทำมาเลย”): รูปโปรไฟล์ (SQL ส่วน 56)
@@ -3843,7 +3875,7 @@ function shell(area, active, inner) {
     '<nav class="nav">' + navHtml(nav, active) + '</nav>' +
     '<div class="foot">' + (FRAMED ? '<div class="nx-nav">' + snbNavHtml('') + '</div>' : '') + '<button type="button" class="f-share" data-act="appShare">' + icon('share', 'sm') + ' แชร์ลิงก์โปรแกรม</button>' +
       '<button data-act="logout">' + icon('logout', 'sm') + ' ออกจากระบบ</button>' + sbuHtml() + '<div style="margin-top:6px">' + APP_SHORT + ' ' + APP_VERSION + '</div></div></aside>' +
-    '<div class="app-main"><div class="mtop"><button data-act="navToggle" aria-label="เมนู">' + icon('menu') + '</button>' + SPN_LOGO('sm') + '<b>' + APP_SHORT + '</b><span class="spacer"></span>' + backBtnHtml('mt') + snbHomeHtml('mt') + updHtml('mt') + bellSafe('') + roleTag(u.role) + '</div>' +
+    '<div class="app-main"><div class="mtop"><button data-act="navToggle" aria-label="เมนู">' + icon('menu') + '</button>' + SPN_LOGO('sm') + '<b>' + APP_SHORT + '</b><span class="spacer"></span>' + backBtnHtml('mt') + snbHomeHtml('mt') + updHtml('mt') + bellSafe('') + roleTag(u.role) + '</div>' + pvaBar() +
     '<div class="content">' + inner + '</div></div>' + (S.navOpen ? '<div class="scrim" data-act="navToggle"></div>' : '') + '</div>';
 }
 function loadingPage(msg) {
@@ -3892,7 +3924,7 @@ function snbSumNow() {
       const r = S.user.role;
       data.user = { name: S.user.name, role: (ROLES[r] && ROLES[r].label) || r };
       if (SPN_ROLES[r]) {
-        data.items = prdTabsFor().map((x) => { const L = prdUnits(x[0]); const all = prdList();
+        data.items = pvaRaw(prdTabsFor).map((x) => { const L = prdUnits(x[0]); const all = prdList();
           const n = L ? L.filter((u) => u.st !== 'done').length : x[0] === 'lm' ? prdLmLeft2(all) : 0;
           return { t: prdStg(x[0]).list.replace('รายการ', '') + ' ค้าง', n }; });
         if (r === 'production') data.items.push({ t: 'ยังไม่มีคนรับงาน', n: prdNavCount(), w: true });
@@ -5342,19 +5374,19 @@ async function prdStLoad(force) {
   finally { PRD.stnBusy = false; }
   if (/^\/prd\//.test(curPath()) && !isEditing() && !$('#overlay.on')) rerender();
 }
-function prdMySt() { const r = S.user && S.user.role; return r === 'production' && PRD.stn && Array.isArray(PRD.stn.me) ? PRD.stn.me : []; }
+function prdMySt() { const va = pvaSt(); if (va) return va; const r = S.user && S.user.role; return r === 'production' && PRD.stn && Array.isArray(PRD.stn.me) ? PRD.stn.me : []; }
 /* SPN V1.8.0 (ผู้ใช้ 18/11 09:27–09:44 “แยกงานตามแผนก · บัญชีระบุแผนก เห็นเฉพาะงานแผนกตัวเอง · ภาพรวมสถานะทุกแผนกดูได้”):
    ส่วนงานของบัญชี = lm · cut · paint · mo (สั่งตัด / สั่งทำทุกแผนก + รายการไม่แยกแผนก) · d.<แผนก> (เฉพาะแผนกนั้น) · ว่าง = ทุกส่วนงาน
    ติดตามอย่างเดียว (หัวหน้าผลิต) = เห็นตามส่วนงานที่ตั้ง แต่ติ๊ก / ติดป้ายรอ / ลบไม่ได้ (Server เช็กซ้ำ) */
-function prdMyRo() { const r = S.user && S.user.role; return r === 'production' && !!(PRD.stn && PRD.stn.meRo); }
+function prdMyRo() { if (pvaGet()) return false; const r = S.user && S.user.role; return r === 'production' && !!(PRD.stn && PRD.stn.meRo); }
 function prdStVis(k, my) { return my.indexOf(k) >= 0 || (prdIsDep(k) && my.indexOf('mo') >= 0); }
 function prdStName(k) { return k === 'mo' ? 'สั่งตัด / สั่งทำ ทุกแผนก' : prdIsDep(k) ? prdDepName(prdDepId(k)) : (PRD_STG[k] || { t: k }).t; }
 function prdTabsFor() {
-  const r = S.user && S.user.role, my = prdMySt();
+  const r = uiRole(), my = prdMySt();
   if (r === 'production' && my.length) return prdAllTabs().filter((x) => prdStVis(x[0], my));   /* ล็อกอินส่วนงานไหน เห็นงานส่วนนั้น (สั่งทำ = ทุกแผนก · d.xxx = แผนกนั้น) */
   return prdAllTabs();
 }
-function prdCan(k) { const r = S.user && S.user.role, my = prdMySt(); if (r === 'admin') return true; if (r !== 'production' || prdMyRo()) return false; return !my.length || prdStVis(k, my); }
+function prdCan(k) { const r = uiRole(), my = prdMySt(); if (r === 'admin') return true; if (r !== 'production' || prdMyRo()) return false; return !my.length || prdStVis(k, my); }
 function prdRoNote() { return prdMyRo() ? notice('info', icon('eye', 'sm') + ' บัญชีนี้<b>ติดตามอย่างเดียว</b> — ดูงานและสถานะได้ แต่ติ๊กสถานะ / ติดป้ายรอ / ลบรายการไม่ได้') : ''; }
 
 /* ---------- ตัวเลข / ความคืบหน้าต่องาน ---------- */
@@ -5386,7 +5418,7 @@ function prdIn(k, b) {   /* งานนี้มีในสถานีนี�
   return prdIsDep(k) && +prdDepCnt(b, prdDepId(k)).n > 0;
 }
 function prdNavCount() {   /* งานที่ยังไม่มีใครรับ (เฉพาะส่วนงานของบัญชีนี้) — ตรงกับเลขบนไอคอน (cn_spn_badge) */
-  const r = S.user && S.user.role, L = prdList();
+  const r = uiRole(), L = prdList();
   if (r !== 'production') return 0;
   return prdTabsFor().reduce((n, x) => n + (x[0] === 'lm' ? prdSum('lmSent', L) : L.filter((b) => prdIn(x[0], b) && prdStOf(b, x[0]) === 'sent').length), 0);
 }
@@ -5414,7 +5446,7 @@ function prdOvNavItem() {
       : 'งานที่เลยกำหนดแล้ว ยังไม่เสร็จ (ตอนนี้ไม่มี)' };
 }
 function prdNavItem(c) {
-  const r = S.user && S.user.role, tb = prdTabsFor();
+  const r = uiRole(), tb = prdTabsFor();
   const t = r === 'production' && tb.length && tb.length < prdAllTabs().length ? 'งาน' + Array.from(new Set(tb.map((x) => prdStg(x[0]).t))).join(' / ') : 'งาน Support ไลน์⁠ผลิต';   /* V1.9.4 (ผู้ใช้ 23/11 15:19) · ⁠ = ไม่ตัดบรรทัดกลางคำ “ไลน์ผลิต” */   /* V1.8.0: ชื่อแผนก */
   let O = null; try { O = prdNavOpen(); } catch (e) { O = null; }   /* V1.9.2: นับเหมือนตัวเลขบนแท็บ (งานยังไม่เสร็จ) — เดิม (V1.8.9) นับเฉพาะยังไม่มีใครรับ */
   if (!O) { let P = null; try { P = prdPend(); } catch (e) { P = null; }
@@ -5979,7 +6011,7 @@ on('prdRemUse', async (el) => {
 /* ---------- หน้ารายการของสถานี (#/prd/orders) ---------- */
 route(/^\/prd\/orders$/, 'prd', () => {
   setTimeout(() => prdStLoad(), 0); setTimeout(() => prdLqLoad(), 0); setTimeout(() => folLoad(), 0);
-  const r = S.user.role, tabs = prdTabsFor(), lt = tabs.some((x) => x[0] === PRD.lt) ? PRD.lt : tabs[0][0], f = PRD.f[lt] || 'todo';
+  const r = uiRole(), tabs = prdTabsFor(), lt = tabs.some((x) => x[0] === PRD.lt) ? PRD.lt : tabs[0][0], f = PRD.f[lt] || 'todo';
   const U = prdUnits(lt), all = prdList(), my = prdMySt();
   const tabN = (k) => { const L = prdUnits(k); return L ? L.filter((u) => !prdUnitDone(u)).length : (k === 'lm' ? prdLmLeft2(all) : 0); };
   const ro = !!PRD.tord && r === 'admin';   /* V1.3: Admin จัดลำดับแท็บ (ลาก / ◀ ▶) */
@@ -6215,8 +6247,8 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
       (i.rm && can ? '<button type="button" class="btn sm spn-x" data-act="prdDropAsk" data-k="' + esc(k) + '" data-oid="' + esc(oid) + '" data-key="' + esc(i.key) + '" aria-label="ลบ ' + esc(i.a) + ' (Support ไม่ได้ทำเอง)"' + tipA(spnTip('drop')) + '>' + icon('x', 'sm') + '</button>' : '') + '</div>'; }).join('');
   const drop = W.dropped && W.dropped.length ? '<div class="card spn-drop"><div class="card-b"><b>ลบออกแล้ว ' + W.dropped.length + ' รายการ (Support ไม่ได้ทำเอง)</b>' +
     W.dropped.map((i) => '<div class="spn-dr"><span><b class="mono">' + esc(i.code) + '</b> ' + esc(i.name || '') + ' · ' + prdQty(i.qty) + ' ' + esc(i.unit || 'EA') + '<span class="xs muted"> — ลบโดย ' + esc(i.dropBy || '') + ' ' + fmtDT(i.dropAt) + '</span></span>' +
-      (S.user.role === 'admin' ? '<button class="btn sm" data-act="prdDropUndo" data-oid="' + esc(oid) + '" data-key="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button>' : '') + '</div>').join('') +
-    (S.user.role === 'admin' ? '' : '<div class="xs muted" style="margin-top:6px">กดผิด → ติดต่อ Admin ให้กู้คืน</div>') + '</div></div>' : '';
+      (uiRole() === 'admin' ? '<button class="btn sm" data-act="prdDropUndo" data-oid="' + esc(oid) + '" data-key="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button>' : '') + '</div>').join('') +
+    (uiRole() === 'admin' ? '' : '<div class="xs muted" style="margin-top:6px">กดผิด → ติดต่อ Admin ให้กู้คืน</div>') + '</div></div>' : '';
   const head = '<div class="card spn-wh st-' + (W.st || 'sent') + '"><div class="card-b">' +
     '<div class="spn-wt"><div>' + prdIdl(W.docNo, W.lot, W.iids || D.order.iid, oid) + ' ' + prdBadge(k, W.st) + prdStTmH(oid, k, W.st) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
       '<span class="spn-wa">' + folBtn(oid) + (k !== 'cut' ? '<button type="button" class="btn sm prd-jobb" data-act="prdJobPrint" data-oid="' + esc(oid) + '" data-k="' + esc(k) + '" data-ref="' + esc(ref) + '"' + tipA('เปิดใบงานนี้ในแท็บใหม่ — ดู / พิมพ์ซ้ำได้ (เผื่อใบกระดาษหาย)') + '>' + icon('print', 'sm') + ' ดู / พิมพ์ใบงาน</button>' : '') + '<a class="btn sm" href="#/prd/o/' + encodeURIComponent(oid) + '" data-act="prdGoDoc" data-oid="' + esc(oid) + '" data-t="' + k + '"' + tipA(spnTip('doc')) + '>' + icon('file', 'sm') + ' เอกสารทั้งงาน</a></span></div>' +
@@ -6681,7 +6713,7 @@ on('prdOvClr', () => { PRD.ovSt = null; PRD.ovNear = false; PRD.at = ''; PRD.ovH
 on('prdOvHoldT', () => { PRD.ovHold = !PRD.ovHold; rerender(); });
 on('prdAt', (el) => { PRD.at = el.dataset.a; rerender(); });
 on('prdOpen', (el) => { if (el.dataset.t) PRD.tab[el.dataset.oid] = el.dataset.t; go('#/prd/o/' + encodeURIComponent(el.dataset.oid)); });
-route(/^\/prd\/all$/, 'prd', () => { setTimeout(() => prdStLoad(), 0); setTimeout(() => folLoad(), 0); return prdOverview(S.user.role, prdList(), '', ''); });
+route(/^\/prd\/all$/, 'prd', () => { setTimeout(() => prdStLoad(), 0); setTimeout(() => folLoad(), 0); return prdOverview(uiRole(), prdList(), '', ''); });
 /* =====================================================================
    Starmark PSN V1.9.0 (Plan & Support Nexus · เดิม Starmark SPN) — 📅 แผนผลิต
    ผู้ใช้ 20/11 16:42 “หน้าแผนรวมทั้งหมด · งานที่ไม่มีงาน Support ก็ต้องกดส่งเข้า App ให้เป็นแผนงานผลิต · เรียงตามวันติดตั้ง · ผลิตจัดแผน / ดูแผนงานที่ต้องจบ”
@@ -6694,6 +6726,7 @@ route(/^\/prd\/all$/, 'prd', () => { setTimeout(() => prdStLoad(), 0); setTimeou
    ฝ่ายผลิต (ไม่ใช่ติดตามอย่างเดียว) / Admin จัดแผน: วันเริ่มผลิต · สถานะ รอ / กำลังผลิต / ผลิตเสร็จ · หมายเหตุ (cn_prd_plan_set) · ไม่มีราคา
    ===================================================================== */
 const PLAN = { rows: null, can: false, today: '', at: 0, busy: false, err: '', q: '', qt: 0, qk: '', F: null, open: '', ed: '', saving: '' };
+Object.defineProperty(PLAN, 'can', { get: () => !!PLAN.can0 && !pvaGet(), set: (v) => { PLAN.can0 = !!v; }, enumerable: true, configurable: true });   /* PSN V2.0.26: Admin ดูแบบแผนก = ดูแผนอย่างเดียว */
 /* ขั้นผลิต (อนาคต: ตัด · ปิดขอบ · เจาะ · แพ็ค จาก StarStock / Excel) — { k, t, cell:(x) => html } · ว่าง = ไม่มีคอลัมน์ */
 const PLAN_STAGES = [];
 function psnHome() { try { return kvGet('psn_home') === 'plan' ? '#/prd/plan' : '#/prd/orders'; } catch (e) { return '#/prd/orders'; } }   /* จำในเครื่อง (ใน Production = ฝากหน้าแม่) */
@@ -8170,7 +8203,7 @@ function prdDocTabs(D) {   /* V1.8.0 (ผู้ใช้ 18/11 09:27 “แย�
   const ord = prdAllTabs().map((x) => x[0]), pos = (k, i) => ord.indexOf(k) >= 0 ? ord.indexOf(k) : 500 + i;
   L = L.map((x, i) => [x, pos(x[0], i)]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
   const my = prdMySt();
-  return S.user && S.user.role === 'production' && my.length ? L.filter((x) => prdStVis(x[0], my)) : L;
+  return S.user && uiRole() === 'production' && my.length ? L.filter((x) => prdStVis(x[0], my)) : L;
 }
 function prdDepStage(k, oid, L, ist, HM) {   /* V1.8.0: สถานะของแผนกเดียว (แท็บแผนก) */
   const c = L.reduce((x, i) => { const t = (ist[i.key] || {}).st; x.n++; if (t && x[t] != null) x[t]++; return x; }, { n: 0, got: 0, doing: 0, done: 0 }), st = prdStFromCnt(c), G = prdStg(k), can = prdCan(k);
@@ -8213,7 +8246,7 @@ on('qrLogin', () => { try { sessionStorage.setItem('spn_next', location.hash); }
 route(/^\/prd\/o\/(.+)$/, 'prd', (m) => {
   let oid = m[0]; try { oid = decodeURIComponent(oid); } catch (e) { /* ใช้ตามที่พิมพ์ */ }
   setTimeout(() => prdStLoad(), 0);
-  const D = PRD.det[oid], b = prdBrief(oid), r = S.user.role;
+  const D = PRD.det[oid], b = prdBrief(oid), r = uiRole();
   setTimeout(() => prdLoad(oid), 0);
   const back = '<a class="btn sm" href="#/prd/orders">' + icon('chevLeft', 'sm') + ' ไลน์ผลิต</a>';
   if (!D) {
@@ -8508,7 +8541,7 @@ function prdLmHtml(oid, docs, r, o) {
 function prdNoCut() { return '<div class="card">' + empty('layers', 'ยังไม่มีงานสีของงานนี้', 'แผนกด “📤 ส่งเฉพาะงานสี เข้า App ไลน์ผลิต” (Production แท็บ 🧪 สารเคมี) หรือกล่อง “📤 ส่งเอกสารเข้า App ไลน์ผลิต” บนแถบชื่อ Order') + '</div>'; }
 function prdEditedAfter(D, k) { const x = (D.stages || {})[k] || {}; return x.gotAt && D.order.cutChgAt && new Date(D.order.cutChgAt) > new Date(x.gotAt) ? ' <span class="badge t-red">แผนส่งงานใหม่หลังรับงาน ' + fmtDT(D.order.cutChgAt) + '</span>' : ''; }
 function prdCutAdm(oid, D) {   /* V7.17.2 Admin: ลบ / กู้คืนใบสั่งตัด (+ งานสี) */
-  const o = D.order; if (S.user.role !== 'admin' || !o.cutAt) return '';
+  const o = D.order; if (uiRole() !== 'admin' || !o.cutAt) return '';
   if (o.cutRemovedAt) return prdRmNote(o.cutRemovedAt, o.cutRemovedBy, 'cut', oid, '', (D.cut && D.cut.paintOnly ? 'งานสี ' : 'ใบสั่งตัดไม้ (+ งานสี) '));
   return '<div class="prd-admrow"><button class="btn sm ghost prd-del" data-act="prdAdmDel" data-kind="cut" data-oid="' + esc(oid) + '" title="Admin ลบ (ซ่อนจากทุกคน)">' + icon('trash', 'sm') + ' ' + (D.cut && D.cut.paintOnly ? 'ลบงานสี' : 'ลบใบสั่งตัดไม้ (+ งานสี)') + '</button></div>';
 }
