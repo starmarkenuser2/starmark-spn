@@ -2038,7 +2038,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.26' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.27' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -2127,6 +2127,7 @@ function kvSet(k, v) {
 function loadAuth() { try { AUTH.s = JSON.parse(kvGet(AK) || 'null'); } catch (e) { AUTH.s = null; } }
 function saveAuth() { try { kvSet(AK, AUTH.s ? JSON.stringify(AUTH.s) : null); } catch (e) { /* เบราว์เซอร์ไม่ให้เก็บ */ } }
 async function http(path, opt) {
+  if (movOn()) throw new ApiError('PSN ย้ายไปลิงก์ใหม่แล้ว', 0, 'moved');   /* PSN V2.0.27: ไม่กรอกลงระบบเดิมหลังย้าย */
   try { return await fetch(CN.url + path, opt); }
   catch (e) { throw new ApiError('เชื่อมต่อระบบไม่ได้ — ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 0, 'network'); }
 }
@@ -5232,10 +5233,47 @@ on('sbuOpen', () => {
       (L ? notice(L > 1 ? 'danger' : 'warn', 'ใกล้เต็ม — ควรเตรียมให้ฝ่ายผลิตย้ายไปใช้ลิงก์ Odoo') : '') +
       '<div class="xs muted" style="margin-top:10px">บน Odoo: ข้อมูลชุดนี้ ' + sbuMb(o.db || 0) + ' · ไฟล์ ' + sbuMb(o.files || 0) + (o.disk_free ? ' · ดิสก์เครื่องเหลือ ' + sbuMb(o.disk_free) : '') +
       '<br>วัดล่าสุด ' + fmtTime(u.at) + ' · Odoo วัดจาก Supabase ทุก 10 นาที (อ่านอย่างเดียว)</div>',
-    foot: '<button class="btn" data-act="closeOv">ปิด</button>' });
+    foot: '<a class="btn" href="' + SBU_ODOO + '/nexus/psn-move" target="_blank" rel="noopener">ย้ายไป Odoo…</a><button class="btn" data-act="closeOv">ปิด</button>' });   /* PSN V2.0.27: หน้ากดย้ายเอง (ล็อกอิน Odoo · ผู้จัดการ) */
   sbuLoad(true);
 });
 setInterval(() => { if (document.visibilityState === 'visible') sbuLoad(); }, 600000);
+
+/* PSN V2.0.27 (ผู้ใช้ 12/12/2026: “เมื่อไหร่ที่ใกล้เต็ม ผมก็จะส่งลิงค์ให้ เค้าใหม่ … ให้ผมสามารถทำได้เอง”)
+   ผู้ดูแลกดย้ายที่ Odoo (/nexus/psn-move) → ลิงก์เดิม (ตัวที่ใช้ Supabase) ขึ้นหน้า “ย้ายแล้ว” + ปุ่มไปลิงก์ใหม่ · ไม่รับข้อมูลลงระบบเดิมอีก
+   ถาม Odoo ตอนเปิด / กลับมาที่แอป / ทุก 1 นาที · ถามไม่ได้ = ใช้คำตอบล่าสุดที่จำไว้ · ยังไม่ย้าย = ทำงานเหมือนเดิมทุกอย่าง · กดย้อนกลับ = หน้านี้หายเอง */
+const MOV = { on: kvGet('psn_moved') === '1', at: 0, busy: false };
+function movOn() { return /\.supabase\.co/.test(CN.url) && typeof MOV === 'object' && MOV.on; }
+function movPaint() {
+  let el = document.getElementById('mov27'); const on = movOn();
+  if (!on) { if (el) { el.remove(); location.reload(); } return; }
+  if (el) return;
+  const url = SBU_ODOO + '/nexus/psn-odoo/';
+  el = document.createElement('div'); el.id = 'mov27'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'mov27t');
+  el.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#F4F6FA;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto';
+  el.innerHTML = '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;max-width:430px;width:100%;padding:26px 22px;color:#111827;line-height:1.6">' +
+    '<div id="mov27t" style="font-size:22px;font-weight:800;margin-bottom:6px">PSN ย้ายไปลิงก์ใหม่แล้ว</div>' +
+    (SNB_FRAMED ? '<p style="margin:0">รีเฟรชหน้า Production 1 ครั้ง แล้วล็อกอินใหม่ด้วย Username และรหัสเดิม</p>' :
+      '<p style="margin:0 0 14px">ลิงก์นี้หยุดใช้แล้ว ข้อมูลเดิมอยู่ครบที่ลิงก์ใหม่</p>' +
+      '<a href="' + url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:#2563EB;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:10px;padding:13px">เปิด PSN ลิงก์ใหม่</a>' +
+      '<ol style="margin:16px 0 0;padding-left:22px"><li>ล็อกอินด้วย Username และรหัสเดิม</li><li>มือถือ: กด “เพิ่มไปยังหน้าจอหลัก” แล้วเปิดจากไอคอนใหม่</li><li>กดเปิดแจ้งเตือนอีกครั้ง</li><li>ลบไอคอน PSN อันเดิม</li></ol>' +
+      '<div style="margin-top:14px;font-size:13px;color:#6B7280;word-break:break-all">' + url + '</div>') + '</div>';
+  document.body.appendChild(el); const a = el.querySelector('a'); if (a) try { a.focus(); } catch (e) { /* */ }
+}
+async function movCheck() {
+  if (!/\.supabase\.co/.test(CN.url) || MOV.busy || Date.now() - MOV.at < 20000) return;
+  MOV.busy = true; MOV.at = Date.now();
+  try {
+    let d = null;
+    if (SNB_FRAMED) { const r = await snbCall('cnx', { p: 'mirror' }, 15000); d = r && r.s === 200 ? r.d : null; }
+    else { const r = await fetch(SBU_ODOO + '/nexus/cnx/mirror', { cache: 'no-store', credentials: 'omit' }); d = r.ok ? await r.json() : null; }
+    if (d && typeof d.mode === 'string' && /^(odoo|sync|mirror)$/.test(d.mode)) { const on = d.mode === 'odoo' && d.moved === true; if (on !== MOV.on) { MOV.on = on; kvSet('psn_moved', on ? '1' : null); } }
+  } catch (e) { /* Odoo ไม่ตอบ = ใช้คำตอบล่าสุด */ }
+  finally { MOV.busy = false; movPaint(); }
+}
+if (APP_KIND === 'spn') {
+  movPaint(); movCheck(); setInterval(() => { if (document.visibilityState === 'visible') movCheck(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') movCheck(); });
+}
 
 /* =====================================================================
    Starmark PSN V1.0 (Support Production Nexus) — ไลน์ผลิต · แยกจาก Contractor Nexus (V7.18)
