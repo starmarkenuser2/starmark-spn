@@ -2038,7 +2038,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.28' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.29' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5727,8 +5727,13 @@ on('prdRemT', async (el) => { if (el.dataset.lk === '1') { toast('ยังไ�
 on('prdAck', async (el) => { await prdProgSet(el, 'ack', el.dataset.key, true); });
 /* พิมพ์ใบเบิก + แผนตัดของแผนก (ข้อมูลเดียวกับหน้าจอ · ไม่มีราคา) */
 const PRD_MOBCSS = '<style>@media screen and (max-width:640px){body{padding:10px 8px!important;font-size:12.5px}.bar{margin:-10px -8px 10px!important}td{overflow-wrap:anywhere}td.r,td.c,td.nw,th.r,th.c{overflow-wrap:normal;white-space:nowrap}.t th,.t td{padding:4px!important}.mono{word-break:break-all}.ed{width:100%!important;max-width:230px}.box{min-width:0!important;width:100%}.pt{flex-basis:110px!important}.pk{flex-basis:96px!important}.hd{flex-wrap:wrap}}<\/style>';   /* V2.0.8: ใบพิมพ์บนมือถือ */
-const PRT_PICK219 = "(function () {\n  /* PSN V2.0.19 (ผู้ใช้ 02/12 09:42–09:43 “ตอนพิมพ์ใน PSN ให้เลือกปริ้นแต่ละส่วนได้เหมือนโปรแกรมโปรดักชั่น เช่น ส่วนที่ 1 อย่างเดียว”)\n     ใบพิมพ์ที่มีหลายส่วน (หัวข้อ h2 · ใบส่งทำสี = สรุปตามสี + แต่ละสี) → แถบบนสุดมีช่องติ๊ก “เลือกส่วนที่จะพิมพ์” · ติ๊กออก = ซ่อนทั้งบนจอและตอนพิมพ์\n     หัวใบ / ข้อมูล Order / ลายเซ็น พิมพ์เสมอ · ไม่เลือกเลย = ปุ่มพิมพ์กดไม่ได้ · ไม่จำค่า (เปิดใหม่ = ครบทุกส่วน) */\n  var bar = document.querySelector('.ptbar') || document.querySelector('.bar'); if (!bar || document.getElementById('pskBox')) return;\n  var STOP = /(^|\\s)(note|signs|sign|nt|foot|sec|pst|bar|ptbar|empty)(\\s|$)/;\n  var secs = [], i;\n  var lab = function (h) { var c = h.cloneNode(true), sm = c.querySelectorAll('small'); for (var k = 0; k < sm.length; k++) sm[k].parentNode.removeChild(sm[k]); return String(c.textContent || '').replace(/\\s+/g, ' ').trim(); };\n  var hs = document.querySelectorAll('h2');\n  for (i = 0; i < hs.length; i++) {\n    var g = [hs[i]], n = hs[i].nextElementSibling;\n    while (n && n.tagName !== 'H2' && !STOP.test(n.className || '')) { g.push(n); n = n.nextElementSibling; }\n    secs.push({ lab: lab(hs[i]), els: g });\n  }\n  var cs = document.querySelectorAll('.sec');\n  for (i = 0; i < cs.length; i++) {\n    var b = cs[i].querySelector('.band'), m = b ? b.querySelector('.mono') : null, t = '';\n    if (m) { var x = m.nextSibling; while (x && !(x.nodeType === 1 && /(^|\\s)sp(\\s|$)/.test(x.className || ''))) { t += x.textContent || ''; x = x.nextSibling; } }\n    secs.push({ lab: 'สี ' + (m ? String(m.textContent || '').trim() : String(i + 1)) + (t.replace(/\\s+/g, ' ').trim() ? ' ' + t.replace(/\\s+/g, ' ').trim() : ''), els: [cs[i]] });\n  }\n  if (secs.length < 2) return;\n  var st = document.createElement('style');\n  st.textContent = '.pskip{display:none!important}.bar{flex-wrap:wrap}#pskBox{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;margin-top:2px;background:#fff;border:1.5px solid #93C5FD;border-radius:10px;font-size:14px;color:#1e293b}'\n    + '#pskBox b{font-size:14px;color:#1e3a8a;margin-right:2px}#pskBox label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;padding:3px 0;min-height:30px}#pskBox input{width:19px;height:19px;margin:0;flex:none;accent-color:#2563EB}'\n    + '#pskBox .pa{font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:7px;border:1px solid #93C5FD;background:#EFF6FF;color:#1d4ed8;cursor:pointer}#pskBox .pw{color:#b91c1c;font-weight:700;font-size:13px}'\n    + '@media print{#pskBox{display:none!important}}';\n  document.head.appendChild(st);\n  var box = document.createElement('div'); box.id = 'pskBox'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'เลือกส่วนที่จะพิมพ์');\n  var h = '<b>🖨 เลือกส่วนที่จะพิมพ์:<\/b>';\n  for (i = 0; i < secs.length; i++) h += '<label><input type=\"checkbox\" data-psk=\"' + i + '\" checked> <span><\/span><\/label>';\n  h += '<button type=\"button\" class=\"pa\" data-pska=\"1\">ทุกส่วน<\/button><span class=\"pw\" hidden>ยังไม่ได้เลือกส่วน — เลือกอย่างน้อย 1 ส่วน<\/span>';\n  box.innerHTML = h;\n  var sp = box.querySelectorAll('label span'); for (i = 0; i < sp.length; i++) sp[i].textContent = secs[i].lab;\n  bar.appendChild(box);\n  var pbs = bar.querySelectorAll('button[onclick*=\"print\"]');\n  var paint = function () {\n    var on = 0, L = box.querySelectorAll('[data-psk]');\n    for (var k = 0; k < L.length; k++) { var s = secs[+L[k].getAttribute('data-psk')]; if (L[k].checked) on++; for (var j = 0; j < s.els.length; j++) { if (L[k].checked) s.els[j].classList.remove('pskip'); else s.els[j].classList.add('pskip'); } }\n    var w = box.querySelector('.pw'); if (w) w.hidden = on > 0;\n    for (var q = 0; q < pbs.length; q++) { pbs[q].disabled = on === 0; pbs[q].style.opacity = on === 0 ? '.45' : ''; }\n  };\n  box.addEventListener('change', paint);\n  box.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('[data-pska]') : null; if (!a) return; var L = box.querySelectorAll('[data-psk]'); for (var k = 0; k < L.length; k++) L[k].checked = true; paint(); });\n})();\n";   /* PSN V2.0.19: แถบ “เลือกส่วนที่จะพิมพ์” ในใบพิมพ์ (src/prtpick219.js) */
+const PRT_PICK219 = "(function () {\n  /* PSN V2.0.19 (ผู้ใช้ 02/12 09:42–09:43 “ตอนพิมพ์ใน PSN ให้เลือกปริ้นแต่ละส่วนได้เหมือนโปรแกรมโปรดักชั่น เช่น ส่วนที่ 1 อย่างเดียว”)\n     ใบพิมพ์ที่มีหลายส่วน (หัวข้อ h2 · ใบส่งทำสี = สรุปตามสี + แต่ละสี) → แถบบนสุดมีช่องติ๊ก “เลือกส่วนที่จะพิมพ์” · ติ๊กออก = ซ่อนทั้งบนจอและตอนพิมพ์\n     หัวใบ / ข้อมูล Order / ลายเซ็น พิมพ์เสมอ · ไม่เลือกเลย = ปุ่มพิมพ์กดไม่ได้ · ไม่จำค่า (เปิดใหม่ = ครบทุกส่วน) */\n  var bar = document.querySelector('.ptbar') || document.querySelector('.bar'); if (!bar || document.getElementById('pskBox')) return;\n  var st0 = false;\n  /* PSN V2.0.29: สร้างใหม่ได้เมื่อสลับแบบพิมพ์ (แบบรวม / แบบภาพ / แบบย่อ) — เอาเฉพาะส่วนที่แสดงอยู่ · หลายใบในแท็บเดียว = บอกเลขที่ใบ */\n  function build() {\n  var old = document.getElementById('pskBox'), ps = document.querySelectorAll('.pskip'), z; if (old) old.parentNode.removeChild(old);\n  for (z = 0; z < ps.length; z++) ps[z].classList.remove('pskip');\n  ps = bar.querySelectorAll('button[onclick*=\"print\"]'); for (z = 0; z < ps.length; z++) { ps[z].disabled = false; ps[z].style.opacity = ''; }\n  var STOP = /(^|\\s)(note|signs|sign|nt|foot|sec|pst|bar|ptbar|empty)(\\s|$)/;\n  var secs = [], i;\n  var many = document.querySelectorAll('.pg').length > 1;\n  var lab = function (h) { var t = ''; for (var c = h.firstChild; c; c = c.nextSibling) { if (c.nodeType === 1 && (c.tagName === 'SMALL' || !c.getClientRects().length)) continue; t += c.textContent || ''; }\n    var pg = many && h.closest ? h.closest('.pg') : null, no = pg ? pg.querySelector('.lot b') : null; return (no ? String(no.textContent || '').trim() + ' · ' : '') + t.replace(/\\s+/g, ' ').trim(); };\n  var hs = document.querySelectorAll('h2');\n  for (i = 0; i < hs.length; i++) {\n    if (!hs[i].getClientRects().length) continue;\n    var g = [hs[i]], n = hs[i].nextElementSibling;\n    while (n && n.tagName !== 'H2' && !STOP.test(n.className || '')) { g.push(n); n = n.nextElementSibling; }\n    secs.push({ lab: lab(hs[i]), els: g });\n  }\n  var cs = document.querySelectorAll('.sec');\n  for (i = 0; i < cs.length; i++) {\n    var b = cs[i].querySelector('.band'), m = b ? b.querySelector('.mono') : null, t = '';\n    if (m) { var x = m.nextSibling; while (x && !(x.nodeType === 1 && /(^|\\s)sp(\\s|$)/.test(x.className || ''))) { t += x.textContent || ''; x = x.nextSibling; } }\n    secs.push({ lab: 'สี ' + (m ? String(m.textContent || '').trim() : String(i + 1)) + (t.replace(/\\s+/g, ' ').trim() ? ' ' + t.replace(/\\s+/g, ' ').trim() : ''), els: [cs[i]] });\n  }\n  if (secs.length < 2) return;\n  var st = document.createElement('style'); if (st0) st = null; st0 = true;\n  if (st) {\n  st.textContent = '.pskip{display:none!important}.bar{flex-wrap:wrap}#pskBox{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;margin-top:2px;background:#fff;border:1.5px solid #93C5FD;border-radius:10px;font-size:14px;color:#1e293b}'\n    + '#pskBox b{font-size:14px;color:#1e3a8a;margin-right:2px}#pskBox label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;padding:3px 0;min-height:30px}#pskBox input{width:19px;height:19px;margin:0;flex:none;accent-color:#2563EB}'\n    + '#pskBox .pa{font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:7px;border:1px solid #93C5FD;background:#EFF6FF;color:#1d4ed8;cursor:pointer}#pskBox .pw{color:#b91c1c;font-weight:700;font-size:13px}'\n    + '@media print{#pskBox{display:none!important}}';\n  document.head.appendChild(st);\n  }\n  var box = document.createElement('div'); box.id = 'pskBox'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'เลือกส่วนที่จะพิมพ์');\n  var h = '<b>🖨 เลือกส่วนที่จะพิมพ์:<\/b>';\n  for (i = 0; i < secs.length; i++) h += '<label><input type=\"checkbox\" data-psk=\"' + i + '\" checked> <span><\/span><\/label>';\n  h += '<button type=\"button\" class=\"pa\" data-pska=\"1\">ทุกส่วน<\/button><span class=\"pw\" hidden>ยังไม่ได้เลือกส่วน — เลือกอย่างน้อย 1 ส่วน<\/span>';\n  box.innerHTML = h;\n  var sp = box.querySelectorAll('label span'); for (i = 0; i < sp.length; i++) sp[i].textContent = secs[i].lab;\n  bar.appendChild(box);\n  var pbs = bar.querySelectorAll('button[onclick*=\"print\"]');\n  var paint = function () {\n    var on = 0, L = box.querySelectorAll('[data-psk]');\n    for (var k = 0; k < L.length; k++) { var s = secs[+L[k].getAttribute('data-psk')]; if (L[k].checked) on++; for (var j = 0; j < s.els.length; j++) { if (L[k].checked) s.els[j].classList.remove('pskip'); else s.els[j].classList.add('pskip'); } }\n    var w = box.querySelector('.pw'); if (w) w.hidden = on > 0;\n    for (var q = 0; q < pbs.length; q++) { pbs[q].disabled = on === 0; pbs[q].style.opacity = on === 0 ? '.45' : ''; }\n  };\n  box.addEventListener('change', paint);\n  box.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('[data-pska]') : null; if (!a) return; var L = box.querySelectorAll('[data-psk]'); for (var k = 0; k < L.length; k++) L[k].checked = true; paint(); });\n  }\n  build(); window.__pskBuild = build;\n})();\n";   /* PSN V2.0.19: แถบ “เลือกส่วนที่จะพิมพ์” ในใบพิมพ์ (src/prtpick219.js) */
 function prdPick219(html) { const i = html.lastIndexOf('<\/bo' + 'dy>'); return i < 0 ? html : html.slice(0, i) + '<scr' + 'ipt>' + PRT_PICK219 + '<\/scr' + 'ipt>' + html.slice(i); }
+function prdOpenInto(w, html) {   /* PSN V2.0.29: แท็บเปิดรอไว้แล้ว (อ่านงานล่าสุดก่อน) → ใส่ใบ */
+  html = prdPick219(String(html).replace('<\/he' + 'ad>', PRD_MOBCSS + '<\/he' + 'ad>'));
+  try { const u = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' })); w.location.replace(u); setTimeout(() => { try { URL.revokeObjectURL(u); } catch (e) { /* */ } }, 900000); return true; } catch (e) { /* ไม่รับ blob = เขียนลงแท็บ */ }
+  try { w.document.open(); w.document.write(html); w.document.close(); return true; } catch (e) { return false; }
+}
 function prdOpenDoc(html) {   /* PSN V2.0.8: เปิดเป็นหน้าของตัวเอง (blob) — มือถือเต็มจอ (เดิมเขียนลงแท็บว่าง = ซูมค้างแบบจอคอม เล็ก ⅓ จอ) */
   html = prdPick219(String(html).replace('<\/he' + 'ad>', PRD_MOBCSS + '<\/he' + 'ad>'));   /* PSN V2.0.19: + เลือกส่วนที่จะพิมพ์ */   /* มือถือ: ตารางย่อพอดีจอ (พิมพ์ A4 เหมือนเดิม) */
   let w = null, u = '';
@@ -5933,18 +5938,197 @@ function prtLm(D, d) {
 /* ---------- ใบแผนก = ใบสั่งตัด / สั่งทำ (dep '' = รายการที่ยังไม่แยกแผนก) ---------- */
 function prtDp(id) { return String(id == null ? '' : id).slice(0, 24).replace(/[^a-zA-Z0-9]/g, '').toLowerCase(); }
 function prtMm(i) { const s = String((i && i.spec) || ''), m = /ตัด\s*([\d.,]+)\s*มม/.exec(s) || /^\s*([\d.,]+)\s*(?:มม\.?)?\s*$/.exec(s); return m ? +m[1].replace(/,/g, '') || 0 : 0; }
-function prtDep(D, dep) {
-  const o = D.order, oid = o.oid, E = esc, k = dep ? 'd.' + dep : 'mo', W = prdWork(k, oid, D); if (!W) return '';
+/* ===================== PSN V2.0.29: ใบสั่งตัด / สั่งทำ = ใบเดียวกับ Production =====================
+   ผู้ใช้ 14/12/2026 “ทำไม ต้องพิมพ์เอกสาร หน้า โปรดักชั่น กับ หน้าใน PSN ไม่เหมือนกันละ เลขที่ PR กับรายละเอียด ต่างๆ หายไป ปรับให้ PSN ตรงกับโปรดักชั่นที”
+   ข้อมูลใบ = moProg[<แผนก>].doc.d [{ no, pr, at, upd, by, due, grp, label, oids, nm, lines, bars }] (Production V568 → server Odoo → ซิงก์) · ไม่มี = แบบเดิม (prtDepOld)
+   วาดด้วยกติกาเดียวกับ dkHTML / dkHTMLMb ของ Production (wd300 · mk300 · row498 · plan305) — แก้ฝั่งนั้นต้องแก้ที่นี่ด้วย
+   ต่างจาก Production: ช่อง ✓ = สถานะในแอปตอนพิมพ์ · รายการที่ลบ / จำนวนที่ Admin แก้ใน PSN มีผล · 1 แผนกหลายใบ = พิมพ์ครบทุกใบ (แยกหน้า) */
+const PRT29_CSS = '.mcb{display:inline-block;margin-left:8px;padding:1px 9px;border:2px solid #1d4ed8;color:#1d4ed8;border-radius:6px;font-size:13px;font-weight:800;vertical-align:4px}' +
+  '.its{border:1.5px solid #334155;border-radius:7px;padding:5px 10px;margin:6px 0 8px;font-size:11.5px}.its span{display:inline-block;margin:1px 14px 1px 0}.ufin{font-weight:700;color:#6d28d9}.cbn{font-size:11.5px;color:#475569;margin:2px 0 0 72px}' +
+  '.lot b.dot{display:inline-block;min-width:150px;min-height:1em;border-bottom:1px dotted #94a3b8}.p29 .cpt{flex-basis:168px}.cpdn{color:#15803d;font-weight:700;white-space:nowrap}' +
+  'body:not(.pm-s) .pmS{display:none!important}body.pm-s .pmL{display:none!important}body.pm-s .sw{display:none!important}body:not(.pm-m) .pmM{display:none!important}body.pm-m .pmO,body.pm-m tr.cbr.pmL{display:none!important}' +
+  'body.pm-m tr.m498h>td{background:#eef2ff;border-top:2px solid #1e293b;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.pm-m tr.m498h>td.c{font-size:12px;font-weight:700}body.pm-m tr.m498h{break-after:avoid;page-break-after:avoid}' +
+  'tr.m498r>td{border-top:0;padding:4px 8px 14px 6px;background:#fff}table.t table.m498{width:100%;border-collapse:collapse;margin:2px 0 6px}' +
+  'table.t table.m498 th{background:#f1f5f9;color:#334155;font-size:10.5px;font-weight:700;padding:3px 6px;border:0;border-bottom:1.5px solid #94a3b8;text-align:left}table.t table.m498 th.n{text-align:right}' +
+  'table.t table.m498 td{font-size:12px;padding:5px 6px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;vertical-align:top}table.t table.m498 tr{break-inside:avoid;page-break-inside:avoid}' +
+  'table.t table.m498 td.cz{white-space:nowrap}table.t table.m498 td.cz b,table.t table.m498 td.n b{font-size:16px}table.t table.m498 td.u{font-size:11px;color:#334155}table.t table.m498 td.cz .mz499{font-size:12px}table.t table.m498 td.cz .mz499 b{font-size:13px}table.t table.m498 td.stc{font-size:10.5px;white-space:normal}' +
+  '.m498 .cc{font-weight:700;font-size:12.5px;font-family:Menlo,Consolas,monospace}.m498 .nm{font-size:10px;color:#64748b;line-height:1.3;margin-top:1px}' +
+  '.pg+.pg{page-break-before:always;break-before:page}.pmsw{display:inline-flex;align-items:center;gap:6px;font-weight:700}.pmsw>span{display:inline-flex;border:1.5px solid #1e40af;border-radius:9px;overflow:hidden}.ptbar .pmsw button{border:0;border-radius:0;font-size:13px;padding:7px 12px;background:#fff;color:#1e40af}.ptbar .pmsw button+button{border-left:1.5px solid #1e40af}.ptbar .pmsw button[aria-pressed=true]{background:#1e40af;color:#fff}' +
+  '@media screen and (max-width:640px){.p29 .cpt{flex-basis:96px}table.t table.m498 td,table.t table.m498 th{padding:3px 4px}table.t table.m498 td.cz{white-space:normal}}';
+const prtUp = (s) => String(s == null ? '' : s).replace(/[ ​]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+const PRT29_M = /(\d[\d,]*(?:\.\d+)?)\s*ม\.\/ชิ้น/;
+const prt29R2 = (v) => Math.round((+v || 0) * 100) / 100;
+function prt29Mm(l) { const m = /ตัด\s*([\d.,]+)\s*มม/.exec(String((l && l.spec) || '')); return m ? +m[1].replace(/,/g, '') || 0 : 0; }
+function prt29Mt(s) { const m = PRT29_M.exec(String(s || '')); return m ? prt29R2((+m[1].replace(/,/g, '') || 0) * 1000) : 0; }   /* เส้นที่ขายเป็นเมตร → มม./ชิ้น */
+function prt29Sp(s) { return String(s == null ? '' : s).replace(new RegExp(PRT29_M.source, 'g'), (a, n) => 'ตัด ' + prtQ((+n.replace(/,/g, '') || 0) * 1000) + ' มม.'); }
+function prt29Mz(mm, q) { const m = prt29R2((+mm || 0) * (+q || 0) / 1000); return m > 0 ? ' <span class="mz499" style="color:#1e40af;white-space:nowrap">· รวม <b>' + prtQ(m) + '</b> M</span>' : ''; }
+function prt29Raw(t) { return String(t || '').split(' · ').map((s) => { const m = /^(\S+) ×([\d.,]+)(?: (\S+))?$/.exec(s.trim()); return m ? { code: m[1], qty: parseFloat(m[2].replace(/,/g, '')) || 0, unit: m[3] || 'EA' } : null; }).filter(Boolean); }
+function prt29Bar(l, bars) {   /* เส้นยาวของแถวตัดเส้น */
+  if (l.sec !== 'cut') return '';
+  if (l.lb) return l.buy || l.lb;
+  if (l.buy) return l.buy;
+  bars = bars || []; if (bars.length === 1) return bars[0].buy || '';
+  const c = prtUp(l.code), hit = bars.filter((b) => b.buy && c.indexOf(prtUp(b.buy)) === 0).sort((a, b) => b.buy.length - a.buy.length)[0];
+  return hit ? hit.buy : '';
+}
+const prt29Bk = (b) => prtUp(b.buy) + (b.fin ? '|' + prtUp(b.fin) : '');
+function prt29Lk(l, bars) { const b = prtUp(prt29Bar(l, bars)); return b ? b + (l.fin ? '|' + prtUp(l.fin) : '') : ''; }
+function prt29Core(l) {
+  return prt29Raw(l.core).map((c) => { const q = +l.qty || 0, per = q ? c.qty / q : 0;
+    return esc(c.code) + ' · ใช้ <b>' + prdN4(per) + '</b> ' + esc(c.unit) + ' ต่อ 1 ' + esc(l.unit || 'EA') + ' × ' + prdN4(q) + ' = รวม <b>' + prdN4(c.qty) + '</b> ' + esc(c.unit); }).join('<br>');
+}
+function prt29By(by, x) { return (x.oids || []).map((p) => { const q = prt29R2(+(by && by[p]) || 0); return q > 0 ? x.lab[p] + ' ×' + prtQ(q) : ''; }).filter(Boolean).join(' · '); }
+function prt29Docs(D, dep) { const p = prdPg(D, dep), d = p.doc && typeof p.doc === 'object' && Array.isArray(p.doc.d) ? p.doc.d : []; return d.filter((x) => x && typeof x === 'object' && x.no && Array.isArray(x.lines)).sort((a, b) => (+a.at || 0) - (+b.at || 0)); }
+const prt29Key = (l) => l.sec + '|' + String(l.code || '').trim().toUpperCase();   /* = prd_items.key */
+function prt29Rel(D, dep) {   /* ใบที่ยังมีรายการอยู่ใน PSN (เทียบรหัสรายการ — เลขที่ที่ติดรายการอาจเป็นใบก่อน / ใบหลังของแผนกเดียวกัน) */
+  const oid = D.order.oid, live = {}; (D.items || []).forEach((i) => { if (!i.gone && !i.removedAt && !i.dropAt && (i.dep || '') === dep) live[i.key] = 1; });
+  return prt29Docs(D, dep).filter((x, n, A) => A.findIndex((y) => y.no === x.no) === n && x.lines.some((l) => live[prt29Key(l)] && (!x.oids || +((l.by || {})[oid]) > 0)));
+}
+/* เนื้อใบ: 1 · รายการเบิก (+ ตัด) · 2 · รายการที่ต้องตัด / ทำ — ลำดับ / ข้อความ / ชั้น CSS เดียวกับ Production */
+function prt29Body(x, V) {
+  const E = esc, bars = x.bars || [], L = x.lines, multi = !!x.multi, col = prdCol(L.map(prt29Mm));
+  const sw = (mm) => { const c = col[+mm]; return c ? '<i class="sw" style="background:' + c[0] + ';border-color:' + c[1] + '"></i>' : ''; };
+  const use = {}, use0 = {}, ln = {};
+  L.forEach((l) => { const k = prt29Lk(l, bars); if (!k) return; const A = use[k] = use[k] || [], lb = l.lb || '', c = lb ? 'ไม่มีโค้ด (ตัดจาก ' + lb + ')' : String(l.code || ''), mm = prt29Mm(l), q = +l.qty || 0, h = A.find((y) => y.c === c && y.mm === mm);
+    if (h) h.q = prt29R2(h.q + q); else A.push({ c, mm, q, u: lb || mm ? 'EA' : (l.unit || 'EA') });
+    (ln[k] = ln[k] || []).push(l); (use0[k] = use0[k] || []).push(l.lb ? 'ไม่มีโค้ด ' + (l.spec || '') : l.code); });
+  const raw = [], RM = {};
+  L.filter((l) => l.core).forEach((l) => prt29Raw(l.core).forEach((c) => { const k = prtUp(c.code); if (!k) return; let m = RM[k]; if (!m) { m = RM[k] = { code: k, name: (V.rawN || {})[k] || '', unit: c.unit || 'EA', qty: 0, use: [] }; raw.push(m); }
+    m.qty = Math.round((m.qty + (+c.qty || 0)) * 10000) / 10000; const q = +l.qty || 0; m.use.push(E(l.code) + ' (' + prdN4(q) + ' ' + E(l.unit || 'EA') + (q ? ' × ' + prdN4(c.qty / q) : '') + ')'); }));
+  const bom = L.filter((l) => l.sec === 'bom'), ck1 = '<td><span class="ck' + (V.wdOn ? ' on' : '') + '"></span></td>', uU = (u) => (u === 'EA' ? 'ชิ้น' : u);
+  let B = '', n1 = 0;
+  const row1 = (code, name, tag, note, len, qty, unit, cls) => { n1++; return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="n">' + n1 + '</td><td class="c">' + E(code) + '</td><td>' + E(name || '') + ' <span class="wdt ' + tag[0] + '">' + tag[1] + '</span>' + (note ? '<div class="sm">' + note + '</div>' : '') + '</td><td class="n">' + E(len || '—') + '</td><td class="n"><b>' + qty + '</b></td><td>' + E(unit || 'EA') + '</td>' + ck1 + '</tr>'; };
+  const plan = (P, Lm, nb, bi) => {   /* ♻ แผนตัด = ภาพเส้นยาว */
+    const G = prdPlanG(P); if (!G.length) return ''; nb = nb && nb > P.length ? nb : P.length;
+    return '<div class="cbh p">♻ แผนตัด ' + prtQ(nb) + ' เส้น' + (Lm ? ' (เส้นละ ' + prtQ(Lm) + ' มม.)' : '') + (G.length > 1 ? ' · ' + G.length + ' แบบ' : '') + ' <span>ตัดเหมือนกันกี่เส้น → ตัดอะไรบ้างในเส้นเดียว</span></div>' +
+      G.slice(0, 24).map((g) => { const lf = +String(g.l).replace(/,/g, '') || 0, lw = Lm && lf > 0 ? lf / Lm * 100 : 0, dn = V.cut ? V.cut(bi, g) : 0;
+        return '<div class="cpr"><span class="cpn"><b>' + g.n + '</b> เส้น</span>' + (Lm ? '<span class="cpb">' + prdCuts(g.t.replace(/^.*│\s*/, '')).map((mm) => { const wp = mm / Lm * 100, c = col[mm] || PRD_CP[9]; return '<span class="sg" style="width:' + wp.toFixed(2) + '%;background:' + c[0] + ';color:' + c[1] + '">' + (wp >= 4.2 ? prtQ(mm) : '') + '</span>'; }).join('') + '<span class="lf">' + (lw >= 9 ? 'เศษ ' + E(g.l) : '') + '</span></span>' : '') +
+          '<span class="cpt">' + E(g.t) + (g.l !== '' ? ' · <b>เศษ ' + E(g.l) + '</b>' : '') + (dn ? ' <span class="cpdn">✓ ตัดแล้ว ' + dn + '/' + g.n + '</span>' : '') + '</span></div>'; }).join('') +
+      (G.length > 24 ? '<div class="cbn">… อีก ' + (G.length - 24) + ' แบบ</div>' : '') + (nb > P.length ? '<div class="cbn">… แสดง ' + P.length + ' เส้นแรก</div>' : ''); };
+  const stW = V.any ? 13 : 5, stT = V.any ? 'สถานะ' : '✓';
+  const hasM = bars.some((b) => (ln[prt29Bk(b)] || []).length || (b.plan && b.plan.length));
+  if (bars.length || raw.length || bom.length) {
+    const t1 = '1 · รายการเบิก — วัตถุดิบที่ต้องใช้', s1 = 'เส้นยาว + วัตถุดิบ (ไส้ใน AX) ของรายการในใบนี้' + (multi ? ' (รวมทุก Order)' : '') + ' · ยอดรวมที่ต้องเบิก' + (V.wdOn ? ' · ☑ เบิกครบแล้ว' + (V.wdT ? ' ' + E(V.wdT) : '') : '');
+    B += (hasM ? '<h2><span class="pmO">' + t1 + '</span><span class="pmM">1 · รายการเบิก + ตัด</span> <small class="pmO">' + s1 + '</small><small class="pmM">เบิกเส้นยาวตามจำนวน → ตัดตามตารางใต้เส้น (✓ เมื่อตัดเสร็จ) → แผนตัดบอกว่าแต่ละเส้นตัดอะไร' + (V.wdOn ? ' · ☑ เบิกครบแล้ว' + (V.wdT ? ' ' + E(V.wdT) : '') : '') + '</small></h2>'
+      : '<h2><span>' + t1 + '</span> <small>' + s1 + '</small></h2>') +
+      '<table class="t"><thead><tr><th class="n" style="width:5%">#</th><th style="width:18%">รหัส</th><th>รายละเอียด</th><th class="n" style="width:9%">ยาว (มม.)</th><th class="n" style="width:8%">จำนวน</th><th style="width:6%">หน่วย</th><th style="width:5%">✓</th></tr></thead><tbody>' +
+      bars.map((b, bi) => { const k = prt29Bk(b), U = use[k] || [], u0 = use0[k] || [], P = b.plan || [], Lm = +b.len || 0, fin = b.fin ? E('สี ' + (b.ft || b.fin) + ' · เส้นชุบ ' + b.fin) : '';
+        const n0 = (fin ? fin + (u0.length ? '<br>' : '') : '') + (u0.length ? 'ใช้ตัด: ' + E(u0.slice(0, 6).join(', ') + (u0.length > 6 ? ' … (+' + (u0.length - 6) + ')' : '')) : '') + (P.length > 1 ? (u0.length ? '<br>' : '') + '♻ แผนตัด: ' + E(P.map((t, j) => 'เส้นที่ ' + (j + 1) + ': ' + t).join(' │ ')) : '');
+        const s9 = fin ? '<div class="ufin">' + fin + '</div>' : '', nt = n0 || s9 ? (n0 ? '<span class="pmS">' + n0 + '</span>' : '') + (s9 ? '<span class="pmL">' + s9 + '</span>' : '') : '';
+        /* แบบภาพ: ชิ้นที่ต้องตัด + แผนตัด */
+        let nu = 0; const U2 = U.slice().sort((a, z) => (z.mm || 0) - (a.mm || 0)); U2.forEach((u) => { nu += +u.q || 0; });
+        const a = U.length ? '<div class="cbh">✂ ชิ้นที่ต้องตัดจากเส้นนี้ ' + U.length + ' รายการ · รวม ' + prtQ(nu) + ' ชิ้น</div><table class="cu">' + U2.slice(0, 30).map((u) => '<tr><td class="cz">' + sw(u.mm) + (u.mm ? '<b>' + prtQ(u.mm) + '</b> มม.' : '—') + '</td><td class="cc">' + E(u.c) + '</td><td class="cq">× <b>' + prtQ(u.q) + '</b> ' + E(uU(u.u)) + '</td></tr>').join('') + (U2.length > 30 ? '<tr><td colspan="3">… อีก ' + (U2.length - 30) + ' รายการ (ดูส่วนที่ 2)</td></tr>' : '') + '</table>' : '';
+        const p = P.length ? plan(P, Lm, b.qty, bi) : '', pmL = a || p ? '<tr class="cbr pmL"><td></td><td colspan="6"><div class="cb">' + a + p + '</div></td></tr>' : '';
+        /* แบบรวม: ตารางตัดใต้เส้นยาว + แผนตัด */
+        const R = (ln[k] || []).slice().sort((y, z) => prt29Mm(z) - prt29Mm(y)); let nr = 0; R.forEach((l) => { nr += +l.qty || 0; });
+        const m4 = R.length || P.length ? '<tr class="cbr m498r pmM"><td></td><td colspan="6"><div class="cb">' + (R.length ? '<div class="cbh">✂ ตัด ' + R.length + ' รายการ · รวม ' + prtQ(nr) + ' ชิ้น</div><table class="m498"><thead><tr><th style="width:14%">ตัดยาว</th><th>รหัส · รายการ</th><th class="n" style="width:7%">ชิ้น</th><th style="width:20%">ตู้</th><th style="width:' + stW + '%">' + stT + '</th></tr></thead><tbody>' +
+          R.map((l) => { const mm = prt29Mm(l), mt = mm ? 0 : prt29Mt(l.spec); return '<tr><td class="cz">' + (mt ? '<b>' + prtQ(mt) + '</b> มม.' + prt29Mz(mt, l.qty) : mm ? sw(mm) + '<b>' + prtQ(mm) + '</b> มม.' : E(l.spec || '—')) + '</td><td><div class="cc">' + (l.lb ? 'ไม่มีโค้ด <span class="sm">· ตัดจาก ' + E(l.lb) + '</span>' : l.nc ? 'ไม่มีโค้ด' : E(l.code)) + '</div><div class="nm">' + E(l.name || '') + '</div>' + V.nt(l) + '</td><td class="n"><b>' + prtQ(l.qty) + '</b></td><td class="u">' + E(multi ? prt29By(l.by, x) : (l.cab || '')) + '</td>' + V.st(l) + '</tr>'; }).join('') + '</tbody></table>' : '') + p + '</div></td></tr>' : '';
+        return row1(b.buy, b.name, ['bar', 'เส้นยาว'], nt, b.len, prtQ(b.qty), b.unit, m4 ? 'm498h' : '') + pmL + m4; }).join('') +
+      raw.map((m) => row1(m.code, m.name, ['raw', 'วัตถุดิบ'], 'ใช้กับ: ' + m.use.slice(0, 6).join(', ') + (m.use.length > 6 ? ' … (+' + (m.use.length - 6) + ')' : ''), '', prdN4(m.qty), m.unit)).join('') +
+      bom.map((l) => row1(l.code, l.name, ['raw', 'ไส้ใน AX'], E([l.spec, l.cab].filter(Boolean).join(' · ')), '', (Math.round((+l.qty || 0) * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 }), l.unit)).join('') + '</tbody></table>';
+  }
+  /* 2 · รายการที่ต้องตัด / ทำ (แบบรวม = ไม่มีแถวตัดเส้นที่อยู่ในส่วนที่ 1 แล้ว) */
+  const BK = {}; bars.forEach((b) => { BK[prt29Bk(b)] = 1; });
+  const K = ['cut', 'sheet', 'glass', 'other'], lab = { cut: 'ตัดเป็นเส้นสั้น', sheet: 'งานตัดแผ่น / อื่น ๆ', glass: 'กระจก (สั่งตามขนาด)', other: 'สั่งทำอื่น ๆ' }, ttl = x.grp === 'สั่งตัด' ? 'รายการที่ต้องตัด' : x.grp === 'สั่งทำ' ? 'รายการที่ต้องทำ' : 'รายการที่ต้องตัด / ทำ';
+  const sec2 = (noCut) => {
+    const R = L.filter((l) => K.indexOf(l.sec) >= 0 && !(noCut && l.sec === 'cut' && BK[prt29Lk(l, bars)])); if (!R.length) return '';
+    const many = K.filter((k) => R.some((l) => l.sec === k)).length > 1; let n = 0;
+    return '<h2><span>2 · ' + ttl + '</span> <small>ทุกรายการบอกวัตถุดิบที่ใช้ (ยอดเบิกรวมอยู่ในส่วนที่ 1)</small></h2>' +
+      '<table class="t"><thead><tr><th class="n" style="width:5%">#</th><th style="width:18%">รหัส</th><th>รายละเอียด</th><th style="width:14%">ขนาด / สเปก</th><th class="n" style="width:8%">' + (multi ? 'จำนวนรวม' : 'จำนวน') + '</th><th style="width:6%">หน่วย</th><th style="width:' + (multi ? 22 : 16) + '%">' + (multi ? 'แยกตาม Order' : 'ตู้') + '</th><th style="width:' + stW + '%">' + stT + '</th></tr></thead><tbody>' +
+      K.map((k) => { const G = R.filter((l) => l.sec === k); if (!G.length) return '';
+        return (many ? '<tr class="band"><td colspan="8">' + lab[k] + '</td></tr>' : '') + G.map((l) => { n++; const b = prt29Bar(l, bars), note = b ? 'วัตถุดิบ: ' + E(b) + ' (เส้นยาว' + (l.lb && prtUp(l.lb) !== prtUp(b) ? ' · เส้นดิบของ ' + E(l.lb) : '') + ')' : l.core ? 'วัตถุดิบ: ' + prt29Core(l) : '';
+          return '<tr><td class="n">' + n + '</td><td class="c">' + (l.lb ? 'ไม่มีโค้ด<div class="sm">ตัดจาก ' + E(l.lb) + '</div>' : l.nc ? 'ไม่มีโค้ด' : E(l.code)) + '</td><td><span>' + E(l.name || '') + '</span>' + (note ? '<div class="sm wdn">' + note + '</div>' : '') + V.nt(l) + '</td><td class="sm">' + (b ? sw(prt29Mm(l)) : '') + '<span>' + E(prt29Sp(l.spec || '')) + '</span>' + prt29Mz(prt29Mt(l.spec), l.qty) + '</td><td class="n"><b>' + prtQ(l.qty) + '</b></td><td>' + E(l.unit || 'EA') + '</td><td class="sm">' + E(multi ? prt29By(l.by, x) : (l.cab || '')) + '</td>' + V.st(l) + '</tr>'; }).join(''); }).join('') + '</tbody></table>'; };
+  const s2 = sec2(false);
+  if (s2 && L.some((l) => { const k = prt29Lk(l, bars); return k && BK[k]; })) { const m2 = sec2(true); B += '<div class="pmO">' + s2 + '</div>' + (m2 ? '<div class="pmM">' + m2 + '</div>' : ''); } else B += s2;
+  return B;
+}
+function prt29Sheet(D, dep, x0) {   /* ใบ 1 เลขที่ → { b เนื้อ, f ท้ายใบ, t ชื่อ } · null = ไม่มีรายการเหลือ */
+  const o = D.order, oid = o.oid, E = esc, multi = Array.isArray(x0.oids) && x0.oids.length > 0, oids = multi ? x0.oids.map(String) : [oid], nm = x0.nm || {};
+  const dets = oids.map((p) => [p, p === oid ? D : PRD.det[p] || null]), HM = {}, lab = {};
+  dets.forEach(([p, d]) => { HM[p] = d ? prdHoldMap(d, 'mo', '') : {}; lab[p] = String(nm[p] || '') || prdOno((prdBrief(p) || {}).iid, p); });
+  const itOf = (d, l) => { const k = prt29Key(l); return (d.items || []).find((i) => i.key === k && (i.dep || '') === dep); };
+  const nL = {}, nD = {}; x0.lines.forEach((l) => { const k = prt29Key(l); nL[k] = (nL[k] || 0) + 1; }); prt29Docs(D, dep).forEach((y) => { const g = {}; y.lines.forEach((l) => { g[prt29Key(l)] = 1; }); Object.keys(g).forEach((k) => { nD[k] = (nD[k] || 0) + 1; }); });   /* รหัสเดียวกันหลายแถว / หลายใบ = PSN เก็บรายการเดียว → ใช้จำนวนตามใบ */
+  const lines = x0.lines.map((l0) => { const l = Object.assign({}, l0), S = []; let was = null;
+    if (multi) l.by = Object.assign({}, l0.by || {});
+    dets.forEach(([p, d]) => { if (multi && !(+l.by[p] > 0)) return; const i = d ? itOf(d, l) : null;
+      if (i) { const off = i.gone || i.removedAt || i.dropAt, me = nL[i.key] === 1 && (i.no === x0.no || nD[i.key] === 1); if (off) { if (multi) l.by[p] = 0; else l.qty = 0; } else if (me) { if (multi) l.by[p] = +i.qty || 0; else l.qty = +i.qty || 0; }
+        if (!off && me && (i.adm || {}).qty != null && i.qtyOrig != null) was = prtQ(i.qtyOrig); if (!off && (i.adm || {}).note) l.an = i.adm.note; if (off) return; }
+      const g = d && (((d.stages || {}).mo || {}).ist || {})[prt29Key(l)]; S.push((g && g.st) || 'sent'); if (!l.h && HM[p][i ? i.key : '']) l.h = HM[p][i.key]; });
+    if (multi) l.qty = prt29R2(oids.reduce((n, p) => n + (+l.by[p] || 0), 0));
+    l.was = was; l.st = S.length && S.every((s) => s === 'done') ? 'done' : S.some((s) => s === 'done' || s === 'doing') ? 'doing' : S.some((s) => s === 'got') ? 'got' : 'sent'; return l; }).filter((l) => +l.qty > 0);
+  if (!lines.length) return null;
+  const w = prdWdOf(D, dep), wb = w ? w.bars || [] : [];
+  let bars = Array.isArray(x0.bars) ? x0.bars : [];
+  if (x0.stale) bars = wb.map((b) => ({ buy: b.c, fin: '', name: b.n, len: b.len, qty: b.q, unit: b.u, plan: b.plan || [] }));   /* ใบแก้หลังส่ง ยังไม่ส่งใหม่ = เส้นยาวตามที่ส่งล่าสุด */
+  const KW = prdKeys(wb), wUsed = {}, wAt = bars.map((b) => { const pl = JSON.stringify((b.plan || []).slice(0, 30)), j = wb.findIndex((y, n) => !wUsed[n] && prtUp(y.c) === prtUp(b.buy) && JSON.stringify(y.plan || []) === pl); if (j >= 0) wUsed[j] = 1; return j; });
+  bars = bars.map((b, i) => { if (!b.fin) return b; const y = wAt[i] >= 0 ? wb[wAt[i]] : wb.find((z) => prtUp(z.c) === prtUp(b.buy) && /^สี /.test(String(z.n || ''))), m = y ? /^สี (.+?) · /.exec(String(y.n || '')) : null; return Object.assign({}, b, m ? { ft: m[1] } : {}); });
+  const KS = wAt.map((j) => (j >= 0 ? KW[j] : {})), pgs = dets.map((z) => (z[1] ? prdPg(z[1], dep) : {})), wdp = pgs.find((p) => p.wd), rawN = {};
+  dets.forEach(([, d]) => { const y = d ? prdWdOf(d, dep) : null; ((y && y.raw) || []).forEach((r) => { if (r.n) rawN[prtUp(r.c)] = r.n; }); });
+  const any = lines.some((l) => l.st !== 'sent' || l.h);
+  const V = { any, rawN, wdOn: !!wdp, wdT: wdp ? prtDT(wdp.wd.at) + (wdp.wd.by ? ' · ' + wdp.wd.by : '') : '',
+    cut: (bi, g) => Math.min(g.n, Math.max(0, ...pgs.map((p) => +((p.cut || {})[(KS[bi] || {})[g.t + '|' + g.l]]) || 0))),
+    nt: (l) => (l.was != null ? '<div class="sm">Admin แก้จำนวน · เดิม ' + l.was + '</div>' : '') + (l.an ? '<div class="sm">หมายเหตุ: ' + E(l.an) + '</div>' : ''),
+    st: (l) => (any ? prtSt(l.st, l.h) : '<td><span class="ck"></span></td>') };
+  const grp = x0.grp || prdDepGrp(dep), label = x0.label || prdDepName(dep), g286 = grp && grp !== 'สั่งตัด' && grp !== 'สั่งทำ' ? grp : '', iso2 = (a, b) => (!a ? b : !b ? a : a < b ? a : b);
+  let due = '', inst = ''; oids.forEach((p) => { const y = prdBrief(p) || {}, P = (p === oid && o.due && Object.keys(o.due).length ? o.due : y.pdue) || {}; due = iso2(due, prdDueOf(y, dep) || ''); if (P.show && y.install) inst = iso2(inst, y.install); });
+  due = due || x0.due || '';
+  const iid = o.iid || '', b = prdBrief(oid) || {}, lot = (t, v, sm) => '<div class="lot"><span>' + t + ' :</span><b' + (v ? '' : ' class="dot"') + '>' + E(v || '') + '</b>' + (sm || '') + '</div>';
+  const brand = PRT_BRAND + '<div>วันที่ออกเอกสาร ' + E(prtD(+x0.at || x0.at)) + '</div>' + (+x0.upd ? '<div>แก้ล่าสุด ' + E(prtDT(+x0.upd)) + '</div>' : '');
+  const q1 = multi ? (() => { let g = ''; try { g = PRT_QR.svg(PRT_SPN + '#/prd/orders', '18mm', 2); } catch (e) { g = ''; } return g ? '<div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:10px"><div>' + brand + '</div><div class="qr7" style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;break-inside:avoid">' + g + '<div style="font-size:8px;font-weight:700;color:#334155;line-height:1.1;white-space:nowrap">สแกนเปิดใน PSN</div></div></div>' : brand; })()
+    : prtRt(brand, prtQrUrl('d.' + prtDp(dep), oid, o.snUrl || b.snUrl));
+  let B = '<div class="top"><div><h1>' + (g286 ? 'ใบสั่งงาน · ' + E(g286) : 'ใบสั่งตัด / สั่งทำ') + (multi ? ' <span class="mcb">ใบรวม ' + oids.length + ' Order</span>' : '') + '</h1><div class="depb">ส่งเข้า: ' + E(label) + '</div>' + (due ? '<div class="dueb"><span>กำหนดจบ</span>' + E(prtD(due)) + '</div>' : '') +
+    lot('เลขที่', x0.no) + lot('เลขที่ PR', x0.pr) + (multi ? lot('Order', 'รวม ' + oids.length + ' Order') : lot('Order', iid || oid, iid && iid !== oid ? '<small class="oidn">' + E(oid) + '</small>' : '') + lot('LOT', o.lot || '')) +
+    (inst ? lot('วันติดตั้ง', prtD(inst), multi ? ' <small class="oidn">(เร็วสุด)</small>' : '') : '') + '</div><div class="rt">' + q1 + '</div></div>' +
+    '<div class="info"><span><b>แผนก</b> ' + E(label) + '</span><span><b>รายการ</b> ' + lines.length + ' รายการ</span><span><b>ผู้ออกเอกสาร</b> ' + E(x0.by || '—') + '</span>' + (any ? prtSum(lines) : '') + '</div>' +
+    (multi ? '<div class="its"><b>Order ในใบนี้ (' + oids.length + ')</b> · ' + oids.map((p) => '<span><b>' + E(lab[p]) + '</b>' + (lab[p] !== p ? ' (' + E(p) + ')' : '') + '</span>').join('') + '</div>' : '');
+  B += prt29Body({ lines, bars, multi, oids, lab, grp }, V);
+  const an = (o.adm || {}).note; if (an && !multi) B += '<div class="note"><b>หมายเหตุ:</b> ' + E(an) + '</div>';
+  B += '<div class="signs"><div><div class="dots"></div>ผู้จัดทำ</div><div><div class="dots"></div>ผู้ตรวจ</div><div><div class="dots"></div>ผู้รับงาน</div></div>';
+  return { b: B, t: x0.no + ' — ' + (multi ? 'ใบรวม ' + oids.length + ' Order' : oid), f: (multi ? 'ใบรวมที่บันทึก ' : 'เอกสารที่บันทึก ') + E(prtDT(+x0.at)) + (+x0.upd ? ' · แก้ล่าสุด ' + E(prtDT(+x0.upd)) : '') + ' · รายการตามที่แผนส่งเข้าไลน์ผลิตล่าสุด' };
+}
+const PRT29_PM = "(function () {\n  var B = document.body, K = 'psn_pm', sw = document.querySelector('.pmsw'), m = 'M'; if (!sw) return;\n  try { m = localStorage.getItem(K) || 'M'; } catch (e) { m = 'M'; }\n  var ap = function (v) { if (!sw.querySelector('[data-pm=\"' + v + '\"]')) v = 'L'; B.classList.toggle('pm-s', v === 'S'); B.classList.toggle('pm-m', v === 'M');\n    var L = sw.querySelectorAll('[data-pm]'); for (var i = 0; i < L.length; i++) L[i].setAttribute('aria-pressed', L[i].getAttribute('data-pm') === v ? 'true' : 'false'); if (window.__pskBuild) window.__pskBuild(); };\n  ap(m);\n  sw.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-pm]') : null; if (!b) return; var v = b.getAttribute('data-pm'); try { localStorage.setItem(K, v); } catch (x) {} ap(v); });\n})();\n";
+function prt29Page(S) {   /* S = [{ b, f, t }] 1 ใบ = 1 ชุดหน้า · แบบพิมพ์ 3 แบบเหมือน Production (จำต่อเครื่อง) */
+  const all = S.map((s) => s.b).join(''), m = all.indexOf('m498r pmM') >= 0, on = m || all.indexOf('class="pmS"') >= 0 || all.indexOf('cbr pmL') >= 0, btn = (k, t) => '<button type="button" data-pm="' + k + '" aria-pressed="false">' + t + '</button>';
+  return '<!DOCTYPE html><ht' + 'ml lang="th"><he' + 'ad><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(S[0].t) + '<\/title><style>' + PRT_CSS + PRT29_CSS + '<\/style><\/he' + 'ad><bo' + 'dy>' +
+    '<div class="ptbar"><button type="button" onclick="window.print()">🖨 พิมพ์</button>' + (on ? '<div class="pmsw">แบบพิมพ์<span>' + (m ? btn('M', '🧾 แบบรวม (เบิก + ตัด)') : '') + btn('L', '🖼 แบบภาพ') + btn('S', '📄 แบบย่อ') + '</span></div>' : '') +
+    '<span>ใบเดียวกับเอกสาร Production · A4 แนวตั้ง · ☑ เขียว = เสร็จแล้วในแอป · ☐ ไว้ติ๊กด้วยปากกา</span></div>' +
+    S.map((s) => '<div class="pg p29"><div class="pst">พิมพ์จาก Starmark PSN เมื่อ ' + esc(prtDT(Date.now())) + '</div>' + s.b + '<div class="foot"><span>' + s.f + '</span><span>Starmark PSN</span></div></div>').join('') + (on ? '<scr' + 'ipt>' + PRT29_PM + '<\/scr' + 'ipt>' : '') + '<\/bo' + 'dy><\/ht' + 'ml>';
+}
+function prtDep(D, dep) {   /* ใบของแผนก: มีข้อมูลใบจาก Production = แบบเดียวกับ Production (ครบทุกใบของแผนก) · รายการที่ไม่มีข้อมูลใบ = แบบเดิม */
+  const live = (D.items || []).filter((i) => !i.gone && !i.removedAt && !i.dropAt && (i.dep || '') === dep), S = [], used = {};
+  const R = dep ? prt29Rel(D, dep) : []; R.forEach((x) => { const s = prt29Sheet(D, dep, x); if (s) { S.push(s); x.lines.forEach((l) => { used[prt29Key(l)] = 1; }); } });
+  const rest = S.length ? live.filter((i) => !used[i.key]) : [];   /* รายการจากใบที่ไม่มีใน Production แล้ว */
+  if (!S.length || rest.length) { const s = prtDepOld(D, dep, S.length ? rest : null, R); if (s) S.push(s); }
+  return S.length ? prt29Page(S) : '';
+}
+/* กดพิมพ์: อ่านงานล่าสุดก่อน (เลขที่ PR / สถานะ) + Order อื่นในใบรวม (สถานะรวม) แล้วค่อยเปิดใบ — เปิดแท็บรอไว้ก่อน เบราว์เซอร์ไม่บล็อก */
+async function prt29Go(oid, dep, mk) {
+  if (!PRD.det[oid]) { toast('กำลังโหลดเอกสาร — ลองกดอีกครั้ง', 'err'); prdLoad(oid); return; }
+  const at = () => PRD.detAt || (PRD.detAt = {}), blk = 'เปิดแท็บใหม่ไม่ได้ — อนุญาตป๊อปอัปของเว็บนี้ก่อน', non = 'ไม่พบใบงานนี้ (แผนอาจยกเลิก / Admin ลบแล้ว)';
+  const need = () => { const L = [oid]; if (dep) prt29Docs(PRD.det[oid], dep).forEach((x) => (Array.isArray(x.oids) ? x.oids : []).slice(0, 20).forEach((p) => { p = String(p); if (L.indexOf(p) < 0 && prdBrief(p)) L.push(p); })); return L.filter((p) => !PRD.det[p] || Date.now() - (at()[p] || 0) > 20000); };
+  let L = need();
+  if (!L.length) { const h = mk(PRD.det[oid]); if (!h) { toast(non, 'err'); return; } if (!prdOpenDoc(h)) toast(blk, 'err'); return; }
+  let w = null; try { w = window.open('', '_blank'); } catch (e) { w = null; } if (!w) { toast(blk, 'err'); return; }
+  try { w.document.write('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><p style="font:700 18px Sarabun,Tahoma,sans-serif;color:#334155;text-align:center;margin-top:30vh">กำลังเตรียมใบงาน…</p>'); w.document.close(); } catch (e) { /* */ }
+  const get = async (p) => { const sg = prdSigOf(p); try { PRD.det[p] = await rpc('cn_prd_order', { p_oid: p }); PRD.sig[p] = sg; at()[p] = Date.now(); } catch (e) { if (e.code === 'session') throw e; } };
+  try { await Promise.all(L.map(get)); L = need().filter((p) => !PRD.det[p]); if (L.length) await Promise.all(L.map(get)); }
+  catch (e) { try { w.close(); } catch (x) { /* */ } if (e.code === 'session') { forceLogout(e.message); return; } }
+  const h = mk(PRD.det[oid]); if (!h) { try { w.close(); } catch (e) { /* */ } toast(non, 'err'); return; }
+  if (!prdOpenInto(w, h)) toast(blk, 'err');
+}
+function prtDepOld(D, dep, rest, R) {   /* rest = เฉพาะรายการที่ไม่มีข้อมูลใบ · R = ใบที่พิมพ์ไปแล้ว */
+  const o = D.order, oid = o.oid, E = esc, k = dep ? 'd.' + dep : 'mo', W = prdWork(k, oid, D); if (!W) return null;
   const b = prdBrief(oid) || {}, P = (o.due && Object.keys(o.due).length ? o.due : b.pdue) || {}, HM = prdHoldMap(D, 'mo', ''), byK = {}; W.items.forEach((x) => { byK[x.key] = x; });
-  const live = (D.items || []).filter((i) => !i.gone && !i.removedAt && !i.dropAt && (i.dep || '') === dep);
-  const w = dep ? prdWdOf(D, dep) : null, pg = prdPg(D, dep), dno = W.docNo || '', due = dep ? prdDueOf(b, dep) : '', inst = P.show && b.install ? b.install : '';
+  const live = rest || (D.items || []).filter((i) => !i.gone && !i.removedAt && !i.dropAt && (i.dep || '') === dep);
+  const w0 = dep ? prdWdOf(D, dep) : null, w = rest && w0 ? { bars: (w0.bars || []).filter((y) => !R.some((z) => (z.bars || []).some((q) => prtUp(q.buy) === prtUp(y.c)))), raw: [] } : w0, pg = prdPg(D, dep), dno = rest ? (rest.find((i) => i.no && !R.some((z) => z.no === i.no)) || {}).no || '' : W.docNo || '', mates = w && w.mc > 1 && dno ? prdList().filter((y) => ((y.moDeps || {})[dep] || {}).no === dno).sort((a, z) => String(a.oid).localeCompare(String(z.oid))) : [], due = dep ? prdDueOf(b, dep) : '', inst = P.show && b.install ? b.install : '';
   const label = dep ? prdDepName(dep) : 'สั่งทำ (ยังไม่แยกแผนก)', grp = dep ? prdDepGrp(dep) : '', iid = o.iid || '', lot = o.lot || '';
   const h1 = grp && grp !== 'สั่งตัด' && grp !== 'สั่งทำ' ? 'ใบสั่งงาน · ' + E(grp) : 'ใบสั่งตัด / สั่งทำ';
-  let B = '<div class="top"><div><h1>' + h1 + '</h1><div class="depb">ส่งเข้า: ' + E(label) + '</div>' + (due ? '<div class="dueb"><span>กำหนดจบ</span>' + E(prtD(due)) + '</div>' : '') +
-    (dno ? '<div class="lot"><span>เลขที่ :</span><b>' + E(dno) + '</b></div>' : '') + '<div class="lot"><span>Order :</span><b>' + E(iid || oid) + '</b>' + (iid && iid !== oid ? '<small class="oidn">' + E(oid) + '</small>' : '') + '</div>' +
+  let B = '<div class="top"><div><h1>' + h1 + (w && w.mc > 1 ? ' <span class="mcb">ใบรวม ' + w.mc + ' Order</span>' : '') + '</h1><div class="depb">ส่งเข้า: ' + E(label) + '</div>' + (due ? '<div class="dueb"><span>กำหนดจบ</span>' + E(prtD(due)) + '</div>' : '') +
+    (dno ? '<div class="lot"><span>เลขที่ :</span><b>' + E(dno) + '</b></div><div class="lot"><span>เลขที่ PR :</span><b class="dot"></b></div>' : '') + '<div class="lot"><span>Order :</span><b>' + E(iid || oid) + '</b>' + (iid && iid !== oid ? '<small class="oidn">' + E(oid) + '</small>' : '') + '</div>' +
     (lot ? '<div class="lot"><span>LOT :</span><b>' + E(lot) + '</b></div>' : '') + (inst ? '<div class="lot"><span>วันติดตั้ง :</span><b>' + E(prtD(inst)) + '</b></div>' : '') + '</div>' +
     '<div class="rt">' + prtRt(PRT_BRAND + '<div>วันที่ออกเอกสาร ' + E(prtD(o.moAt)) + '</div>', prtQrUrl(dep ? 'd.' + prtDp(dep) : 'o', oid, o.snUrl || b.snUrl)) + '</div></div>' +
-    '<div class="info"><span><b>แผนก</b> ' + E(label) + '</span><span><b>รายการ</b> ' + live.length + ' รายการ</span><span><b>ผู้ออกเอกสาร</b> ' + E(o.moBy || '—') + '</span>' + prtSum(W.items) + '</div>';
+    '<div class="info"><span><b>แผนก</b> ' + E(label) + '</span><span><b>รายการ</b> ' + live.length + ' รายการ</span><span><b>ผู้ออกเอกสาร</b> ' + E(o.moBy || '—') + '</span>' + prtSum(rest ? W.items.filter((x) => rest.some((i) => i.key === x.key)) : W.items) + '</div>' +
+    (mates.length > 1 ? '<div class="its"><b>Order ในใบนี้ (' + mates.length + ')</b> · ' + mates.map((y) => '<span><b>' + E(prdOno(y.iid, y.oid)) + '</b>' + (y.iid && y.iid !== y.oid ? ' (' + E(y.oid) + ')' : '') + '</span>').join('') + '</div>' : '');
   /* 1 · รายการเบิก (+ ภาพตัดใต้เส้นยาว แบบ Production V305) */
   const bars = w ? w.bars || [] : [], raw = w ? w.raw || [] : [], col = prdCol([].concat(...bars.map((x) => (x.use || []).map(prdUseMm))));
   const sw = (mm) => { const c = col[+mm]; return c ? '<i class="sw" style="background:' + c[0] + ';border-color:' + c[1] + '"></i>' : ''; };
@@ -5980,9 +6164,13 @@ function prtDep(D, dep) {
           '<td class="sm">' + sw(prtMm(i)) + E(i.spec || '') + '</td><td class="n"><b>' + prtQ(i.qty) + '</b></td><td>' + E(i.unit || 'EA') + '</td><td class="sm">' + E(i.cab || '') + '</td>' + prtSt(x.st || 'sent', HM[i.key]) + '</tr>'; }).join(''); }).join('') + '</tbody></table>';
   const an = (o.adm || {}).note; if (an) B += '<div class="note"><b>หมายเหตุ:</b> ' + E(an) + '</div>';
   B += '<div class="signs"><div><div class="dots"></div>ผู้จัดทำ</div><div><div class="dots"></div>ผู้ตรวจ</div><div><div class="dots"></div>ผู้รับงาน</div></div>';
-  return prtPage((dno || label) + ' — ' + (iid || oid), B, (dno ? 'เลขที่ ' + E(dno) + ' · ' : '') + E(oid) + ' · ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต · ออกเอกสาร ' + E(prtDT(o.moAt)));
+  return { b: B, t: (dno || label) + ' — ' + (iid || oid), f: (dno ? 'เลขที่ ' + E(dno) + ' · ' : '') + E(oid) + ' · ข้อมูลจากแผน (Production) ล่าสุดที่ส่งเข้าไลน์ผลิต · ออกเอกสาร ' + E(prtDT(o.moAt)) };
 }
 
+function prt29PrH(D, dep) {   /* ป้ายเลขที่ PR ของใบที่มีรายการอยู่ตอนนี้ */
+  const L = []; prt29Rel(D, dep).forEach((x) => { if (x.pr && L.indexOf(x.pr) < 0) L.push(x.pr); });
+  return L.length ? ' <span class="prd-dno mono"' + tipA('เลขที่ PR ของใบนี้ (แผนใส่ใน Production)') + '>' + (/^PR/i.test(L[0]) ? '' : 'PR ') + esc(L.join(' · ')) + '</span>' : '';
+}
 function prdWdDoc(D, dep) { return prtDep(D, dep); }   /* PSN V2.0.16: แบบเดียวกับใบสั่งตัด / สั่งทำของ Production */
 /* SPN V1.8.6 (ผู้ใช้ 19/11 11:14 “เพิ่มปุ่มกดดูเอกสาร งานปิดผิว งานสั่งตัดสโตร์ งานสั่งทำเหล็ก อลู เผื่อเค้าทำใบงานหาย”)
    ดู / พิมพ์ใบงานซ้ำจาก SPN: หน้างาน (เอกสารทั้งงาน) มีแถบ 🖨 ใบงาน ทุกใบ · หน้าติ๊กมีปุ่ม “ดู / พิมพ์ใบงาน” ของใบนั้น · เปิดแท็บใหม่ (ไม่มีราคา · ข้อมูลล่าสุดที่แผนส่ง) */
@@ -6008,12 +6196,12 @@ on('prdJobPrint', (el) => {
   const oid = el.dataset.oid, k = el.dataset.k, ref = el.dataset.ref || oid, D = PRD.det[oid];
   if (!D) { toast('กำลังโหลดเอกสาร — ลองกดอีกครั้ง', 'err'); prdLoad(oid); return; }
   if (k === 'paint') { if (!PAINTDOC_open(prdPaintData(D))) toast('เปิดแท็บใหม่ไม่ได้ — อนุญาตป๊อปอัปของเว็บนี้ก่อน', 'err'); return; }
-  const h = prdIsDep(k) ? prdWdDoc(D, prdDepId(k)) : prdJobDoc(D, k, ref);
+  if (prdIsDep(k) || k === 'mo') { const dp = k === 'mo' ? '' : prdDepId(k); prt29Go(oid, dp, (d) => prtDep(d, dp)); return; }   /* PSN V2.0.29 */
+  const h = prdJobDoc(D, k, ref);
   if (!h) { toast('ไม่พบใบงานนี้ (แผนอาจยกเลิก / Admin ลบแล้ว)', 'err'); return; }
   if (!prdOpenDoc(h)) toast('เปิดแท็บใหม่ไม่ได้ — อนุญาตป๊อปอัปของเว็บนี้ก่อน', 'err');
 });
-on('prdWdPrint', (el) => { const D = PRD.det[el.dataset.oid]; if (!D) return; const h = prdWdDoc(D, el.dataset.dep); if (!h) { toast('ไม่มีข้อมูลให้พิมพ์', 'err'); return; }
-  if (!prdOpenDoc(h)) toast('เปิดแท็บใหม่ไม่ได้ — อนุญาตป๊อปอัปของเว็บนี้ก่อน', 'err'); });
+on('prdWdPrint', (el) => { const dep = el.dataset.dep; prt29Go(el.dataset.oid, dep, (d) => prtDep(d, dep)); });   /* PSN V2.0.29 */
 /* หน้าภาพรวม: เศษที่เก็บไว้ใช้ (ทุกงาน) */
 async function prdRemLoad(force) {
   if (PRD.remBusy || (!force && Date.now() - (PRD.remAt || 0) < 60000)) return;
@@ -6288,7 +6476,7 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
       (uiRole() === 'admin' ? '<button class="btn sm" data-act="prdDropUndo" data-oid="' + esc(oid) + '" data-key="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button>' : '') + '</div>').join('') +
     (uiRole() === 'admin' ? '' : '<div class="xs muted" style="margin-top:6px">กดผิด → ติดต่อ Admin ให้กู้คืน</div>') + '</div></div>' : '';
   const head = '<div class="card spn-wh st-' + (W.st || 'sent') + '"><div class="card-b">' +
-    '<div class="spn-wt"><div>' + prdIdl(W.docNo, W.lot, W.iids || D.order.iid, oid) + ' ' + prdBadge(k, W.st) + prdStTmH(oid, k, W.st) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
+    '<div class="spn-wt"><div>' + prdIdl(W.docNo, W.lot, W.iids || D.order.iid, oid) + (prdIsDep(k) ? prt29PrH(D, prdDepId(k)) : '') + ' ' + prdBadge(k, W.st) + prdStTmH(oid, k, W.st) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
       '<span class="spn-wa">' + folBtn(oid) + (k !== 'cut' ? '<button type="button" class="btn sm prd-jobb" data-act="prdJobPrint" data-oid="' + esc(oid) + '" data-k="' + esc(k) + '" data-ref="' + esc(ref) + '"' + tipA('เปิดใบงานนี้ในแท็บใหม่ — ดู / พิมพ์ซ้ำได้ (เผื่อใบกระดาษหาย)') + '>' + icon('print', 'sm') + ' ดู / พิมพ์ใบงาน</button>' : '') + '<a class="btn sm" href="#/prd/o/' + encodeURIComponent(oid) + '" data-act="prdGoDoc" data-oid="' + esc(oid) + '" data-t="' + k + '"' + tipA(spnTip('doc')) + '>' + icon('file', 'sm') + ' เอกสารทั้งงาน</a></span></div>' +
     '<div class="spn-wd">' + prdDueBox(u, W.st === 'done') + '<div class="spn-wp"><div class="spn-wp-h"><span>ความคืบหน้า · เสร็จ <b class="n">' + W.cnt.done + '/' + W.cnt.n + '</b> รายการ' + tipI(spnTip('prog'), 'ความคืบหน้า') + '</span><b>' + prdPct(W.cnt, W.st) + '%</b></div>' + prdBar(W.cnt, true, nHold) +
       '<div class="spn-lg"><span><i class="b-done"></i>เสร็จ <b>' + W.cnt.done + '</b></span><span><i class="b-doing"></i>กำลังทำ <b>' + W.cnt.doing + '</b></span><span><i class="b-got"></i>รับงาน <b>' + W.cnt.got + '</b></span><span><i class="b-none"></i>ยังไม่รับ <b>' + (W.cnt.n - W.cnt.done - W.cnt.doing - W.cnt.got) + '</b></span>' + (nHold ? '<span class="lg-hold"><i class="b-hold"></i>⏸ รอ <b>' + nHold + '</b></span>' : '') + '</div></div></div>' +
@@ -8731,7 +8919,7 @@ function prdMoHtml(oid, D, r, only) {   /* V1.8.0: only = รหัสแผน�
     const L = G.L, dno = G.dep ? (L.find((i) => i.no) || {}).no || '' : '';   /* V1.4: เลขที่เอกสารของแผนก */
     const PG = prdPg(D, G.dep), XL = prdXL(D, L, ist, PG), cdep = G.dep && prdCan('d.' + G.dep) ? G.dep : '';   /* V1.8.5 */
     const wd = G.dep ? prdWdOf(D, G.dep) : null;   /* V1.8.1: รายการเบิกของแผนก */
-    const ttl = (G.dep ? icon(prdDepSc(G.dep) ? 'layers' : 'tool') + ' ' + esc(prdDepName(G.dep)) : icon((PRD_SEC[G.sec] || PRD_SEC.cut)[1]) + ' ' + (PRD_SEC[G.sec] || PRD_SEC.cut)[0]) + (dno ? ' <span class="prd-dno mono">' + esc(dno) + '</span>' : '');
+    const ttl = (G.dep ? icon(prdDepSc(G.dep) ? 'layers' : 'tool') + ' ' + esc(prdDepName(G.dep)) : icon((PRD_SEC[G.sec] || PRD_SEC.cut)[1]) + ' ' + (PRD_SEC[G.sec] || PRD_SEC.cut)[0]) + (dno ? ' <span class="prd-dno mono">' + esc(dno) + '</span>' : '') + (G.dep ? prt29PrH(D, G.dep) : '');
     return '<div class="card prd-sec"><div class="card-h"><h2>' + ttl + ' <span class="muted small">' + L.filter((i) => (ist[i.key] || {}).st === 'done').length + '/' + L.length + ' เสร็จ</span>' + (G.dep && wd ? ' ' + prdWdTag(PG, wd) : '') + '</h2>' +
       (G.dep && only == null ? '<a class="btn sm" href="' + prdWHref('d.' + G.dep, oid) + '">' + icon('check', 'sm') + ' ติ๊กสถานะแผนกนี้</a>' : '') +
       (adm && G.dep ? '<button class="btn sm ghost prd-del" data-act="prdAdmDel" data-kind="dep" data-oid="' + esc(oid) + '" data-ref="' + esc(G.dep) + '" title="Admin ลบทุกรายการของแผนกนี้ใน Order นี้ (ซ่อนจากทุกคน · แผนกอื่นไม่เกี่ยว)">' + icon('trash', 'sm') + ' ลบทั้งแผนก</button>' : '') + '</div>' +   /* PSN V2.0.20 */
