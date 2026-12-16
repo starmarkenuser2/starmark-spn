@@ -2043,7 +2043,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.31' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.32' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -6406,7 +6406,7 @@ on('prdSnShareAll', (el) => {
 });
 /* ---------- PSN V2.0.31 (ผู้ใช้ 16/12/2026 “แบบผลิต: รอลิงก์ พอดี Order มาจากการ Import … คลิกแล้ว Browse หาไฟล์ เพื่อที่ผมจะแนบแบบผลิต PDF หรือรูป …
    ให้คนทำงานเปิดแบบเอาไปปริ้นได้”) ----------
-   Admin กดป้าย “รอลิงก์ · แนบไฟล์” → เลือกไฟล์ → เก็บบน Odoo (/nexus/psn-file/ · ทั้งตัวที่ใช้ Supabase และตัวบน Odoo) → ได้ลิงก์ 1 ลิงก์ต่อ Order
+   Admin กดป้าย “รอลิงก์ · แนบไฟล์” → หน้าต่างแนบไฟล์ → กด “เลือกไฟล์” → เก็บบน Odoo (/nexus/psn-file/ · ทั้งตัวที่ใช้ Supabase และตัวบน Odoo) → ได้ลิงก์ 1 ลิงก์ต่อ Order
    บันทึกลิงก์ด้วย cn_prd_sn เดิม (ไม่มี SQL ใหม่) → ปุ่ม “แบบผลิต / แชร์ลิงก์” เดิมของทุกแผนกใช้ได้ทันที (รุ่นเก่าก็เปิดได้)
    Order ที่มีลิงก์ StarNexus แล้ว = ไม่มีปุ่มแนบ · แผนส่งลิงก์ StarNexus มาทีหลัง = ลิงก์นั้นแทน */
 var PF = { oid: '', tok: '', files: null, busy: '', err: '' };
@@ -6418,7 +6418,7 @@ function pfUrl(tok) { return pfBase() + '?view=' + (tok || 'none'); }
 async function pfApi(m, p, q, body, again) {
   const t = await token(); let r;
   try { r = await fetch(pfBase() + 'api/' + p + '?' + new URLSearchParams(q), { method: m, headers: Object.assign({ apikey: CN.key, Authorization: 'Bearer ' + t }, body ? { 'Content-Type': 'application/octet-stream' } : {}), body: body || undefined, cache: 'no-store', credentials: 'omit' }); }
-  catch (e) { throw new ApiError('ต่อกับที่เก็บไฟล์ไม่ได้ — ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 0, 'network'); }
+  catch (e) { throw new ApiError('ที่เก็บไฟล์ (Odoo) ยังไม่ตอบ — รอสักครู่แล้วลองใหม่', 0, 'network'); }
   if (r.status === 401 && !again) { await refreshSession(); return pfApi(m, p, q, body, true); }
   const tx = await r.text(); let d = null; try { d = JSON.parse(tx); } catch (e) { d = null; }
   if (!r.ok || !d || !Array.isArray(d.files)) throw new ApiError(d && typeof d.message === 'string' ? d.message.slice(0, 200) : r.status === 404 ? 'ที่เก็บไฟล์แบบผลิตยังไม่เปิดใช้ — รอรีสตาร์ท Odoo 1 ครั้ง' : 'ที่เก็บไฟล์แบบผลิตยังไม่พร้อม (' + r.status + ') — ลองใหม่อีกครั้ง', r.status);
@@ -6461,7 +6461,7 @@ on('pfOpen', (el) => {
   if (PF.busy) { toast('กำลังแนบไฟล์ก่อนหน้าอยู่ — รอสักครู่', 'err'); return; }
   PF = { oid, doc: el.dataset.doc || '', dep: el.dataset.dep || '', tok: pfTok(cur), files: null, busy: pfTok(cur) ? 'กำลังโหลดรายการไฟล์…' : '', err: '' };
   modal({ title: icon('clip') + ' แบบผลิต — แนบไฟล์', sub: prdIdl(PF.doc, b.lot, b.iid, oid), body: '<div id="pf31" data-oid="' + esc(oid) + '">' + pfHtml() + '</div>', foot: pfFoot() });
-  if (!PF.tok) pfInput().click();   /* ยังไม่มีไฟล์ = เปิดหน้าต่างเลือกไฟล์ให้เลย */
+  setTimeout(() => { const d = $('#pf31 .pf-drop'); if (d) d.focus(); }, 50);   /* V2.0.32 (ผู้ใช้ 16/12 “อยากได้อย่างที่ 2 กดแล้วค่อยเด้ง”): หน้าต่างเลือกไฟล์ของเครื่องขึ้นเมื่อกด “เลือกไฟล์” เท่านั้น */
   pfLoad(PF);
 });
 on('pfPick', () => { if (!PF.busy) pfInput().click(); });
