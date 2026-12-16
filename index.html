@@ -1672,9 +1672,10 @@ a.spn-row.prd-qc>.sr-go{grid-area:go;align-self:center}
 .spn-tg.s1:not(.on){border-color:#93C5FD}.spn-tg.s2:not(.on){border-color:#C4B5FD}.spn-tg.s3:not(.on){border-color:#86EFAC}
 /* แถบความคืบหน้า */
 .spn-bar{background:#E2E8F0}
-.spn-bar .b-done,.spn-lg .b-done{background:#22C55E}
+/* PSN V2.0.34 (ผู้ใช้ 16/12/2026 “ทำให้เหมือนกัน จะได้ไม่งง แต่ไม่ต้องเปลี่ยนสีนะ”): ทุกสถานะลายเฉียงแบบเดียวกัน · สีหลักเดิม */
+.spn-bar .b-done,.spn-lg .b-done{background:repeating-linear-gradient(135deg,#22C55E 0 6px,#4ADE80 6px 12px)}
 .spn-bar .b-doing,.spn-lg .b-doing{background:repeating-linear-gradient(135deg,#8B5CF6 0 6px,#A78BFA 6px 12px)}
-.spn-bar .b-got,.spn-lg .b-got{background:#60A5FA}
+.spn-bar .b-got,.spn-lg .b-got{background:repeating-linear-gradient(135deg,#60A5FA 0 6px,#93C5FD 6px 12px)}
 .spn-lg .b-none{background:#CBD5E1}
 .spn-bar .b-hold,.spn-lg .b-hold{background:repeating-linear-gradient(135deg,#F59E0B 0 5px,#FCD34D 5px 10px)}
 /* การ์ดงาน / หัวใบ: แถบสีซ้าย-บนสว่างขึ้น */
@@ -2043,7 +2044,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.33' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.34' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -9103,7 +9104,7 @@ function spnTip(k) {
     s3: '**เสร็จแล้ว** = ทำเสร็จครบ (ติ๊กขั้นก่อนหน้าให้ด้วย)\nแตะอีกครั้ง = ยกเลิก',
     act: 'ไม่ติ๊กช่องสี่เหลี่ยมหน้ารายการ = ติ๊กทั้งใบ\nติ๊กเลือกบางรายการก่อน = ติ๊กเฉพาะที่เลือก\nแตะปุ่มที่ติ๊กแล้วซ้ำ = ยกเลิก\nเส้นขอบบนของแผงนี้: ลากขึ้น-ลง = ปรับความสูง (เหมือน Excel) · เตี้ยลง = ปุ่มเล็กลง (ไม่ต้องเลื่อน) · ดับเบิลคลิก = สูงเต็ม · ทุกเครื่องเห็นความสูงเดียวกัน',
     all: 'ติ๊กเลือกทุกรายการในใบ (ไม่เลือกเลยก็ = ทั้งใบ เหมือนกัน) · แตะอีกครั้งเพื่อเอาออก',
-    prog: 'ความคืบหน้า % = เฉลี่ยทุกรายการในใบ — ต่อรายการ: รับงานแล้ว 10% · กำลังทำ 50% · เสร็จแล้ว 100% (ยังไม่รับ 0%)\nเช่น 3 รายการ กำลังทำทั้ง 3 = 50% · เสร็จ 1 + กำลังทำ 2 = 67% · 100% เมื่อเสร็จครบทุกรายการ\nแถบยาวเท่ากับ % จากซ้ายไปขวา: เขียว = เสร็จ · ม่วงลายทาง = กำลังทำ · ฟ้า = รับงานแล้ว · เทา = ที่ยังเหลือ',
+    prog: 'ความคืบหน้า % = เฉลี่ยทุกรายการในใบ — ต่อรายการ: รับงานแล้ว 10% · กำลังทำ 50% · เสร็จแล้ว 100% (ยังไม่รับ 0%)\nเช่น 3 รายการ กำลังทำทั้ง 3 = 50% · เสร็จ 1 + กำลังทำ 2 = 67% · 100% เมื่อเสร็จครบทุกรายการ\nแถบยาวเท่ากับ % จากซ้ายไปขวา: เขียว = เสร็จ · ม่วง = กำลังทำ · ฟ้า = รับงานแล้ว · เทา = ที่ยังเหลือ',
     back: 'กลับไปหน้ารายการงานของสถานีนี้',
     doc: 'ดูเอกสารทุกใบของงานนี้ (ใบปิดผิว · ใบส่งทำสี · งานสั่งตัด / สั่งทำแยกแผนก) และพิมพ์ใบส่งทำสี',
     drop: 'ลบรายการนี้ออกจากงานของ Support — ใช้เมื่อ Support ไม่ได้ทำเอง (เช่น สั่งซื้อสำเร็จ)\nไม่นับในความคืบหน้า · กดผิดให้ Admin กู้คืน',
