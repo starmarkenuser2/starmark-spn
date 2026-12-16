@@ -2038,7 +2038,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.29' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.30' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5241,8 +5241,10 @@ setInterval(() => { if (document.visibilityState === 'visible') sbuLoad(); }, 60
 /* PSN V2.0.27 (ผู้ใช้ 12/12/2026: “เมื่อไหร่ที่ใกล้เต็ม ผมก็จะส่งลิงค์ให้ เค้าใหม่ … ให้ผมสามารถทำได้เอง”)
    ผู้ดูแลกดย้ายที่ Odoo (/nexus/psn-move) → ลิงก์เดิม (ตัวที่ใช้ Supabase) ขึ้นหน้า “ย้ายแล้ว” + ปุ่มไปลิงก์ใหม่ · ไม่รับข้อมูลลงระบบเดิมอีก
    ถาม Odoo ตอนเปิด / กลับมาที่แอป / ทุก 1 นาที · ถามไม่ได้ = ใช้คำตอบล่าสุดที่จำไว้ · ยังไม่ย้าย = ทำงานเหมือนเดิมทุกอย่าง · กดย้อนกลับ = หน้านี้หายเอง */
-const MOV = { on: kvGet('psn_moved') === '1', at: 0, busy: false };
-function movOn() { return /\.supabase\.co/.test(CN.url) && typeof MOV === 'object' && MOV.on; }
+/* PSN V2.0.30 (ผู้ใช้ 16/12/2026 “กดเข้าไป มันชอบขึ้น Cannot access 'MOV' before initialization ต้องกดรีเฟรชก่อน”):
+   ล็อกอินค้างเกิน ~1 ชม. = ต่ออายุทันทีที่เปิด (render() ก่อนถึงบรรทัดนี้) → ต้องเป็น var + movOn อ่านค่าที่จำไว้เองถ้ายังไม่ถึงบรรทัดนี้ */
+var MOV = { on: kvGet('psn_moved') === '1', at: 0, busy: false };
+function movOn() { return /\.supabase\.co/.test(CN.url) && (MOV ? MOV.on : kvGet('psn_moved') === '1'); }
 function movPaint() {
   let el = document.getElementById('mov27'); const on = movOn();
   if (!on) { if (el) { el.remove(); location.reload(); } return; }
