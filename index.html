@@ -2043,7 +2043,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.32' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.33' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5545,10 +5545,12 @@ function prdHoldBanner(L) {   /* รวมป้ายที่เหตุผ�
 function prdHoldSum(x) { return (x && +x.n ? '<span class="sr-hold' + (x.late || prdHoldLate(x) ? ' late' : '') + '">' + icon('pause', 'xs') + ' ' + esc(PRD_HOLD_R[x.r] || 'รอ') + ' ' + x.n + ' รายการ' + (x.mat ? ' · ' + esc(x.mat) : '') + (x.note ? ' · ' + esc(x.note) : '') + (x.due ? ' · ' + (x.late || prdHoldLate(x) ? 'เลยวันคาด ' : 'คาดเข้า ') + prdIso(x.due) : '') + '</span>' : '') +
   (x && +x.nn ? '<span class="sr-nt">' + icon('chat', 'xs') + ' ' + esc(x.nt || '') + (+x.nn > 1 ? ' +' + (x.nn - 1) : '') + '</span>' : ''); }   /* PSN V2.0.15: + วัตถุดิบ · เลยวันคาด · 💬 หมายเหตุ */
 function prdHoldOf(b, k) { const x = b && b.hold && b.hold[k]; return x && +x.n ? x : null; }
-function prdBar(c, big, hold) {
-  c = c || prdCnt0; const n = +c.n || 0, w = (x) => n ? (+c[x] || 0) / n * 100 : 0, hw = n && +hold ? Math.min(100, +hold / n * 100) : 0;   /* V1.8.0: ส่วนที่ติดป้ายรอ = แถบส้มท้ายแถบ */
-  return '<span class="spn-bar' + (big ? ' big' : '') + '" role="img" aria-label="เสร็จ ' + (+c.done || 0) + ' กำลังทำ ' + (+c.doing || 0) + ' รับงาน ' + (+c.got || 0) + ' จาก ' + n + ' รายการ">' +
-    '<i class="b-done" style="width:' + w('done').toFixed(2) + '%"></i><i class="b-doing" style="width:' + w('doing').toFixed(2) + '%"></i><i class="b-got" style="width:' + w('got').toFixed(2) + '%"></i>' + (hw ? '<i class="b-hold" style="width:' + hw.toFixed(2) + '%"></i>' : '') + '</span>';
+/* PSN V2.0.33 (ผู้ใช้ 16/12/2026 “ความคืบหน้ามันต้องจาก ซ้ายไปขวา ไม่ใช่หรอ”): ความยาวแถบ = % ที่โชว์ (น้ำหนักเดียวกับ prdPct) เรียงจากซ้าย เสร็จ · กำลังทำ · รับงาน · ที่เหลือเทา
+   เดิมความยาว = สัดส่วนจำนวนรายการ + แถบส้ม (ติดป้ายรอ) ท้ายแถบ → งาน 10% แถบเต็มเส้น · รายการที่ติดป้ายรอดูจากข้อความ ⏸ */
+function prdBar(c, big, st) {
+  c = c || prdCnt0; const n = +c.n || 0, p = prdPct(c, st), w = (x) => n ? (+c[x] || 0) * PRD_PW[x] / n : 0;
+  return '<span class="spn-bar' + (big ? ' big' : '') + '" role="img" aria-label="ความคืบหน้า ' + p + '% — เสร็จ ' + (+c.done || 0) + ' กำลังทำ ' + (+c.doing || 0) + ' รับงาน ' + (+c.got || 0) + ' จาก ' + n + ' รายการ">' +
+    (p >= 100 ? '<i class="b-done" style="width:100%"></i>' : '<i class="b-done" style="width:' + w('done').toFixed(2) + '%"></i><i class="b-doing" style="width:' + w('doing').toFixed(2) + '%"></i><i class="b-got" style="width:' + w('got').toFixed(2) + '%"></i>') + '</span>';
 }
 function prdCntTxt(c) { c = c || prdCnt0; const n = +c.n || 0, none = n - (+c.done || 0) - (+c.doing || 0) - (+c.got || 0); return 'เสร็จ ' + (+c.done || 0) + '/' + n + ' · กำลังทำ ' + (+c.doing || 0) + ' · รับงาน ' + (+c.got || 0) + ' · ยังไม่รับ ' + Math.max(0, none); }
 function prdLmPills(b) {
@@ -6274,7 +6276,7 @@ route(/^\/prd\/orders$/, 'prd', () => {
             '<span class="sr-j">' + (u.mu ? '<span class="badge t-violet">ใบรวม ' + u.mu + ' Order</span> ' : '') + esc(u.title) + (!u.iid || u.iid === u.job || u.mu ? '' : (u.title ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(u.job) + '</span>') + (u.adm ? ' ' + prdAdmTag() : '') + '</span>' +
             '<span class="sr-m">' + esc(u.meta) + '</span>' + (u.note ? '<span class="prd-anote small">' + icon('edit', 'xs') + ' ' + esc(u.note) + '</span>' : '') +
             (u.warn ? '<span class="sr-w">' + esc(u.warn) + '</span>' : '') + prdHoldSum(u.hold) +
-            '<span class="sr-p"' + tipA(spnTip('prog')) + '>' + prdBar(u.cnt, false, u.hold ? u.hold.n : 0) + '<b>' + prdPct(u.cnt, u.st) + '%</b></span><span class="sr-c">' + prdCntTxt(u.cnt) + '</span></span>' +
+            '<span class="sr-p"' + tipA(spnTip('prog')) + '>' + prdBar(u.cnt, false, u.st) + '<b>' + prdPct(u.cnt, u.st) + '%</b></span><span class="sr-c">' + prdCntTxt(u.cnt) + '</span></span>' +
           '<span class="sr-go" aria-hidden="true">' + icon('chevRight', 'sm') + '</span></a>' + prdMgList(u, gk); }).join('')
         : empty(f === 'done' ? 'check' : prdStg(lt).ico, f === 'done' ? 'ยังไม่มีงานที่เสร็จ' : 'ไม่มีงานค้าง', f === 'done' ? '' : 'งานที่แผนกด “📤 ส่งเอกสารเข้า App ไลน์ผลิต” (หรือ “📤 ส่งเฉพาะ… เข้า App ไลน์ผลิต”) ใน Production จะขึ้นที่นี่ เรียงตามวันกำหนด')) +
       '</div><div id="prd-none" class="hidden">' + empty('search', 'ไม่พบงานที่ค้น', 'ลองคำค้นอื่น หรือเลือก “ทั้งหมด”') + '</div>';
@@ -6600,8 +6602,8 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
   const head = '<div class="card spn-wh st-' + (W.st || 'sent') + '"><div class="card-b">' +
     '<div class="spn-wt"><div>' + prdIdl(W.docNo, W.lot, W.iids || D.order.iid, oid) + (prdIsDep(k) ? prt29PrH(D, prdDepId(k)) : '') + ' ' + prdBadge(k, W.st) + prdStTmH(oid, k, W.st) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
       '<span class="spn-wa">' + folBtn(oid) + (k !== 'cut' ? '<button type="button" class="btn sm prd-jobb" data-act="prdJobPrint" data-oid="' + esc(oid) + '" data-k="' + esc(k) + '" data-ref="' + esc(ref) + '"' + tipA('เปิดใบงานนี้ในแท็บใหม่ — ดู / พิมพ์ซ้ำได้ (เผื่อใบกระดาษหาย)') + '>' + icon('print', 'sm') + ' ดู / พิมพ์ใบงาน</button>' : '') + '<a class="btn sm" href="#/prd/o/' + encodeURIComponent(oid) + '" data-act="prdGoDoc" data-oid="' + esc(oid) + '" data-t="' + k + '"' + tipA(spnTip('doc')) + '>' + icon('file', 'sm') + ' เอกสารทั้งงาน</a></span></div>' +
-    '<div class="spn-wd">' + prdDueBox(u, W.st === 'done') + '<div class="spn-wp"><div class="spn-wp-h"><span>ความคืบหน้า · เสร็จ <b class="n">' + W.cnt.done + '/' + W.cnt.n + '</b> รายการ' + tipI(spnTip('prog'), 'ความคืบหน้า') + '</span><b>' + prdPct(W.cnt, W.st) + '%</b></div>' + prdBar(W.cnt, true, nHold) +
-      '<div class="spn-lg"><span><i class="b-done"></i>เสร็จ <b>' + W.cnt.done + '</b></span><span><i class="b-doing"></i>กำลังทำ <b>' + W.cnt.doing + '</b></span><span><i class="b-got"></i>รับงาน <b>' + W.cnt.got + '</b></span><span><i class="b-none"></i>ยังไม่รับ <b>' + (W.cnt.n - W.cnt.done - W.cnt.doing - W.cnt.got) + '</b></span>' + (nHold ? '<span class="lg-hold"><i class="b-hold"></i>⏸ รอ <b>' + nHold + '</b></span>' : '') + '</div></div></div>' +
+    '<div class="spn-wd">' + prdDueBox(u, W.st === 'done') + '<div class="spn-wp"><div class="spn-wp-h"><span>ความคืบหน้า · เสร็จ <b class="n">' + W.cnt.done + '/' + W.cnt.n + '</b> รายการ' + tipI(spnTip('prog'), 'ความคืบหน้า') + '</span><b>' + prdPct(W.cnt, W.st) + '%</b></div>' + prdBar(W.cnt, true, W.st) +
+      '<div class="spn-lg"><span><i class="b-done"></i>เสร็จ <b>' + W.cnt.done + '</b></span><span><i class="b-doing"></i>กำลังทำ <b>' + W.cnt.doing + '</b></span><span><i class="b-got"></i>รับงาน <b>' + W.cnt.got + '</b></span><span>ยังไม่รับ <b>' + (W.cnt.n - W.cnt.done - W.cnt.doing - W.cnt.got) + '</b></span>' + (nHold ? '<span class="lg-hold">⏸ รอ <b>' + nHold + '</b></span>' : '') + '</div></div></div>' +
     (W.warn ? '<div class="sr-w">' + esc(W.warn) + '</div>' : '') + (W.note ? '<div class="prd-anote small">' + icon('edit', 'xs') + ' หมายเหตุ: ' + esc(W.note) + '</div>' : '') + prdHoldBanner(W.items.map((i) => i.hold)) + prdChgBan(nChg, nNew) + '</div></div>';
   const list = '<div class="card spn-items"><div class="spn-ih"><div class="si-ih-l"><b>' + prdStg(k).items + ' (' + W.items.length + ' รายการ)</b>' +   /* V1.8.6: เลือก = ปุ่มด้านขวา (ไม่ใช่ช่องสถานะ) */
       (can ? '<span class="si-hint">' + (sel.size ? 'เลือกไว้ ' + sel.size + ' รายการ — ปุ่มติ๊ก / ติดป้ายรอ ด้านล่างทำเฉพาะที่เลือก' : 'แตะรายการ = เลือก (✓ ฟ้าอ่อน) · ✓ สีทึบ = ติ๊กสถานะแล้ว · ไม่เลือก = ทำทั้งใบ') + '</span>' : '') + '</div>' +
@@ -8557,7 +8559,7 @@ function prdDepStage(k, oid, L, ist, HM) {   /* V1.8.0: สถานะของ
   const c = L.reduce((x, i) => { const t = (ist[i.key] || {}).st; x.n++; if (t && x[t] != null) x[t]++; return x; }, { n: 0, got: 0, doing: 0, done: 0 }), st = prdStFromCnt(c), G = prdStg(k), can = prdCan(k);
   const H = L.filter((i) => (ist[i.key] || {}).st !== 'done').map((i) => HM[i.key]).filter(Boolean);
   return '<div class="card prd-doc prd-stage st-' + st + (st === 'done' ? ' ok' : '') + '"><div class="card-h"><h2>' + icon(G.ico) + ' สถานะ' + esc(G.t) + ' ' + prdBadge(k, st) + (st !== 'sent' ? prdTmB(prdTmAt(null, st, ist, L.map((i) => i.key)) || prdStAtSt(oid, k, st)) : '') + '</h2><span class="small muted">' + esc(((G.st || {})[st] || [])[2] || '') + '</span></div><div class="card-b">' +
-    '<div class="spn-jp"><div class="spn-wp-h"><span>ความคืบหน้า · ' + prdCntTxt(c) + '</span><b>' + prdPct(c, st) + '%</b></div>' + prdBar(c, true, H.length) +
+    '<div class="spn-jp"><div class="spn-wp-h"><span>ความคืบหน้า · ' + prdCntTxt(c) + '</span><b>' + prdPct(c, st) + '%</b></div>' + prdBar(c, true, st) +
     '<a class="btn ' + (can ? 'primary' : '') + ' spn-jgo" href="' + prdWHref(k, oid) + '">' + icon(can ? 'check' : 'eye', 'sm') + ' ' + (can ? 'ติ๊กสถานะ / ติดป้ายรอ' : 'ดูรายการ') + ' ' + icon('chevRight', 'xs') + '</a></div>' + prdHoldBanner(H) + '</div></div>';
 }
 /* ---------- PSN V1.9.3: สแกน QR บนเอกสาร Support (Production V329) → เลือก 📋 เปิดใน App PSN / 📐 ดูแบบผลิต Order นี้ ----------
@@ -8829,7 +8831,7 @@ on('prdTab', (el) => { PRD.tab[el.dataset.oid] = el.dataset.t; rerender(); });
 on('prdReload', async (el) => { const oid = el.dataset.oid; PRD.err[oid] = ''; await refresh(); await prdLoad(oid, true); rerender(); });
 function prdSent(at, by, t) { return '<div class="prd-moh small muted">' + icon('clock', 'sm') + '<span>' + (t || 'ออกเอกสารจาก Production') + ' ' + (at ? fmtDT(at) + (by ? ' · ' + esc(by) : '') : '—') + '</span></div>'; }
 function prdProg(k, ref, st, c) {   /* ความคืบหน้า + ปุ่มไปหน้าติ๊กสถานะ */
-  return '<div class="spn-jp"><div class="spn-wp-h"><span>ความคืบหน้า · ' + prdCntTxt(c) + '</span><b>' + prdPct(c, st) + '%</b></div>' + prdBar(c, true) +
+  return '<div class="spn-jp"><div class="spn-wp-h"><span>ความคืบหน้า · ' + prdCntTxt(c) + '</span><b>' + prdPct(c, st) + '%</b></div>' + prdBar(c, true, st) +
     '<a class="btn ' + (prdCan(k) ? 'primary' : '') + ' spn-jgo" href="' + prdWHref(k, ref) + '">' + icon(prdCan(k) ? 'check' : 'eye', 'sm') + ' ' + (prdCan(k) ? 'ติ๊กสถานะ' : 'ดูรายการ') + ' ' + icon('chevRight', 'xs') + '</a></div>';
 }
 /* PSN V2.0.11 (ผู้ใช้ 27/11 13:08 “เวลาตรงนี้ก็ไม่มี ตรงรับงานแล้ว”): การ์ดสถานะในหน้า Order = 🕑 เวลาที่เข้าสถานะนี้ · คนกด */
@@ -9101,7 +9103,7 @@ function spnTip(k) {
     s3: '**เสร็จแล้ว** = ทำเสร็จครบ (ติ๊กขั้นก่อนหน้าให้ด้วย)\nแตะอีกครั้ง = ยกเลิก',
     act: 'ไม่ติ๊กช่องสี่เหลี่ยมหน้ารายการ = ติ๊กทั้งใบ\nติ๊กเลือกบางรายการก่อน = ติ๊กเฉพาะที่เลือก\nแตะปุ่มที่ติ๊กแล้วซ้ำ = ยกเลิก\nเส้นขอบบนของแผงนี้: ลากขึ้น-ลง = ปรับความสูง (เหมือน Excel) · เตี้ยลง = ปุ่มเล็กลง (ไม่ต้องเลื่อน) · ดับเบิลคลิก = สูงเต็ม · ทุกเครื่องเห็นความสูงเดียวกัน',
     all: 'ติ๊กเลือกทุกรายการในใบ (ไม่เลือกเลยก็ = ทั้งใบ เหมือนกัน) · แตะอีกครั้งเพื่อเอาออก',
-    prog: 'ความคืบหน้า % = เฉลี่ยทุกรายการในใบ — ต่อรายการ: รับงานแล้ว 10% · กำลังทำ 50% · เสร็จแล้ว 100% (ยังไม่รับ 0%)\nเช่น 3 รายการ กำลังทำทั้ง 3 = 50% · เสร็จ 1 + กำลังทำ 2 = 67% · 100% เมื่อเสร็จครบทุกรายการ\nเขียว = เสร็จ · ม่วงลายทาง = กำลังทำ · ฟ้า = รับงานแล้ว · เทา = ยังไม่รับ',
+    prog: 'ความคืบหน้า % = เฉลี่ยทุกรายการในใบ — ต่อรายการ: รับงานแล้ว 10% · กำลังทำ 50% · เสร็จแล้ว 100% (ยังไม่รับ 0%)\nเช่น 3 รายการ กำลังทำทั้ง 3 = 50% · เสร็จ 1 + กำลังทำ 2 = 67% · 100% เมื่อเสร็จครบทุกรายการ\nแถบยาวเท่ากับ % จากซ้ายไปขวา: เขียว = เสร็จ · ม่วงลายทาง = กำลังทำ · ฟ้า = รับงานแล้ว · เทา = ที่ยังเหลือ',
     back: 'กลับไปหน้ารายการงานของสถานีนี้',
     doc: 'ดูเอกสารทุกใบของงานนี้ (ใบปิดผิว · ใบส่งทำสี · งานสั่งตัด / สั่งทำแยกแผนก) และพิมพ์ใบส่งทำสี',
     drop: 'ลบรายการนี้ออกจากงานของ Support — ใช้เมื่อ Support ไม่ได้ทำเอง (เช่น สั่งซื้อสำเร็จ)\nไม่นับในความคืบหน้า · กดผิดให้ Admin กู้คืน',
