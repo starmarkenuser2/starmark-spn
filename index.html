@@ -1629,7 +1629,7 @@ a.spn-row.prd-qc>.sr-go{grid-area:go;align-self:center}
 .prd-snc.sh:hover,.prd-snc.sh:focus-visible{background:#15803D;box-shadow:0 0 0 3px #BBF7D0}
 .prd-snc.off{border:1px dashed #CBD5E1;background:#F8FAFC;color:#64748B;font-weight:500;font-size:12.5px;padding:4px 10px;box-shadow:none}
 .prd-snc.off .ico,.prd-snc.off svg{color:#64748B}
-.prd-sncw>.pfx{display:flex;flex-basis:100%;margin-top:1px}.px-row{display:flex;flex-basis:100%;width:100%;margin-top:4px}.prd-snc.x{background:#7C3AED}.prd-snc.x:hover,.prd-snc.x:focus-visible{background:#6D28D9;box-shadow:0 0 0 3px #DDD6FE}.btn.sm.px-btn{border-color:#7C3AED;color:#6D28D9;font-weight:700}.btn.sm.px-btn.has{background:#7C3AED;border-color:#7C3AED;color:#fff}.btn.sm.px-btn.has .ico,.btn.sm.px-btn.has svg{color:#fff}
+.prd-snc.x.no{background:#EDE9FE;color:#6D28D9;box-shadow:none}.prd-snc.x.no .ico,.prd-snc.x.no svg{color:#6D28D9}.prd-snc.x.no:hover,.prd-snc.x.no:focus-visible{background:#DDD6FE}.btn.sm.px-btn{border-color:#C4B5FD;background:#EDE9FE;color:#6D28D9}.prd-snc.x{background:#7C3AED}.prd-snc.x:hover,.prd-snc.x:focus-visible{background:#6D28D9;box-shadow:0 0 0 3px #DDD6FE}.btn.sm.px-btn{border-color:#7C3AED;color:#6D28D9;font-weight:700}.btn.sm.px-btn.has{background:#7C3AED;border-color:#7C3AED;color:#fff}.btn.sm.px-btn.has .ico,.btn.sm.px-btn.has svg{color:#fff}
 .prd-snc.off.pf{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8;font-weight:700}.prd-snc.off.pf .ico,.prd-snc.off.pf svg{color:#1D4ED8}.prd-snc.off.pf:hover,.prd-snc.off.pf:focus-visible{background:#DBEAFE;box-shadow:0 0 0 3px #BFDBFE}   /* V2.0.31: แนบไฟล์ */
 .prd-snc.clip{background:#fff;border:1px solid #94A3B8;box-shadow:none;padding:5px 10px}.prd-snc.clip .ico,.prd-snc.clip svg{color:#334155}.prd-snc.clip:hover,.prd-snc.clip:focus-visible{background:#F1F5F9}
 .btn.pf-btn{white-space:nowrap;border-color:#2563EB;background:#EFF6FF;color:#1D4ED8;font-weight:700}.btn.pf-btn .ico,.btn.pf-btn svg{color:#1D4ED8}.btn.pf-btn:hover{background:#DBEAFE}
@@ -2045,7 +2045,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.36' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.37' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5357,15 +5357,15 @@ function prdSnChip(u, n, x) {   /* V2.0.31: x = { oid, doc, dep } → Admin แ�
   if (!u && pf) return '<span class="prd-sncw"><span class="prd-snc off pf" role="button" tabindex="0" data-act="pfOpen"' + pfAt(x) + tipA('📎 **แนบไฟล์แบบผลิต** (PDF / รูป)\nกดแล้วเลือกไฟล์จากเครื่อง — ทุกแผนกของ Order นี้เปิดดู / พิมพ์ได้') + '>' + icon('clip', 'xs') + ' แบบผลิต: รอลิงก์ · แนบไฟล์</span></span>';
   if (!u) return '<span class="prd-sncw"><span class="prd-snc off" role="button" tabindex="0" data-act="prdSnGo" data-u=""' + tipA('📐 **ยังไม่มีแบบผลิต** ของ Order นี้\nแผนส่ง Order นี้จาก Production อีกครั้ง หรือให้ Admin แนบไฟล์') + '>' + icon('drawing', 'xs') + ' แบบผลิต: รอลิงก์</span></span>';
   if (x && x.oid && pxOk(u)) pxInfo(x.oid);   /* V2.0.36: ถามจำนวนก่อนวาดปุ่มแบบผลิต */
-  return '<span class="prd-sncw"><span class="prd-snc" role="button" tabindex="0" data-act="prdSnGo" data-u="' + esc(x && x.oid ? svU(u, x.oid) : u) + '"' + tipA(pfTok(u) ? '📐 **ดู / พิมพ์แบบผลิต** (ไฟล์ที่แนบ) — เปิดในแท็บใหม่' : '📐 **ดูแบบผลิตทั้ง Order** (StarNexus) — เปิดในแท็บใหม่') + '>' + icon('drawing', 'xs') + ' แบบผลิต</span>' +
-    '<span class="prd-snc sh" role="button" tabindex="0" data-act="prdSnShare" data-u="' + esc(u) + '" data-n="' + esc(n || '') + '" aria-label="แชร์ลิงก์แบบผลิต"' + tipA('แชร์ลิงก์แบบผลิต (LINE / แอปอื่น) · เครื่องที่แชร์ไม่ได้ = คัดลอกลิงก์ให้') + '>' + icon('share', 'xs') + ' แชร์ลิงก์</span>' + (pf && pfTok(u) ? '<span class="prd-snc clip" role="button" tabindex="0" data-act="pfOpen"' + pfAt(x) + ' aria-label="เพิ่ม / เอาไฟล์แบบผลิตออก"' + tipA('📎 เพิ่ม / เอาไฟล์แบบผลิตออก (Admin)') + '>' + icon('clip', 'xs') + '</span>' : '') + pxChip(u, x && x.oid, x) + '</span>';   /* V2.0.35: 📎 แบบผลิตเพิ่มเติม · V2.0.36: บรรทัดล่างใต้ปุ่มแบบผลิต (ในกลุ่มเดียวกัน) */
+  return '<span class="prd-sncw"><span class="prd-snc" role="button" tabindex="0" data-act="prdSnGo" data-u="' + esc(x && x.oid ? svU(u, x.oid) : u) + '"' + tipA(pfTok(u) ? '📐 **ดู / พิมพ์แบบผลิต** (ไฟล์ที่แนบ) — เปิดในแท็บใหม่' : '📐 **ดูแบบผลิตทั้ง Order** (StarNexus) — เปิดในแท็บใหม่') + '>' + icon('drawing', 'xs') + ' แบบผลิต</span>' + pxChip(u, x && x.oid, x) +   /* V2.0.37: แบบผลิตเพิ่มเติม ทางขวาของแบบผลิต · แชร์ลิงก์ขวาสุด (แถวเดียว) */
+    '<span class="prd-snc sh" role="button" tabindex="0" data-act="prdSnShare" data-u="' + esc(u) + '" data-n="' + esc(n || '') + '" aria-label="แชร์ลิงก์แบบผลิต"' + tipA('แชร์ลิงก์แบบผลิต (LINE / แอปอื่น) · เครื่องที่แชร์ไม่ได้ = คัดลอกลิงก์ให้') + '>' + icon('share', 'xs') + ' แชร์ลิงก์</span>' + (pf && pfTok(u) ? '<span class="prd-snc clip" role="button" tabindex="0" data-act="pfOpen"' + pfAt(x) + ' aria-label="เพิ่ม / เอาไฟล์แบบผลิตออก"' + tipA('📎 เพิ่ม / เอาไฟล์แบบผลิตออก (Admin)') + '>' + icon('clip', 'xs') + '</span>' : '') + '</span>';
 }
 function prdSnBtn(o, x) {
   const pf = pfCan() && o && o.oid, at = pf ? pfAt({ oid: o.oid, doc: (x && x.doc) || '', dep: (x && x.dep) || '' }) : '';   /* V2.0.31 */
   const u0 = o ? (o.oid ? pfCur(o.oid) || (prdBrief(o.oid) ? '' : o.snUrl) : o.snUrl) : '', u = prdSnOk(u0) ? u0 : '';
   if (u && o.oid && pxOk(u)) pxInfo(o.oid);   /* V2.0.36 */
-  if (u) return '<a class="btn sm prd-sn" href="' + esc(o.oid ? svU(u, o.oid) : u) + '" target="_blank" rel="noopener noreferrer"' + tipA(pfTok(u) ? '📐 **ดู / พิมพ์แบบผลิต** (ไฟล์ที่แนบ) — เปิดในแท็บใหม่' : '📐 **ดูแบบผลิตทั้ง Order** (StarNexus)\nเปิดแบบ 3D / แบบผลิตของทั้ง Order ในแท็บใหม่ — ไม่ใช่รายชิ้น') + '>' + icon('drawing', 'sm') + ' ดูแบบผลิต</a>'
-    + '<button type="button" class="btn sm prd-snsh" data-act="prdSnShare" data-u="' + esc(u) + '" data-n="' + esc(prdOno(o.iid, o.oid)) + '"' + tipA('แชร์ลิงก์แบบผลิตของ Order นี้ (LINE / แอปอื่น) · เครื่องที่แชร์ไม่ได้ = คัดลอกลิงก์ให้') + '>' + icon('share', 'sm') + ' แชร์ลิงก์</button>' + (pf && pfTok(u) ? '<button type="button" class="btn sm pf-btn" data-act="pfOpen"' + at + tipA('📎 เพิ่ม / เอาไฟล์แบบผลิตออก (Admin)') + '>' + icon('clip', 'sm') + ' ไฟล์แบบ</button>' : '') + pxBtn(u, o && o.oid, x);   /* V1.9.5 · V2.0.35 */
+  if (u) return '<a class="btn sm prd-sn" href="' + esc(o.oid ? svU(u, o.oid) : u) + '" target="_blank" rel="noopener noreferrer"' + tipA(pfTok(u) ? '📐 **ดู / พิมพ์แบบผลิต** (ไฟล์ที่แนบ) — เปิดในแท็บใหม่' : '📐 **ดูแบบผลิตทั้ง Order** (StarNexus)\nเปิดแบบ 3D / แบบผลิตของทั้ง Order ในแท็บใหม่ — ไม่ใช่รายชิ้น') + '>' + icon('drawing', 'sm') + ' ดูแบบผลิต</a>' + pxBtn(u, o && o.oid, x)   /* V2.0.37 */
+    + '<button type="button" class="btn sm prd-snsh" data-act="prdSnShare" data-u="' + esc(u) + '" data-n="' + esc(prdOno(o.iid, o.oid)) + '"' + tipA('แชร์ลิงก์แบบผลิตของ Order นี้ (LINE / แอปอื่น) · เครื่องที่แชร์ไม่ได้ = คัดลอกลิงก์ให้') + '>' + icon('share', 'sm') + ' แชร์ลิงก์</button>' + (pf && pfTok(u) ? '<button type="button" class="btn sm pf-btn" data-act="pfOpen"' + at + tipA('📎 เพิ่ม / เอาไฟล์แบบผลิตออก (Admin)') + '>' + icon('clip', 'sm') + ' ไฟล์แบบ</button>' : '');   /* V1.9.5 */
   if (pf) return '<button type="button" class="btn sm pf-btn" data-act="pfOpen"' + at + tipA('📎 **แนบไฟล์แบบผลิต** (PDF / รูป)\nกดแล้วเลือกไฟล์จากเครื่อง — ทุกแผนกของ Order นี้เปิดดู / พิมพ์ได้') + '>' + icon('clip', 'sm') + ' แบบผลิต: รอลิงก์ · แนบไฟล์</button>';
   return '<span class="prd-sn-off xs" tabindex="0"' + tipA('📐 **ยังไม่มีแบบผลิต** ของ Order นี้\nแผนส่ง Order นี้จาก Production อีกครั้ง หรือให้ Admin แนบไฟล์ → ปุ่ม “ดูแบบผลิต” จะขึ้นที่นี่') + '>' + icon('drawing', 'xs') + ' แบบผลิต: รอลิงก์</span>';
 }
@@ -6482,7 +6482,7 @@ var PX = { m: {}, q: {}, t: 0, at: {} };
 function pxOk(u) { return prdSnOk(u) && !pfTok(u); }
 /* V2.0.36 (ผู้ใช้ 21/12 “เวลาเราแนบไฟล์มาแล้วให้ขึ้นตอนกดเปิดแบบผลิตเข้ามาด้วย หรือแสกนลิงค์”): Order มีแบบผลิตเพิ่มเติม → ปุ่ม “แบบผลิต” เปิด /nexus/sn-view/ (หน้าดูงานเดิม + ปุ่ม 📎 ใต้ 📄 แบบผลิต · controllers/sn_view.py)
    เฉพาะลิงก์ StarNexus บน Odoo (/nexus/web/) · ไม่มีไฟล์ / ลิงก์ GitHub เดิม = ลิงก์เดิม · แชร์ลิงก์ = ลิงก์เดิมเสมอ */
-function svU(u, oid) { const v = oid && PX.m[oid], m = /^(https:\/\/[^/?#]+)\/nexus\/web\/(?:view\.html)?\?(view=[A-Za-z0-9_-]{4,40}(?:&[A-Za-z0-9_.=%-]{1,80})*)$/.exec(String(u || '')); return v && v.n > 0 && m ? m[1] + '/nexus/sn-view/?' + m[2] : u; }
+function svU(u, oid) { const m = /^(https:\/\/[^/?#]+)\/nexus\/web\/(?:view\.html)?\?(view=[A-Za-z0-9_-]{4,40}(?:&[A-Za-z0-9_.=%-]{1,80})*)$/.exec(String(u || '')); return oid && m ? m[1] + '/nexus/sn-view/?' + m[2] : u; }   /* V2.0.37: เสมอ (ปุ่มแบบผลิตเพิ่มเติมในหน้าดูงานขึ้นเสมอ) */
 function pxInfo(oid) { const v = PX.m[oid]; if (!v || Date.now() - (PX.at[oid] || 0) > 60000) pxQueue(oid); return v || null; }
 function pxQueue(oid) { if (!oid || PX.q[oid] || Date.now() - (PX.at[oid] || 0) < 15000) return; PX.q[oid] = 1; clearTimeout(PX.t); PX.t = setTimeout(pxFetch, 250); }
 async function pxFetch() {
@@ -6496,22 +6496,20 @@ async function pxFetch() {
 }
 function pxSet(P) { PX.m[P.oid] = { tok: P.tok || '', n: (P.files || []).length }; PX.at[P.oid] = Date.now(); S.pendingSync = true; }
 function pxAt(oid, x) { return ' data-oid="' + esc(oid) + '" data-doc="' + esc((x && x.doc) || '') + '" data-dep="' + esc((x && x.dep) || '') + '"'; }
-function pxTip(n) { return n ? '📎 **แบบผลิตเพิ่มเติม** ' + n + ' ไฟล์ (PDF / รูป) — เปิดดู / พิมพ์ในแท็บใหม่' + (pfCan() ? '\nAdmin: เพิ่ม / เอาไฟล์ออกได้ในหน้าต่างที่เปิด' : '') : '📎 **แนบแบบผลิตเพิ่มเติม** (PDF / รูป) — ส่วนที่ไม่มีในลิงก์แบบผลิต\nทุกแผนกของ Order นี้เปิดดู / พิมพ์ได้จากปุ่มนี้'; }
-function pxChip(u, oid, x) {   /* การ์ดงาน (span + data-act) — บรรทัดใต้ปุ่มแบบผลิต */
+function pxTip(n) { return n ? '📎 **แบบผลิตเพิ่มเติม** ' + n + ' ไฟล์ (PDF / รูป) — เปิดดู / พิมพ์ในแท็บใหม่' + (pfCan() ? '\nAdmin: เพิ่ม / เอาไฟล์ออกได้ในหน้าต่างที่เปิด' : '') : '📎 **แบบผลิตเพิ่มเติม** — ยังไม่มีไฟล์แนบ' + (pfCan() ? '\nAdmin: กดเพื่อแนบไฟล์ (PDF / รูป) — ส่วนที่ไม่มีในลิงก์แบบผลิต' : ''); }
+function pxChip(u, oid, x) {   /* การ์ดงาน (span + data-act) — V2.0.37: ขึ้นเสมอ ทางขวาของปุ่มแบบผลิต */
   if (!oid || !pxOk(u)) return '';
-  const v = pxInfo(oid), n = v ? v.n : 0, adm = pfCan();
-  if (!n && !adm) return '';
-  return '<span class="pfx"><span class="prd-snc' + (n ? ' x' : ' off pf') + '" role="button" tabindex="0" data-act="' + (adm ? 'pxOpen' : 'prdSnGo') + '"' + pxAt(oid, x) + ' data-u="' + (n ? esc(pfUrl(v.tok)) : '') + '"' + tipA(pxTip(n)) + '>' + icon('clip', 'xs') + ' แบบผลิตเพิ่มเติม' + (n ? ' (' + n + ')' : ' · แนบไฟล์') + '</span></span>';
+  const v = pxInfo(oid), n = v ? v.n : 0;
+  return '<span class="prd-snc x' + (n ? '' : ' no') + '" role="button" tabindex="0" data-act="pxOpen"' + pxAt(oid, x) + ' data-u="' + (n ? esc(pfUrl(v.tok)) : '') + '"' + tipA(pxTip(n)) + '>' + icon('clip', 'xs') + ' แบบผลิตเพิ่มเติม' + (n ? ' (' + n + ')' : '') + '</span>';
 }
-function pxBtn(u, oid, x) {   /* หน้าติ๊กงาน */
+function pxBtn(u, oid, x) {   /* หน้าติ๊กงาน — แถวเดียวกับ ดูแบบผลิต / แชร์ลิงก์ */
   if (!oid || !pxOk(u)) return '';
-  const v = pxInfo(oid), n = v ? v.n : 0, adm = pfCan();
-  if (!n && !adm) return '';
-  return '<span class="px-row"><button type="button" class="btn sm px-btn' + (n ? ' has' : '') + '" data-act="' + (adm ? 'pxOpen' : 'prdSnGo') + '"' + pxAt(oid, x) + ' data-u="' + (n ? esc(pfUrl(v.tok)) : '') + '"' + tipA(pxTip(n)) + '>' + icon('clip', 'sm') + ' แบบผลิตเพิ่มเติม' + (n ? ' (' + n + ')' : ' · แนบไฟล์') + '</button></span>';
+  const v = pxInfo(oid), n = v ? v.n : 0;
+  return '<button type="button" class="btn sm px-btn' + (n ? ' has' : '') + '" data-act="pxOpen"' + pxAt(oid, x) + ' data-u="' + (n ? esc(pfUrl(v.tok)) : '') + '"' + tipA(pxTip(n)) + '>' + icon('clip', 'sm') + ' แบบผลิตเพิ่มเติม' + (n ? ' (' + n + ')' : '') + '</button>';
 }
 on('pxOpen', (el) => {
   const oid = el.dataset.oid || ''; if (!oid) return;
-  if (!pfCan()) { const u = el.dataset.u || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
+  if (!pfCan()) { const u = el.dataset.u || ''; if (u) { try { window.open(u, '_blank', 'noopener'); } catch (e) { location.href = u; } } else toast('📎 ไม่มีไฟล์แนบ (แบบผลิตเพิ่มเติม)'); return; }
   if (PF.busy) { toast('กำลังแนบไฟล์ก่อนหน้าอยู่ — รอสักครู่', 'err'); return; }
   const b = prdBrief(oid) || ((PRD.det[oid] || {}).order) || {}, v = PX.m[oid] || {};
   PF = { oid, x: true, doc: el.dataset.doc || '', dep: el.dataset.dep || '', tok: v.tok || '', files: null, busy: 'กำลังโหลดรายการไฟล์…', err: '' };
