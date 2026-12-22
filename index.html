@@ -1624,7 +1624,9 @@ a.prd-mgo:hover{border-color:#A78BFA;text-decoration:none}a.prd-mgo.st-got{borde
 .h41 .no41{white-space:nowrap}
 @media (min-width:900px){.page-head.h41{flex-wrap:nowrap}.page-head.h41>div:first-child{flex:1 1 0;min-width:0}.page-head.h41>.row{flex:none;justify-content:flex-end}.page-head.h41 h1 .mono{font-size:.62em;vertical-align:1px}.page-head.h41 h1>.mono{display:inline-block;max-width:100%}.page-head.h41 h1 .mono .mono,.page-head.h41 h1 .no41{font-size:1em}
 .spn-wt.h41{flex-wrap:nowrap}.spn-wt.h41>div:first-child{flex:1 1 0;min-width:0}.spn-wt.h41>.spn-wa{flex:none;flex-wrap:nowrap}.spn-wt.h41 b.mono,.spn-wt.h41 b.prd-idl{font-size:15px}
-.sr-h.h41{flex-wrap:nowrap;align-items:flex-start}.sr-h.h41>b.prd-idl{flex:0 1 auto;min-width:0;font-size:15.5px}.sr-h.h41>.sr-st{flex:none}.sr-h.h41 .sr-st1{flex-wrap:nowrap}.sr-h.h41>.prd-rdb{flex:none}}
+.sr-h.h41{flex-wrap:nowrap;align-items:flex-start}.sr-h.h41>b.prd-idl{flex:0 1 auto;min-width:0;font-size:14.5px}.sr-h.h41>.sr-st{flex:none}.sr-h.h41 .sr-st1{flex-wrap:nowrap}.sr-h.h41>.prd-rdb{flex:none}}
+@media (min-width:900px) and (max-width:1099px){.sr-h.h41{flex-wrap:wrap}}
+@media (min-width:900px) and (max-width:1400px){.sr-h.h41>b.prd-idl{font-size:14px}.sr-h.h41 .prd-snc{font-size:12.5px;padding:5px 9px;gap:4px}.sr-h.h41 .prd-sncw,.sr-h.h41 .sr-st1{gap:5px}.sr-h.h41 .sr-st1>.badge{font-size:12.5px;padding-left:8px;padding-right:8px}}   /* V2.0.42: จอแคบ = ย่อเลข + ปุ่มลงนิด ปุ่มยังอยู่มุมขวา */
 /* V1.9.5: การ์ดงาน = grid · คอม: วันที่ | หัวงาน / รายละเอียด | > (เหมือนเดิม) · มือถือ (≤ 700 px): หัวงานเต็มความกว้างบนสุด แล้วค่อย วันที่ | รายละเอียด */
 a.spn-row.prd-qc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'due head go' 'due body go';row-gap:4px;align-items:start}
 a.spn-row.prd-qc>.spn-due{grid-area:due;align-self:stretch}
@@ -2058,7 +2060,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.41' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.42' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -5323,7 +5325,18 @@ function prdCalcDue(iso, n, sun) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(St
   while (k < n) { d.setDate(d.getDate() - 1); if (d.getDay() !== 0) k++; } if (d.getDay() === 0) d.setDate(d.getDate() - 1);
   return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 /* V1.7.3: วันติดตั้งเท่ากับที่ Production ใส่ = ใช้กำหนดจบที่ Production คิดแล้ว (ตรงกับเอกสาร · นับวันอาทิตย์ตามตั้งค่า) · Admin แก้วันติดตั้งใน SPN = คิดใหม่แบบเดียวกัน · lm = ปิดผิว */
-function prdDueOf(b, key) { const P = (b && b.pdue) || {}, x = key === 'paint' ? P.paint : key === 'lm' ? P.lm : (P.deps || {})[key]; if (!x) return ''; if (x.ov && x.d) return x.d;
+/* PSN V2.0.42 (ผู้ใช้ 22/12 “กำหนดวันไม่เหมือนกันในแต่ละรอบทำยังไง” → 1 เลข 1 กรอบ มีกำหนดจบของตัวเอง): Production V633 ส่งวันของแต่ละเลขมาใน pdue.deps['sp69122200102'] (ช่องเดิม ไม่ต้องมี SQL)
+   prdDueOf(งาน, แผนก, เลขที่) = วันของเลขนั้น · ไม่ได้ตั้ง = ของแผนก (เดิม) · ไม่ระบุเลข = เลขที่ยังไม่เสร็จที่ต้องจบก่อน · ไม่มีวันแยกเลย = เหมือนเดิมทุกอย่าง */
+function prdNk(no) { return String(no || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24); }
+function prdDueNo(b, key, no) { const x = no && key && key !== 'paint' && key !== 'lm' ? (((b && b.pdue) || {}).deps || {})[prdNk(no)] : null; return x && x.ov && x.d ? x.d : ''; }
+function prdDueNos(b, key) {   /* เลขที่ของแผนกที่ยังต้องดูวัน (ยังไม่เสร็จ · เสร็จหมด = ทุกเลข) */
+  const m = key && key !== 'paint' && key !== 'lm' ? ((b || {}).moDeps || {})[key] : null; if (!m) return [];
+  if (Array.isArray(m.nos) && m.nos.length) { const o = m.nos.filter((x) => x && +x.done < +x.n); return (o.length ? o : m.nos).map((x) => x.no); }
+  return m.nosL && m.nosL.length ? m.nosL : m.no ? [m.no] : [];
+}
+function prdDueMin(b, key) { const N = prdDueNos(b, key); if (!N.some((n) => prdDueNo(b, key, n))) return ''; return N.map((n) => prdDueNo(b, key, n) || prdDueDep(b, key)).filter(Boolean).sort((a, z) => prdDueKey(a).localeCompare(prdDueKey(z)))[0] || ''; }   /* '' = ไม่มีเลขไหนตั้งวันแยก */
+function prdDueOf(b, key, no) { return (no ? prdDueNo(b, key, no) : prdDueMin(b, key)) || prdDueDep(b, key); }
+function prdDueDep(b, key) { const P = (b && b.pdue) || {}, x = key === 'paint' ? P.paint : key === 'lm' ? P.lm : (P.deps || {})[key]; if (!x) return ''; if (x.ov && x.d) return x.d;
   const ip = P.install || b.installProd || ''; if (b.install && x.d && ip && b.install === ip) return x.d; return b.install ? prdCalcDue(b.install, x.n, P.sun) : (x.d || ''); }
 /* V1.7.3: กำหนดเสร็จใบปิดผิว = 📅 ของ Order จาก Production (Admin แก้ในใบ = ใช้ของ Admin · ไม่มี = วันในใบ) */
 function prdLmDue(d, admDue) { const h = (d && d.head) || {}; if (admDue) return h.due || ''; const b = d && d.oid ? prdBrief(d.oid) : null; return (b && prdDueOf(b, 'lm')) || h.due || ''; }
@@ -5389,8 +5402,9 @@ function prdRdH(g, done, pk) {   /* หัวรอบ (หน้าที่ด
 }
 function prdRdUnits(u, X) {   /* การ์ดของแผนก: หลายเลขที่ (SQL ส่วน 67) = 1 การ์ดต่อเลข */
   const R = prdRds(X); if (!R) return [u];
-  return R.map((r) => { const c = X.find((x) => x && x.no === r.no) || {}, cnt = { n: +c.n || 0, got: +c.got || 0, doing: +c.doing || 0, done: +c.done || 0 }, st = prdStFromCnt(cnt), al = r.lb === 'รอบ 1' && !prdRdM(r.no) ? ' ' + r.no + '-01' : '';
-    return Object.assign({}, u, { ref: u.oid + '::' + r.no, no: r.no, docNo: r.no, rd: r, cnt, st, sAt: c.at && c.at.at ? c.at : null, hold: st !== 'done' && c.h && +c.h.n ? c.h : null, pq: u.pq0 + ' ' + (r.no + al).toUpperCase(), meta: prdStg(u.k).t + ' · ' + cnt.n + ' รายการ' }); });
+  const b42 = prdBrief(u.oid) || {}, dk42 = prdDepId(u.k);   /* V2.0.42: กำหนดจบของแต่ละเลข */
+  return R.map((r, ri) => { const du = prdDueOf(b42, dk42, r.no), c = X.find((x) => x && x.no === r.no) || {}, cnt = { n: +c.n || 0, got: +c.got || 0, doing: +c.doing || 0, done: +c.done || 0 }, st = prdStFromCnt(cnt), al = r.lb === 'รอบ 1' && !prdRdM(r.no) ? ' ' + r.no + '-01' : '';
+    return Object.assign({}, u, { ref: u.oid + '::' + r.no, no: r.no, docNo: r.no, rd: r, ri, due: du || b42.install || '', dueL: du ? 'กำหนดจบ' : 'วันติดตั้ง', cnt, st, sAt: c.at && c.at.at ? c.at : null, hold: st !== 'done' && c.h && +c.h.n ? c.h : null, pq: u.pq0 + ' ' + (r.no + al).toUpperCase(), meta: prdStg(u.k).t + ' · ' + cnt.n + ' รายการ' }); });
 }
 function prdRdWork(k, oid, no, D) {   /* หน้าติ๊กของเลขหนึ่ง: ไปเลขอื่นของแผนกนี้ใน Order เดียวกัน */
   const dep = prdDepId(k), L = prdLive(D, dep), R = no ? prdRds(L) : null, I = ((D.stages || {}).mo || {}).ist || {}; if (!R) return '';
@@ -5692,17 +5706,18 @@ function prdDueBox(u, done) {
 /* PSN V2.0.7: กำหนดจบด่วนของ Order (Production ใส่ตอนส่ง · pdue.rush) — กล่องกำหนดที่เป็นวันนั้น = ป้าย ⚡ */
 function prdRushOf(oid) { const b = oid ? prdBrief(oid) : null, p = (b && b.pdue) || {}; return /^\d{4}-\d{2}-\d{2}$/.test(String(p.rush || '')) ? String(p.rush) : ''; }
 /* PSN V2.0.8: กำหนดจบรายส่วนที่ Production แก้ “เร็วกว่าปกติ” (ov · วันที่ < วันติดตั้ง ถอยตามจำนวนวันปกติ) = ⚡ ด่วน */
-function prdFastK(b, key) {
-  const P = (b && b.pdue) || {}, x = key === 'paint' ? P.paint : key === 'lm' ? P.lm : (P.deps || {})[key]; if (!x || !x.ov || !x.d) return false;
+function prdFastK(b, key, no) {
+  const P = (b && b.pdue) || {}, nx = no ? (prdDueNo(b, key, no) ? no : '') : (prdDueMin(b, key) ? prdDueNos(b, key).find((n) => prdDueNo(b, key, n) === prdDueMin(b, key)) || '' : '');   /* V2.0.42 */
+  const x = key === 'paint' ? P.paint : key === 'lm' ? P.lm : (P.deps || {})[nx ? prdNk(nx) : key]; if (!x || !x.ov || !x.d) return false;
   const ins = P.install || b.installProd || b.install || '', r = ins ? prdCalcDue(ins, x.n, P.sun) : '';
   return !!(r && prdDueKey(x.d) < prdDueKey(r));
 }
 function prdDueKOf(k) { return k === 'lm' || k === 'paint' ? k : prdIsDep(k) ? prdDepId(k) : ''; }
-function prdFastAt(b, d) { const P = (b && b.pdue) || {}; return ['lm', 'paint'].concat(Object.keys(P.deps || {})).some((k) => prdFastK(b, k) && prdDueKey(prdDueOf(b, k)) === prdDueKey(d)); }
+function prdFastAt(b, d) { const P = (b && b.pdue) || {}; return ['lm', 'paint'].concat(Object.keys(P.deps || {}).filter((k) => !/\d{6}/.test(k))).some((k) => prdFastK(b, k) && prdDueKey(prdDueOf(b, k)) === prdDueKey(d)); }
 function prdRushIs(u) {
   const b = u ? prdBrief(u.oid || u.job) : null; if (!b) return false;
   const r = prdRushOf(b.oid); if (r && prdDueKey(r) === prdDueKey(u.due)) return true;   /* วันด่วนรวม (V2.0.7) */
-  const dk = prdDueKOf(u.k); return !!(dk && prdFastK(b, dk) && prdDueKey(prdDueOf(b, dk)) === prdDueKey(u.due));
+  const dk = prdDueKOf(u.k); const un = u.rd ? u.rd.no : ''; return !!(dk && prdFastK(b, dk, un) && prdDueKey(prdDueOf(b, dk, un)) === prdDueKey(u.due));
 }
 function prdDays(s) { const k = prdDueKey(s); if (k === '9999-99-99') return null; const t = new Date();
   return Math.round((Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
@@ -5719,8 +5734,15 @@ function prdNextBtn(k, ref, oid, T) {
     tipA('แตะครั้งเดียว = รายการที่ยังค้างเลื่อนไปขั้น “' + lb + '” · กดผิด แตะปุ่ม “' + lb + '” ด้านล่างซ้ำเพื่อยกเลิก') + '>' + icon('play') + '<span>ขั้นต่อไป: ' + lb + '</span><span class="sub">(' + n + ' รายการ)</span></button>';
 }
 /* รายการงานของสถานี: แบ่งกลุ่มตามวันกำหนด */
-function prdDg(u) { const n = prdDays(u.due); return n == null ? 'none' : n < 0 ? 'late' : n <= 1 ? 'soon' : n <= 7 ? 'week' : 'far'; }
+function prdDg(u) { const n = prdDays(u.gd != null ? u.gd : u.due);   /* V2.0.42: gd = วันของชุด (หลายรอบของ Order เดียวกัน) */ return n == null ? 'none' : n < 0 ? 'late' : n <= 1 ? 'soon' : n <= 7 ? 'week' : 'far'; }
 const PRD_DG = { late: ['alert', 'เลยกำหนดแล้ว — ทำก่อน'], soon: ['clock', 'วันนี้ – พรุ่งนี้'], week: ['calendar', 'ภายใน 7 วัน'], far: ['calendar', 'มากกว่า 7 วัน'], none: ['info', 'ยังไม่รู้วันกำหนด'] };
+/* PSN V2.0.42 (ผู้ใช้ 22/12 “ถ้ามีหลายรอบต้องแทรกอยู่ใกล้กัน ห้ามแยกคนละแถว … รอบ 3 ก็ต้องมาต่อรอบ 2 ถึงจะมี Order อื่นมาก่อน”)
+   ทุกเลขของ Order เดียวกันในแผนก = ติดกันเสมอ เรียงรอบ 1 → ล่าสุด · ตำแหน่งของชุด = รอบที่ต้องจบก่อนในรายการนั้น · แต่ละกรอบขึ้นวันของตัวเอง */
+function prdRdNear(L) {
+  const A = {}; L.forEach((u) => { if (!u.rd) return; const a = A[u.oid]; if (!a) A[u.oid] = { d: u.due, n: String(u.no) }; else { if (prdDueKey(u.due) < prdDueKey(a.d)) a.d = u.due; if (String(u.no) < a.n) a.n = String(u.no); } });
+  return L.map((u) => { const a = u.rd ? A[u.oid] : null; return Object.assign({}, u, { gd: a ? a.d : u.due, gn: a ? a.n : String(u.no), go: a ? String(u.oid) : '' }); })
+    .sort((a, b) => prdDueKey(a.gd).localeCompare(prdDueKey(b.gd)) || a.gn.localeCompare(b.gn) || a.go.localeCompare(b.go) || (+a.ri || 0) - (+b.ri || 0) || String(a.no).localeCompare(String(b.no)));
+}
 function prdDgHead(gk, rows) { const n = rows.filter((u) => prdDg(u) === gk).length, x = PRD_DG[gk]; return '<div class="prd-dg g-' + gk + '" data-g="' + gk + '">' + icon(x[0], 'sm') + '<span>' + x[1] + '</span><span class="n">' + n + ' งาน</span></div>'; }
 /* ความคืบหน้าต่อแผนก (prd_orders.mo_prog) */
 function prdPg(D, dep) { const p = ((((D || {}).order || {}).moProg) || {})[dep || '']; return p && typeof p === 'object' ? p : {}; }
@@ -6158,7 +6180,7 @@ function prt29Sheet(D, dep, x0) {   /* ใบ 1 เลขที่ → { b เ�
     nt: (l) => (l.was != null ? '<div class="sm">Admin แก้จำนวน · เดิม ' + l.was + '</div>' : '') + (l.an ? '<div class="sm">หมายเหตุ: ' + E(l.an) + '</div>' : ''),
     st: (l) => (any ? prtSt(l.st, l.h) : '<td><span class="ck"></span></td>') };
   const grp = x0.grp || prdDepGrp(dep), label = x0.label || prdDepName(dep), g286 = grp && grp !== 'สั่งตัด' && grp !== 'สั่งทำ' ? grp : '', iso2 = (a, b) => (!a ? b : !b ? a : a < b ? a : b);
-  let due = '', inst = ''; oids.forEach((p) => { const y = prdBrief(p) || {}, P = (p === oid && o.due && Object.keys(o.due).length ? o.due : y.pdue) || {}; due = iso2(due, prdDueOf(y, dep) || ''); if (P.show && y.install) inst = iso2(inst, y.install); });
+  let due = '', inst = ''; oids.forEach((p) => { const y = prdBrief(p) || {}, P = (p === oid && o.due && Object.keys(o.due).length ? o.due : y.pdue) || {}; due = iso2(due, prdDueOf(y, dep, x0.no) || ''); if (P.show && y.install) inst = iso2(inst, y.install); });
   due = due || x0.due || '';
   const iid = o.iid || '', b = prdBrief(oid) || {}, lot = (t, v, sm) => '<div class="lot"><span>' + t + ' :</span><b' + (v ? '' : ' class="dot"') + '>' + E(v || '') + '</b>' + (sm || '') + '</div>';
   const brand = PRT_BRAND + '<div>วันที่ออกเอกสาร ' + E(prtD(+x0.at || x0.at)) + '</div>' + (+x0.upd ? '<div>แก้ล่าสุด ' + E(prtDT(+x0.upd)) + '</div>' : '');
@@ -6208,7 +6230,7 @@ function prtDepOld(D, dep, rest, R, no) {   /* rest = เฉพาะราย�
   const o = D.order, oid = o.oid, E = esc, k = dep ? 'd.' + dep : 'mo', W = prdWork(k, oid + (dep && no ? '::' + no : ''), D); if (!W) return null;
   const b = prdBrief(oid) || {}, P = (o.due && Object.keys(o.due).length ? o.due : b.pdue) || {}, HM = prdHoldMap(D, 'mo', ''), byK = {}; W.items.forEach((x) => { byK[x.key] = x; });
   const live = rest || prdLive(D, dep, no);
-  const w0 = dep ? prdWdOf(D, dep, no) : null, w = rest && w0 ? { bars: (w0.bars || []).filter((y) => !R.some((z) => (z.bars || []).some((q) => prtUp(q.buy) === prtUp(y.c)))), raw: [] } : w0, pg = prdPg(D, dep), dno = rest ? (rest.find((i) => i.no && !R.some((z) => z.no === i.no)) || {}).no || '' : W.docNo || '', mates = w && w.mc > 1 && dno ? prdList().filter((y) => ((y.moDeps || {})[dep] || {}).no === dno).sort((a, z) => String(a.oid).localeCompare(String(z.oid))) : [], due = dep ? prdDueOf(b, dep) : '', inst = P.show && b.install ? b.install : '';
+  const w0 = dep ? prdWdOf(D, dep, no) : null, w = rest && w0 ? { bars: (w0.bars || []).filter((y) => !R.some((z) => (z.bars || []).some((q) => prtUp(q.buy) === prtUp(y.c)))), raw: [] } : w0, pg = prdPg(D, dep), dno = rest ? (rest.find((i) => i.no && !R.some((z) => z.no === i.no)) || {}).no || '' : W.docNo || '', mates = w && w.mc > 1 && dno ? prdList().filter((y) => ((y.moDeps || {})[dep] || {}).no === dno).sort((a, z) => String(a.oid).localeCompare(String(z.oid))) : [], due = dep ? prdDueOf(b, dep, no || (W.rds ? '' : dno)) : '', inst = P.show && b.install ? b.install : '';
   const label = dep ? prdDepName(dep) : 'สั่งทำ (ยังไม่แยกแผนก)', grp = dep ? prdDepGrp(dep) : '', iid = o.iid || '', lot = o.lot || '';
   const h1 = grp && grp !== 'สั่งตัด' && grp !== 'สั่งทำ' ? 'ใบสั่งงาน · ' + E(grp) : 'ใบสั่งตัด / สั่งทำ';
   let B = '<div class="top"><div><h1>' + h1 + (w && w.mc > 1 ? ' <span class="mcb">ใบรวม ' + w.mc + ' Order</span>' : '') + '</h1><div class="depb">ส่งเข้า: ' + E(label) + '</div>' + (due ? '<div class="dueb"><span>กำหนดจบ</span>' + E(prtD(due)) + '</div>' : '') +
@@ -6343,12 +6365,11 @@ route(/^\/prd\/orders$/, 'prd', () => {
     const cntF = (x) => U.filter((u) => x === 'all' || (x === 'done') === prdUnitDone(u)).length;
     const chips = [['todo', 'ยังไม่เสร็จ'], ['done', lt === 'lm' ? 'เสร็จแล้ว (14 วัน)' : 'เสร็จแล้ว'], ['all', 'ทั้งหมด']]
       .map((x) => '<button class="fchip ' + (f === x[0] ? 'on' : '') + '" aria-pressed="' + (f === x[0]) + '" data-act="prdF" data-t="' + lt + '" data-f="' + x[0] + '"' + tipA(spnTip(x[0] === 'done' && lt === 'lm' ? 'f_done_lm' : 'f_' + x[0])) + '>' + x[1] + ' <span class="n">' + cntF(x[0]) + '</span></button>').join('');
-    const rows = U.filter((u) => f === 'all' || (f === 'done') === prdUnitDone(u))
-      .sort((a, b) => prdDueKey(a.due).localeCompare(prdDueKey(b.due)) || String(a.no).localeCompare(String(b.no)));
+    const rows = prdRdNear(U.filter((u) => f === 'all' || (f === 'done') === prdUnitDone(u)));   /* V2.0.42 */
     body = '<div class="prd-flt"><div class="chips">' + chips + '</div><span class="xs muted">เรียงตามวันกำหนด (ใกล้สุดก่อน)' + (f === 'todo' ? ' · แบ่งกลุ่ม เลยกำหนด / วันนี้–พรุ่งนี้ / 7 วัน' : '') + ' · แตะเพื่อดูรายการและติ๊กสถานะ</span></div>' +
       '<div class="spn-list">' + (rows.length ? rows.map((u, ix) => { const done = prdUnitDone(u), gk = f === 'todo' ? prdDg(u) : '';   /* V1.8.5: หัวกลุ่มวันกำหนด */
         return (gk && (!ix || prdDg(rows[ix - 1]) !== gk) ? prdDgHead(gk, rows) : '') + '<a class="spn-row prd-qc st-' + (done ? 'done' : (u.st || 'sent')) + (u.hold ? ' st-hold' : '') + '" href="' + prdWHref(u.k, u.ref) + '" data-pq="' + esc(u.pq) + '"' + (gk ? ' data-g="' + gk + '"' : '') + '>' + prdDueBox(u, done) +
-          '<span class="sr-h' + (u.rd || / \+ /.test(u.docNo || '') ? ' h41' : '') + '">' + prdIdl(u.docNo, u.lot, u.iid, u.job) + prdRdB(u.rd) + folMark(u.oid) + '<span class="sr-st"><span class="sr-st1">' + prdBadge(u.k, u.st) + (u.sns ? prdSnChipM(u.sns, u.docNo, prdStg(u.k).t) : prdSnChip(u.sn, prdOno(u.iid, u.job), { oid: u.oid, doc: u.docNo || '', dep: prdStg(u.k).t })) + '</span>' + (u.rd ? (u.st === 'sent' ? '' : prdTmB(u.sAt)) : prdStTmH(u.oid, u.k, u.st)) + '</span></span><span class="sr-b">' +   /* V1.9.5: หัวงานเป็นลูกตรงของการ์ด (จัดวางด้วย grid) · 📐 แบบผลิต + แชร์ */   /* V1.9.4: เลขที่เอกสาร / LOT / Item ID */
+          '<span class="sr-h h41">' + prdIdl(u.docNo, u.lot, u.iid, u.job) + prdRdB(u.rd) + folMark(u.oid) + '<span class="sr-st"><span class="sr-st1">' + prdBadge(u.k, u.st) + (u.sns ? prdSnChipM(u.sns, u.docNo, prdStg(u.k).t) : prdSnChip(u.sn, prdOno(u.iid, u.job), { oid: u.oid, doc: u.docNo || '', dep: prdStg(u.k).t })) + '</span>' + (u.rd ? (u.st === 'sent' ? '' : prdTmB(u.sAt)) : prdStTmH(u.oid, u.k, u.st)) + '</span></span><span class="sr-b">' +   /* V1.9.5: หัวงานเป็นลูกตรงของการ์ด (จัดวางด้วย grid) · 📐 แบบผลิต + แชร์ */   /* V1.9.4: เลขที่เอกสาร / LOT / Item ID */
             '<span class="sr-j">' + (u.mu ? '<span class="badge t-violet">ใบรวม ' + u.mu + ' Order</span> ' : '') + esc(u.title) + (!u.iid || u.iid === u.job || u.mu ? '' : (u.title ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(u.job) + '</span>') + (u.adm ? ' ' + prdAdmTag() : '') + '</span>' +
             '<span class="sr-m">' + esc(u.meta) + '</span>' + (u.note ? '<span class="prd-anote small">' + icon('edit', 'xs') + ' ' + esc(u.note) + '</span>' : '') +
             (u.warn ? '<span class="sr-w">' + esc(u.warn) + '</span>' : '') + prdHoldSum(u.hold) +
@@ -6673,7 +6694,7 @@ function prdWork(k, ref, D) {
       if (!live.length) return null;
       const sec = { cut: 'รหัสสั่งตัด', glass: 'กระจก', sheet: 'งานตัดแผ่น / อื่น ๆ', other: 'สั่งทำอื่น ๆ', bom: 'ไส้ใน AX (เบิก)' };
       const dno = (live.find((i) => i.no) || {}).no || '';   /* V1.4: เลขที่เอกสารของแผนก (RM / SP-… จาก Production) */
-      const ddw = dep ? prdDueOf(b, dep) : '';   /* V1.5 */
+      const ddw = dep ? prdDueOf(b, dep, nor || (prdRds(live) ? '' : dno)) : '';   /* V1.5 · V2.0.42: ของเลขที่นี้ */
       W.wd = dep ? prdWdOf(D, dep, nor) : null; W.wdNo = dno; W.rds = dep && !nor ? prdRds(live) : null; W.rd = nor ? (prdRds(prdLive(D, dep)) || []).find((r) => r.no === nor) || null : null;   /* V2.0.39 */   /* V1.8.1: รายการเบิกของแผนก */
       Object.assign(W, { no: dno || W.no, docNo: dno, due: ddw || b.install || '', dueL: ddw ? 'กำหนดจบ' : 'วันติดตั้ง', meta: (k === 'mo' ? 'ใบรายการสั่งทำ' : prdStg(k).t) + ' · ' + live.length + ' รายการ · ออกเอกสาร ' + fmtDT(o.moAt),
         st: prdStFromCnt(live.reduce((c, i) => { const t = (ist(g.ist)[i.key] || {}).st; c.n++; if (t && c[t] != null) c[t]++; return c; }, { n: 0, got: 0, doing: 0, done: 0 })),
@@ -6727,7 +6748,7 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
       (uiRole() === 'admin' ? '<button class="btn sm" data-act="prdDropUndo" data-oid="' + esc(oid) + '" data-key="' + esc(i.key) + '">' + icon('undo', 'sm') + ' กู้คืน</button>' : '') + '</div>').join('') +
     (uiRole() === 'admin' ? '' : '<div class="xs muted" style="margin-top:6px">กดผิด → ติดต่อ Admin ให้กู้คืน</div>') + '</div></div>' : '';
   const head = '<div class="card spn-wh st-' + (W.st || 'sent') + '"><div class="card-b">' +
-    '<div class="spn-wt' + (W.rds || W.rd ? ' h41' : '') + '"><div>' + prdIdl(W.rds || W.docNo, W.lot, W.iids || D.order.iid, oid) + prdRdB(W.rd) + (prdIsDep(k) ? prt29PrH(D, prdDepId(k), nor) : '') + ' ' + prdBadge(k, W.st) + (W.rd ? (W.st === 'sent' ? '' : prdTmB(prdTmAt(null, W.st, ((D.stages || {}).mo || {}).ist, W.items.map((i) => i.key)))) : prdStTmH(oid, k, W.st)) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
+    '<div class="spn-wt h41"><div>' + prdIdl(W.rds || W.docNo, W.lot, W.iids || D.order.iid, oid) + prdRdB(W.rd) + (prdIsDep(k) ? prt29PrH(D, prdDepId(k), nor) : '') + ' ' + prdBadge(k, W.st) + (W.rd ? (W.st === 'sent' ? '' : prdTmB(prdTmAt(null, W.st, ((D.stages || {}).mo || {}).ist, W.items.map((i) => i.key)))) : prdStTmH(oid, k, W.st)) + (W.off ? ' <span class="badge t-gray">ยกเลิก / ไม่อยู่ในรอบล่าสุด</span>' : '') + '<div class="small">' + (W.mu ? '<span class="badge t-violet">ใบรวม ' + W.mu + ' Order</span> ' : '') + esc(W.title && W.title !== oid ? W.title : '') + (D.order.iid && D.order.iid !== oid && !W.mu ? (W.title && W.title !== oid ? ' · ' : '') + '<span class="xs muted mono prd-oid0">' + esc(oid) + '</span>' : '') + '</div><div class="xs muted">' + esc(W.meta) + '</div></div>' +
       '<span class="spn-wa">' + folBtn(oid) + (k !== 'cut' ? '<button type="button" class="btn sm prd-jobb" data-act="prdJobPrint" data-oid="' + esc(oid) + '" data-k="' + esc(k) + '" data-ref="' + esc(ref) + '"' + tipA('เปิดใบงานนี้ในแท็บใหม่ — ดู / พิมพ์ซ้ำได้ (เผื่อใบกระดาษหาย)') + '>' + icon('print', 'sm') + ' ดู / พิมพ์ใบงาน</button>' : '') + '<a class="btn sm" href="#/prd/o/' + encodeURIComponent(oid) + '" data-act="prdGoDoc" data-oid="' + esc(oid) + '" data-t="' + k + '"' + tipA(spnTip('doc')) + '>' + icon('file', 'sm') + ' เอกสารทั้งงาน</a></span></div>' +
     '<div class="spn-wd">' + prdDueBox(u, W.st === 'done') + '<div class="spn-wp"><div class="spn-wp-h"><span>ความคืบหน้า · เสร็จ <b class="n">' + W.cnt.done + '/' + W.cnt.n + '</b> รายการ' + tipI(spnTip('prog'), 'ความคืบหน้า') + '</span><b>' + prdPct(W.cnt, W.st) + '%</b></div>' + prdBar(W.cnt, true, W.st) +
       '<div class="spn-lg"><span><i class="b-done"></i>เสร็จ <b>' + W.cnt.done + '</b></span><span><i class="b-doing"></i>กำลังทำ <b>' + W.cnt.doing + '</b></span><span><i class="b-got"></i>รับงาน <b>' + W.cnt.got + '</b></span><span>ยังไม่รับ <b>' + (W.cnt.n - W.cnt.done - W.cnt.doing - W.cnt.got) + '</b></span>' + (nHold ? '<span class="lg-hold">⏸ รอ <b>' + nHold + '</b></span>' : '') + '</div></div></div>' +
@@ -6745,7 +6766,7 @@ route(/^\/prd\/w\/(lm|cut|paint|mo|d\.[a-z0-9]{1,24})\/(.+)$/, 'prd', (m) => {
     : '<div class="card"><div class="card-b small muted">' + icon('lock', 'sm') + ' ' + (W.off ? 'ใบนี้ยกเลิก / ไม่อยู่ในรอบที่แผนส่งล่าสุด — ติ๊กไม่ได้' : (prdMyRo() ? 'บัญชีนี้ติดตามอย่างเดียว — ดูได้ แต่ติ๊กสถานะ / ติดป้ายรอไม่ได้' : 'ดูอย่างเดียว — งาน' + prdStg(k).t + 'ไม่ใช่ส่วนงานของบัญชีนี้ (Admin ตั้งได้ที่หน้าบัญชีผู้ใช้)')) + '</div></div>';
   const wdBox = W.wd ? '<details class="card prd-wdc" data-prdtg="' + esc('wdo|' + wk) + '"' + (PRD['wdo|' + wk] ? ' open' : '') + '><summary>' + icon('layers', 'sm') + ' <b>รายการเบิก — วัตถุดิบที่ต้องใช้</b><span class="xs muted">' + esc(prdWdSum(W.wd)) + (W.wd.mc > 1 ? ' · ใบรวม ' + W.wd.mc + ' Order' : '') + ' · กดดู</span>' + prdWdTag(PG5, W.wd) + icon('chevRight', 'sm chev') + '</summary>' +
     prdWdHtml(W.wd, W.wdNo, dep5 ? { no: nor, oid, dep: dep5, pg: PG5, can: can && !!dep5, lk: W.st === 'sent' } : null) + '</details>' : '';   /* V1.8.1 · V1.8.5: ติ๊กตัด / เบิกครบ / เศษ / พิมพ์ · จำว่ากางไว้ */
-  const h41 = !!(W.rds || W.rd);   /* V2.0.41 */
+  const h41 = true;   /* V2.0.41 · V2.0.42: ทุกงาน (เลขเดียวด้วย — Order 1116) */
   return { nav: '#/prd/orders', html: (h41 ? (h) => h.replace('class="page-head"', 'class="page-head h41"') : (h) => h)(pageHead(esc(prdStg(k).doc) + ' · ' + '<span class="mono">' + (W.rds ? W.rds.map((r) => '<span class="no41">' + esc(r.no) + '</span>').join(' + ') : esc(W.no)) + '</span>', '', (W.sns ? prdSnBtnM(W.sns, W.no, prdStg(k).t) : prdSnBtn(D.order, { doc: W.no, dep: prdStg(k).t })) + back)) + head + prdMgWork(k, oid, nor) + (nor ? prdRdWork(k, oid, nor, D) : '') + wdBox + list + drop + bar };
 });
 on('prdLtGo', (el) => { PRD.lt = el.dataset.t; go('#/prd/orders'); });
@@ -7282,7 +7303,7 @@ function planDepLb(id, lb) { const t = String(lb || prdDepName(id) || id), sc = 
 function planMo(x, b) {
   const pi = x.planIn || {}, nn = x.none || {}, out = [], seen = {};
   Object.keys((b && b.moDeps) || {}).forEach((id) => { const c = prdDepCnt(b, id); if (!+c.n) return; seen[id] = 1;
-    out.push(planSt(x.oid, id ? 'd.' + id : 'mo', prdStFromCnt(c), c, planDue(x, id), id ? planDepLb(id, '').replace(/^\S+ /, '') : 'สั่งทำ (ไม่แยกแผนก)').replace('class="pl-cell">', 'class="pl-cell"><div class="pl-dep">' + esc(id ? planDepLb(id, b.moDeps[id].name) : '🔧 ไม่แยกแผนก') + '</div>')); });
+    out.push(planSt(x.oid, id ? 'd.' + id : 'mo', prdStFromCnt(c), c, prdDueMin(b, id) || planDue(x, id), id ? planDepLb(id, '').replace(/^\S+ /, '') : 'สั่งทำ (ไม่แยกแผนก)').replace('class="pl-cell">', 'class="pl-cell"><div class="pl-dep">' + esc(id ? planDepLb(id, b.moDeps[id].name) : '🔧 ไม่แยกแผนก') + '</div>')); });
   (Array.isArray(pi.deps) ? pi.deps : []).forEach((d) => { if (!d || !d.id || seen[d.id]) return; seen[d.id] = 1;
     out.push(planChip(x.oid, 'd.' + d.id, 'no', 'ยังไม่ส่ง', (d.label || d.id) + ' — มีงาน (จาก Production) แต่แผนยังไม่ได้ส่งเข้า PSN', planDue(x, d.id), true).replace('class="pl-cell">', 'class="pl-cell"><div class="pl-dep">' + esc(planDepLb(d.id, d.label)) + '</div>')); });
   if (+pi.miss > 0) out.push(planChip(x.oid, 'mo', 'no', '⚠ ไม่มีแผนก ' + pi.miss, 'งานสั่งตัด / สั่งทำ ' + pi.miss + ' รายการยังไม่มีแผนก — แผนต้องตั้งแผนกใน Production ก่อนส่ง', '', true));
@@ -7386,7 +7407,7 @@ function planWaitI(x, b) {
   if (sl[pk]) W.push('สี — ' + sl[pk] + (pk === 'doing' && b ? ' ' + prdPct(b.paintCnt, 'doing') + '%' : '') + dd((b && b.paintDue) || planDue(x, 'paint')));
   const seen = {};
   Object.keys((b && b.moDeps) || {}).forEach((id) => { const c = prdDepCnt(b, id); if (!+c.n) return; seen[id] = 1; const st = prdStFromCnt(c);
-    if (st !== 'done') W.push(String((b.moDeps[id] || {}).name || prdDepName(id) || id) + ' — ' + sl[st] + (st === 'doing' ? ' ' + prdPct(c, st) + '%' : '') + dd(planDue(x, id))); });
+    if (st !== 'done') W.push(String((b.moDeps[id] || {}).name || prdDepName(id) || id) + ' — ' + sl[st] + (st === 'doing' ? ' ' + prdPct(c, st) + '%' : '') + dd(prdDueMin(b, id) || planDue(x, id))); });
   (Array.isArray(pi.deps) ? pi.deps : []).forEach((d) => { if (d && d.id && !seen[d.id]) { seen[d.id] = 1; W.push(String(d.label || d.id) + ' — ' + sl.no + dd(planDue(x, d.id))); } });
   if (+pi.miss > 0) W.push('สั่งตัด / สั่งทำ ' + pi.miss + ' รายการยังไม่มีแผนก — แผนต้องตั้งแผนกใน Production');
   const u = planSup(x, b), st = PLAN_PST[p.st] ? p.st : 'wait', sk = p.d ? prdDueKey(p.d) : '9999-99-99';
@@ -7642,7 +7663,7 @@ function bkInsSecs(b, nk) {
   const lmN = (b.lmL && +b.lmL.n) || +b.lm || 0;
   if (lmN) { const ov = !!((P.lm || {}).ov); out.push({ k: 'lm', t: 'ปิดผิว (ใบปิดผิว)', o: prdDueOf(b, 'lm') || '', n: prdDueOf(b2, 'lm') || '', fix: ov, done: +b.lm > 0 && +b.lmDone >= +b.lm }); }
   if (+b.cutNColors > 0) { const pd = prdPaintDue(b), pd2 = prdPaintDue(b2); out.push({ k: 'paint', t: 'งานสี (ใบส่งทำสี)', o: pd.d || '', n: pd2.d || '', fix: pd.src === 'adm' || !!((P.paint || {}).ov), done: b.paintSt === 'done' }); }
-  Object.keys(b.moDeps || {}).forEach((id) => { const m = b.moDeps[id] || {}; if (!+m.n) return; const ov = !!(((P.deps || {})[id] || {}).ov);
+  Object.keys(b.moDeps || {}).forEach((id) => { const m = b.moDeps[id] || {}; if (!+m.n) return; const ov = !!(((P.deps || {})[id] || {}).ov) || (!!prdDueMin(b, id) && prdDueNos(b, id).every((n) => prdDueNo(b, id, n)));
     out.push({ k: 'd:' + id, t: m.name || prdDepName(id) || 'สั่งตัด / สั่งทำ', o: prdDueOf(b, id) || b.install || '', n: prdDueOf(b2, id) || nk || '', fix: ov, done: +m.done >= +m.n }); });
   return out;
 }
@@ -8346,7 +8367,7 @@ function rem213Rows() {
     const st = prdStaOf(b);
     if (+b.lm > 0 && st.lm !== 'done') add('lm', 'ปิดผิว', b.lmDue || prdDueOf(b, 'lm'));
     if (prdHasPaint(b) && st.paint !== 'done') { const pd = prdPaintDue(b); if (pd.src !== 'def') add('paint', 'สี', pd.d); }   /* ค่าสำรอง (ต้องเข้าแผนกสี) ไม่ใช่กำหนดจบ */
-    Object.keys(b.moDeps || {}).forEach((id) => { if (!id) return; const c = prdDepCnt(b, id); if (!+c.n || prdStFromCnt(c) === 'done') return; add('d.' + id, prdDepName(id), prdDueOf(b, id)); });
+    Object.keys(b.moDeps || {}).forEach((id) => { if (!id) return; const c = prdDepCnt(b, id); if (!+c.n || prdStFromCnt(c) === 'done') return; const N42 = prdDueMin(b, id) ? prdDueNos(b, id) : []; if (N42.length > 1) N42.forEach((n) => add('d.' + id, prdDepName(id), prdDueOf(b, id, n))); else add('d.' + id, prdDepName(id), prdDueOf(b, id)); });
   });
   return { from: k0, rows: Object.keys(by).sort().map((d) => ({ d, n: by[d].n, p: Object.keys(by[d].p).sort((a, b) => (ord[a] - ord[b]) || a.localeCompare(b)).map((lb) => [String(lb).slice(0, 80), by[d].p[lb]]) })) };
 }
