@@ -2053,7 +2053,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.39' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.40' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -2316,6 +2316,7 @@ async function reload() {
   st.settings.rates = st.settings.rates || {};
   st.settings.pay = Object.assign({}, DEFAULT_PAY, st.settings.pay || {});
   st.signups = st.signups || [];
+  if (APP_KIND === 'spn' && Array.isArray(st.prd)) { try { await prdNosFill(st.prd); } catch (e) { if (e && e.code === 'session') throw e; } }   /* PSN V2.0.40 */
   DB = st;
   return changed;
 }
@@ -5358,6 +5359,20 @@ function prdRds(L) {
   return X.sort((a, z) => (a.b < z.b ? -1 : a.b > z.b ? 1 : a.r - z.r)).map((x) => ({ no: x.no, lb: x.m || B[x.b] > 1 ? 'รอบ ' + x.r : '' }));
 }
 const prdRdNo = (R) => R.map((r) => r.no).join(' + ');
+/* PSN V2.0.40 (ผู้ใช้ 22/12 “ก่อนกดมันต้องขึ้นเหมือนไส้ใน SP-691222-001-01 + SP-691222-001-02”): Server ที่ยังไม่รัน SQL ส่วน 67 ส่งมาแค่เลขล่าสุด (-02)
+   = อ่านเลขทุกใบจากเอกสารของ Order นั้น (อ่านอย่างเดียว · เฉพาะแผนกที่เลขล่าสุดเป็นรอบ 2 ขึ้นไป) ก่อนแสดงรายการ · จำไว้จนกว่างานของ Order เปลี่ยน · รัน SQL แล้ว (มี nos) = ไม่ต้องอ่าน */
+const NOS40 = { m: {}, bad: 0 };
+async function prdNosFill(P) {
+  const Q = {};
+  P.forEach((b) => Object.keys(b.moDeps || {}).forEach((id) => { const m = b.moDeps[id], x = m && !m.nos && +m.n > 1 ? prdRdM(m.no) : null; if (!id || !x || +x[2] < 2) return;
+    const s = [m.no, m.n, b.moAt || ''].join('|'), c = NOS40.m[b.oid + '|' + id]; if (c && c.s === s) m.nosL = c.L; else (Q[b.oid] || (Q[b.oid] = [])).push({ id, m, s, c }); }));
+  const O = Object.keys(Q); if (!O.length) return;
+  const one = async (oid) => { let D = null; try { D = await rpc('cn_prd_order', { p_oid: oid }); } catch (e) { if (e && e.code === 'session') throw e; }
+    Q[oid].forEach((q) => { const L = D ? Array.from(new Set(prdLive(D, q.id).map((i) => String(i.no || '').trim()).filter(Boolean))) : null;
+      if (L) { NOS40.m[oid + '|' + q.id] = { s: q.s, L }; q.m.nosL = L; } else if (q.c) q.m.nosL = q.c.L; });
+    if (!D && NOS40.bad++ < 3) ST212.sig = ''; };   /* อ่านไม่ได้ = รอบเช็กถัดไปลองใหม่ (ไม่เกิน 3 ครั้ง) */
+  await Promise.race([(async () => { for (let i = 0; i < O.length; i += 4) await Promise.all(O.slice(i, i + 4).map(one)); })(), new Promise((r) => setTimeout(r, 6000))]);
+}
 const prdRdB = (r) => (r && r.lb ? ' <span class="prd-rdb"' + tipA('แผนลงใบสั่งตัด / สั่งทำของแผนกนี้หลายรอบ — 1 เลขที่ = 1 กรอบ') + '>' + esc(r.lb) + '</span>' : '');
 function prdRdIx(R, i) { const n = String((i && i.no) || '').trim(), x = R.findIndex((r) => r.no === n); return x < 0 ? R.length : x; }   /* รายการไม่มีเลขที่ = ท้ายสุด */
 function prdRdG(R, L) {   /* แบ่งรายการตามรอบ (ลำดับในรอบเดิม) */
@@ -5652,7 +5667,7 @@ function prdUnits(k) {
       Object.assign(u, { due: prdPaintD(b), dueL: prdPaintL(b, 1), meta: (+b.cutNColors || 0) + ' สี · ' + prdQty(b.cutPcs) + ' ชิ้น · รวม ' + prdM2(b.cutM2) + ' ตร.ม.',
         warn: lc && cs !== 'done' && st !== 'done' ? 'งานตัด: ' + PRD_STG.cut.st[cs][0] + ' (' + prdPct(b.cutCnt, cs) + '%) — ชิ้นทำสียังมาไม่ครบ' : '' }); }
     if (k === 'mo') Object.assign(u, { due: b.install || '', dueL: 'วันติดตั้ง', meta: 'ใบรายการสั่งทำ (ยังไม่แยกแผนก) · ' + cnt.n + ' รายการ' });
-    if (prdIsDep(k)) { const dn = ((b.moDeps || {})[prdDepId(k)] || {}).no || ''; u.pq0 = u.pq + (b.lot ? ' ' + String(b.lot).toUpperCase() : ''); u.nos = ((b.moDeps || {})[prdDepId(k)] || {}).nos || null;   /* V2.0.39 */   /* V1.4: เลขที่เอกสารของแผนก */
+    if (prdIsDep(k)) { const mz = (b.moDeps || {})[prdDepId(k)] || {}, r40 = !mz.nos && mz.nosL ? prdRds(mz.nosL) : null, dn = r40 ? prdRdNo(r40) : mz.no || '';   /* V2.0.40: หลายเลข = ขึ้นทุกเลขเหมือนหน้าข้างใน */ u.pq0 = u.pq + (b.lot ? ' ' + String(b.lot).toUpperCase() : ''); u.nos = ((b.moDeps || {})[prdDepId(k)] || {}).nos || null;   /* V2.0.39 */   /* V1.4: เลขที่เอกสารของแผนก */
       const ddu = prdDueOf(b, prdDepId(k));   /* V1.5: กำหนดจบของแผนก · ไม่มี = วันติดตั้ง (เดิม) */
       Object.assign(u, { no: dn || prdOno(b.iid, b.oid), docNo: dn, due: ddu || b.install || '', dueL: ddu ? 'กำหนดจบ' : 'วันติดตั้ง', meta: prdStg(k).t + ' · ' + cnt.n + ' รายการ', pq: dn ? u.pq + ' ' + dn.toUpperCase() : u.pq }); }
     if (b.lot) u.pq += ' ' + String(b.lot).toUpperCase();   /* V1.8.6 · V1.9.4: LOT ย้ายไปหัวงาน */
