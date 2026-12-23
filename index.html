@@ -791,6 +791,19 @@ span.loc-chip{cursor:default}
 .instbar .ib-x{flex:none;width:36px;height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.08);color:#C9D3E1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .instbar .ib-x:hover{background:rgba(255,255,255,.16);color:#fff}
 @media (max-width:420px){.instbar{flex-wrap:wrap}.instbar .ib-t{flex-basis:calc(100% - 80px)}.instbar .btn{order:3;flex:1;justify-content:center}}
+/* PSN V2.0.43: แชร์ลิงก์ + หน้าติดตั้งแอป แบบเดียวกับ Starmark Maintenance (ผู้ใช้ 23/12/2026) */
+.shr{border:0;border-radius:18px;padding:18px 18px 16px;width:min(400px,94vw);max-height:94vh;overflow:auto;margin:auto;color:#1a2230;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;font-family:inherit;font-size:15px;line-height:1.5}.shr::backdrop{background:rgba(10,25,45,.55)}.shr h2{font-size:18px;font-weight:700;margin:0 0 10px}.shr p{margin:0 0 10px;color:#5b6b7d;font-size:14px}
+.shr-q svg{width:min(58vw,218px);height:auto;margin:0 auto 10px;display:block;border:1px solid #dfe6ee;border-radius:14px;padding:4px;background:#fff}
+.shr-u{background:#f3f7fb;border:1px solid #dfe6ee;border-radius:10px;padding:8px 10px;font-size:13.5px;word-break:break-all;margin-bottom:11px;user-select:all;-webkit-user-select:all}.shr-u.ok{background:#e7f8ed;border-color:#06c755;color:#0a6b33;font-weight:700}
+.shr-b{display:grid;gap:8px}.shr-b button,.shr-b a{border:1.5px solid #cbd5e1;background:#fff;color:#1a2230;border-radius:11px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:46px;text-decoration:none;display:flex;align-items:center;justify-content:center}.shr-b .p{background:#0067AD;border-color:#0067AD;color:#fff}.shr-b .l{background:#06C755;border-color:#06C755;color:#fff}
+.shr-s{text-align:left;margin:0 0 12px;padding-left:24px}.shr-s li{margin:9px 0}.shr-s small{display:block;color:#64748b;font-size:13.5px}.shr-s kbd{display:inline-block;padding:0 7px;border-radius:6px;background:#e8eef5;color:#0b3d66;font:inherit;font-weight:700}.shr-s svg{width:18px;height:18px;vertical-align:-3px}
+.aip{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:linear-gradient(160deg,#24426f,#14233B);display:flex;padding:18px 14px calc(18px + env(safe-area-inset-bottom));color:#1a2230;line-height:1.5;font-size:15px}
+.aip>div{margin:auto;background:#fff;border-radius:24px;padding:26px 22px 22px;width:min(430px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}.aip .ic{width:108px;height:108px;border-radius:24px;border:1px solid #e3eaf2;box-shadow:0 6px 20px rgba(16,40,80,.14)}.aip h1{font-size:22px;margin:13px 0 2px}.aip .ds{color:#64748b;font-size:15px;margin:0 0 16px}
+.aip .box{background:#f3f7fb;border:1px solid #dfe6ee;border-radius:14px;padding:6px 14px 4px;margin-bottom:12px;text-align:left}.aip .box>b{display:block;text-align:center;font-size:17px;margin-top:6px}
+.aip .big{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;background:#0067AD;color:#fff;text-decoration:none}.aip .big+.big{margin-top:10px}.aip .big.s{background:#fff;color:#0067AD;border:1.5px solid #b9d3e8;font-size:16px;padding:12px}
+.instbar{background:#fff;color:#1a2230;border:1px solid #cfe0ee;border-radius:14px;box-shadow:0 2px 10px rgba(16,40,80,.08);padding:9px 11px}.instbar>img{width:42px;height:42px;border-radius:10px;border:1px solid #e6ebf2;flex:none}.instbar .ib-t span{color:#64748b}.instbar .ib-x,.instbar .ib-x:hover{background:transparent;color:#94a3b8}.instbar .btn.primary{background:#0067AD;border-color:#0067AD;color:#fff}
+.instbar .ib-x{order:1}
+@media (max-width:420px){.instbar .ib-t{flex-basis:0}}
 /* กระดิ่งการแจ้งเตือน: จุดเขียว = เปิดอยู่ในเครื่องนี้ · จุดเทา = ปิด */
 .pbell{position:relative;flex:none;width:38px;height:38px;border-radius:10px;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.08);color:#fff}
 .pbell i{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#8C99AB;box-shadow:0 0 0 2px var(--ink)}
@@ -2060,7 +2073,7 @@ function rid(p) { return (p || '') + Date.now().toString(36) + Math.random().toS
 
 /* ---------- ค่าระบบ ---------- */
 /* V7.18: โค้ดชุดเดียวสร้าง 2 แอป — APP_KIND มาจาก build.py: 'cn' = Contractor Nexus · 'spn' = Starmark PSN (Support Production Nexus · ไลน์ผลิต) */
-const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.42' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
+const APP_NAME = APP_KIND === 'spn' ? 'Plan & Support Nexus' : 'Contractor Nexus', APP_VERSION = APP_KIND === 'spn' ? 'V2.0.43' : 'V7.18.14';   /* PSN V1.9.0: ชื่อแอป SPN (Support Production Nexus) → PSN (Plan & Support Nexus) — เฉพาะชื่อที่เห็น · Supabase / index / repo เดิม */
 const APP_SHORT = APP_KIND === 'spn' ? 'Starmark PSN' : 'Starmark CN';
 /* V7.9: ลิงก์ที่ผู้รับเหมาใช้เปิดโปรแกรม (GitHub Pages) — V7.9.2 แสดงเฉพาะหน้าผู้รับเหมา (Admin ดูหน้าจอผู้รับเหมา) ให้คัดลอกส่งผู้รับเหมา / เปิดดูได้ */
 const CONTRACTOR_URL = 'https://starmarkenuser2.github.io/starnexus-bidding/';
@@ -3161,20 +3174,10 @@ on('cnLinkCopy', (el) => copyText(CONTRACTOR_URL).then((ok) => {
 }));
 /* V7.16.17: แชร์ลิงก์โปรแกรม (ผู้ใช้ 12/11: "อยากแชร์ลิงก์ผ่านแอป") — หน้าเข้าระบบ + เมนูของทุกบัญชี
    ลิงก์เดียวกันทุกคน (CONTRACTOR_URL) — เข้าด้วยบัญชีของตัวเอง เห็นตามสิทธิ์ · ลิงก์ไม่ใช่ตัวกันสิทธิ์ (ต้องเข้าระบบเสมอ)
-   เครื่องที่มีหน้าต่างแชร์ (มือถือ / แอปที่ติดตั้ง) → เลือก LINE ฯลฯ · ไม่มี / แชร์ไม่ได้ → คัดลอกลิงก์ · คัดลอกไม่ได้ → เปิดกล่องลิงก์ให้กดค้างคัดลอกเอง
-   กดยกเลิกหน้าต่างแชร์ = ไม่ทำอะไรต่อ */
+   เครื่องที่มีหน้าต่างแชร์ (มือถือ / แอปที่ติดตั้ง) → เลือก LINE ฯลฯ · ไม่มี / แชร์ไม่ได้ → คัดลอกลิงก์
+   PSN V2.0.43: เปลี่ยนเป็นหน้าต่างแชร์มี QR แบบ Starmark Maintenance (ด้านล่าง) */
 const SHARE_TEXT = APP_KIND === 'spn' ? APP_SHORT + ' — ไลน์ผลิต STARMARK (ปิดผิว · ตัด · ทำสี · สั่งทำ) · เข้าด้วย Username / Password ที่ได้จาก Admin'
   : APP_NAME + ' — ระบบบริหารงานติดตั้งเฟอร์นิเจอร์ STARMARK · เข้าด้วย Username / Password ของคุณ · ยังไม่มีบัญชี กด “ลงทะเบียนใช้งาน” (ใช้ได้หลัง Admin อนุมัติ)';
-function appShareBox() {
-  modal({ title: icon('share') + ' แชร์ลิงก์โปรแกรม', sub: 'กดค้างที่ลิงก์ → คัดลอก แล้ววางส่งใน LINE / ข้อความ',
-    body: '<input class="input mono" id="share-u" type="text" readonly value="' + esc(APP_URL) + '" aria-label="ลิงก์โปรแกรม">' +
-      '<div class="xs muted" style="margin-top:8px;line-height:1.5">' + (APP_KIND === 'spn' ? 'ลิงก์เดียวกันสำหรับฝ่ายผลิต · จัดซื้อ · คลัง — แต่ละคนเข้าด้วยบัญชีของตัวเอง (Admin สร้างบัญชีให้)' : 'ลิงก์เดียวกันสำหรับ Sale · จัดซื้อ · ผู้รับเหมา · หัวหน้าช่าง — แต่ละคนเข้าด้วยบัญชีของตัวเอง ยังไม่มีบัญชีกด “ลงทะเบียนใช้งาน” แล้วรอ Admin อนุมัติ') + '</div>',
-    foot: '<button class="btn primary" data-act="closeOv">ปิด</button>',
-    onOpen: (box) => { const i = box.querySelector('#share-u'); if (i) { i.focus(); i.select(); } } });
-}
-function appShareCopy() {
-  return copyText(APP_URL).then((ok) => { if (ok) toast('คัดลอกลิงก์โปรแกรมแล้ว — วางส่งใน LINE / ข้อความได้เลย'); else appShareBox(); });
-}
 /* PSN V1.9.5: 📐 แบบผลิต — เปิด / แชร์ (หน้าต่างแชร์ของเครื่อง · แชร์ไม่ได้ = คัดลอกลิงก์) */
 on('prdSnGo', (el) => {
   const u = svAny((el && el.dataset.u) || '');   /* V2.0.38 */
@@ -3192,15 +3195,110 @@ on('prdSnShare', (el) => {
   Promise.resolve(p).then(() => {}, (e) => { if (e && e.name === 'AbortError') return; copy(); });
 });
 document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('prd-snc')) { e.preventDefault(); t.click(); } });
+/* PSN V2.0.43: หน้าต่างแชร์ + หน้าติดตั้ง แบบเดียวกับ Starmark Maintenance (ผู้ใช้ 23/12/2026 “ผมชอบรูปแบบ แชร์ลิงค์และ ติดตั้ง app ของทาง Starmark Maintenance … CN และ PSN ทำเหมือนกันได้ไหม”)
+   QR + ลิงก์ + ส่งทาง LINE + คัดลอก + แชร์ทางอื่น + ติดตั้งในเครื่องนี้ · ลิงก์ที่แชร์ = …/?app=1 → เปิดแล้วขึ้นหน้าติดตั้ง (ท้ายไฟล์ aip…) · รุ่นเก่าไม่รู้จัก ?app = เข้าหน้าเข้าสู่ระบบตามเดิม
+   LINE บนคอมไม่รับลิงก์แชร์ (หน้าเว็บให้ล็อกอินซ้ำ) → คอม = คัดลอกข้อความ + ลิงก์ แล้วบอกให้วางในแชท */
+const ASH_URL = APP_URL + '?app=1';
+const ASH_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>', ASH_ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const ashPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let ashT = 0;
+function ashDlg(html) {
+  let d = document.getElementById('shr');
+  if (!d) { d = document.createElement('dialog'); d.id = 'shr'; d.className = 'shr'; d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); document.body.appendChild(d); }
+  d.innerHTML = html; if (!d.open) d.showModal(); return d;
+}
+function ashCopy(t, done) {   /* ช่องสำรองต้องอยู่ในหน้าต่างแชร์เอง — หน้าต่างแบบ modal กันไม่ให้เลือกข้อความข้างนอก */
+  const d = document.getElementById('shr'), bad = () => { const u = d && d.querySelector('.shr-u'); if (u) { const r = document.createRange(); r.selectNodeContents(u); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('คัดลอกให้อัตโนมัติไม่ได้ในหน้านี้ เลือกลิงก์ไว้ให้แล้ว กด Ctrl + C หรือกดค้างแล้วคัดลอก', 'err'); };
+  const hard = () => { const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;opacity:0;left:0;top:0'; (d && d.open ? d : document.body).appendChild(a); a.select(); let y = false; try { y = document.execCommand('copy'); } catch (e) { y = false; } a.remove(); if (y) done(); else bad(); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, hard); return; } } catch (e) { /* ใช้วิธีสำรอง */ }
+  hard();
+}
+const ashCan = () => pwaTop() && !pwaStandalone() && !PUSH.installed && (ashPhone() || !!PUSH.inst);
 on('appShare', () => {
-  const d = { title: APP_NAME, text: SHARE_TEXT, url: APP_URL };
-  let can = false;
-  try { can = typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(d)); } catch (e) { can = false; }
   if (S.navOpen) { S.navOpen = false; rerender(); }
-  if (!can) { appShareCopy(); return; }
-  let p; try { p = navigator.share(d); } catch (e) { appShareCopy(); return; }
-  Promise.resolve(p).then(() => {}, (e) => { if (e && e.name === 'AbortError') return; appShareCopy(); });
+  const q = qrSvg(ASH_URL);
+  ashDlg('<h2>แชร์ ' + esc(APP_SHORT) + '</h2>' + (q ? '<div class="shr-q">' + q + '</div>' : '') + '<p>ส่องกล้องมือถือที่ QR หรือส่งลิงก์ให้เพื่อนร่วมงาน แล้วกด <b style="white-space:nowrap">“ติดตั้งแอป”</b></p><div class="shr-u">' + esc(ASH_URL) + '</div>' +
+    '<div class="shr-b"><button type="button" class="l" data-act="ashLine">ส่งทาง LINE</button><button type="button" data-act="ashLink">คัดลอกลิงก์</button>' + (typeof navigator.share === 'function' && !FRAMED ? '<button type="button" data-act="ashMore">แชร์ทางอื่น</button>' : '') +
+    (ashCan() ? '<button type="button" class="p" data-act="ashInst">ติดตั้งในเครื่องนี้</button>' : '') + '<button type="button" data-act="ashOff">ปิด</button></div>');
 });
+on('ashOff', () => { const d = document.getElementById('shr'); if (d) d.close(); });
+on('ashLink', (el) => ashCopy(ASH_URL, () => { el.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { el.textContent = 'คัดลอกลิงก์'; }, 2000); }));
+on('ashMore', () => { try { navigator.share({ title: APP_SHORT, text: SHARE_TEXT, url: ASH_URL }).catch(() => {}); } catch (e) { /* ปิดหน้าต่างแชร์ของเครื่อง */ } });
+on('ashLine', () => {
+  const t = SHARE_TEXT + '\nแตะลิงก์ แล้วกด “ติดตั้งแอป”\n' + ASH_URL;
+  if (ashPhone()) { window.open('https://line.me/R/share?text=' + encodeURIComponent(t), '_blank', 'noopener'); return; }
+  ashCopy(t, () => { const x = document.querySelector('#shr .shr-u'); if (!x) return; x.textContent = 'คัดลอกแล้ว ✓ เปิดแชทใน LINE แล้วกด Ctrl + V'; x.classList.add('ok'); clearTimeout(ashT); ashT = setTimeout(() => { x.textContent = ASH_URL; x.classList.remove('ok'); }, 9000); });
+});
+on('ashInst', () => { const d = document.getElementById('shr'); if (d) d.close(); aipOpen(); });
+/* ตัวสร้าง QR = ตัวเดียวกับ CN (ป้ายช่องเก็บ) */
+function qrMat(text) {   /* = ekMakeQR ของหน้าต่าง SAW / NC (ป้ายชิ้นงาน) · byte mode · ECC M · รุ่น 1–5 (≤ 84 ไบต์) · คืน null = ยาวเกิน · V7.18.43: เลือก mask ครบกติกา 4 ข้อ (เดิมขาดข้อ 3 ลายคล้ายมุม + ข้อ 4 สัดส่วนดำ → บางข้อความกล้องอ่านไม่ได้) */
+  var raw = unescape(encodeURIComponent(text));
+  var bytes = [];
+  for (var i = 0; i < raw.length; i++) bytes.push(raw.charCodeAt(i) & 0xFF);
+  var VT = [[21,16,10,1,[]],[25,28,16,1,[6,18]],[29,44,26,1,[6,22]],[33,64,18,2,[6,26]],[37,86,24,2,[6,30]]];
+  var vi = -1;
+  for (var i = 0; i < VT.length; i++) { if (bytes.length+2 <= VT[i][1]) { vi=i; break; } }
+  if (vi < 0) return null;
+  var v=VT[vi],SIZE=v[0],dataCW=v[1],eccPB=v[2],BLKS=v[3],alCoords=v[4];
+  var bits=[];
+  function push(val,len){for(var b=len-1;b>=0;b--)bits.push((val>>b)&1);}
+  push(4,4); push(bytes.length,8);
+  for(var i=0;i<bytes.length;i++)push(bytes[i],8);
+  var rem=dataCW*8-bits.length;
+  for(var i=0;i<Math.min(4,rem);i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  var PAD=[0xEC,0x11],pi=0;
+  while(bits.length<dataCW*8){push(PAD[pi++%2],8);}
+  var cw=[];
+  for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|(bits[i+j]||0);cw.push(b);}
+  var EXP=new Int32Array(512),LOG=new Int32Array(256);
+  for(var x=1,i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x=x*2;if(x>=256)x^=285;}
+  for(var i=255;i<512;i++)EXP[i]=EXP[i-255];
+  function gfMul(a,b){return(!a||!b)?0:EXP[LOG[a]+LOG[b]];}
+  function eccGen(n){var g=[1];for(var i=0;i<n;i++){var ng=new Array(g.length+1).fill(0);for(var j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=gfMul(g[j],EXP[i]);}g=ng;}return g;}
+  function calcECC(data,n){var gen=eccGen(n);var work=data.concat(new Array(n).fill(0));for(var i=0;i<data.length;i++){var c=work[i];if(c)for(var j=1;j<=n;j++)work[i+j]^=gfMul(gen[j],c);}return work.slice(data.length);}
+  var bsz=Math.floor(dataCW/BLKS),lrg=dataCW-bsz*BLKS;
+  var dBlk=[],eBlk=[],off=0;
+  for(var b=0;b<BLKS;b++){var len=bsz+(b<lrg?1:0);var d=cw.slice(off,off+len);dBlk.push(d);eBlk.push(calcECC(d,eccPB));off+=len;}
+  var fin=[],mx=Math.max.apply(null,dBlk.map(function(d){return d.length;}));
+  for(var i=0;i<mx;i++)for(var b=0;b<BLKS;b++)if(i<dBlk[b].length)fin.push(dBlk[b][i]);
+  for(var i=0;i<eccPB;i++)for(var b=0;b<BLKS;b++)fin.push(eBlk[b][i]);
+  var mat=[],fn=[];
+  for(var i=0;i<SIZE;i++){mat.push(new Int8Array(SIZE).fill(-1));fn.push(new Uint8Array(SIZE).fill(0));}
+  function setM(r,c,v){if(r>=0&&r<SIZE&&c>=0&&c<SIZE){mat[r][c]=v;fn[r][c]=1;}}
+  function drawFinder(tr,tc){for(var i=-1;i<=7;i++)for(var j=-1;j<=7;j++){if(tr+i<0||tr+i>=SIZE||tc+j<0||tc+j>=SIZE)continue;var d=(i===-1||i===7||j===-1||j===7)?0:(i===0||i===6||j===0||j===6)?1:(i>=2&&i<=4&&j>=2&&j<=4)?1:0;setM(tr+i,tc+j,d);}}
+  drawFinder(0,0);drawFinder(0,SIZE-7);drawFinder(SIZE-7,0);
+  for(var i=8;i<SIZE-8;i++){if(!fn[6][i])setM(6,i,i%2===0?1:0);if(!fn[i][6])setM(i,6,i%2===0?1:0);}
+  setM(SIZE-8,8,1);
+  for(var ai=0;ai<alCoords.length;ai++)for(var aj=0;aj<alCoords.length;aj++){var ar=alCoords[ai],ac=alCoords[aj];if(fn[ar][ac])continue;for(var i=-2;i<=2;i++)for(var j=-2;j<=2;j++){setM(ar+i,ac+j,(Math.abs(i)===2||Math.abs(j)===2||(!i&&!j))?1:0);}}
+  for(var i=0;i<9;i++){fn[8][i]=1;fn[i][8]=1;}
+  for(var i=0;i<8;i++){fn[8][SIZE-1-i]=1;fn[SIZE-1-i][8]=1;}
+  var fBits=[];
+  for(var i=0;i<fin.length;i++)for(var b=7;b>=0;b--)fBits.push((fin[i]>>b)&1);
+  var REM=[0,7,7,7,7];
+  for(var i=0;i<(REM[vi]||0);i++)fBits.push(0);
+  var bi=0,goUp=true;
+  for(var right=SIZE-1;right>=1;right-=2){if(right===6)right=5;for(var cnt=0;cnt<SIZE;cnt++){var row2=goUp?SIZE-1-cnt:cnt;for(var lr=0;lr<=1;lr++){var col=right-lr;if(!fn[row2][col])mat[row2][col]=bi<fBits.length?fBits[bi++]:0;}}goUp=!goUp;}
+  var mFns=[function(r,c){return(r+c)%2===0;},function(r,c){return r%2===0;},function(r,c){return c%3===0;},function(r,c){return(r+c)%3===0;},function(r,c){return(~~(r/2)+~~(c/3))%2===0;},function(r,c){return(r*c%2+r*c%3)===0;},function(r,c){return(r*c%2+r*c%3)%2===0;},function(r,c){return((r+c)%2+r*c%3)%2===0;}];
+  function applyMask(mid){var m=[],mf=mFns[mid];for(var r=0;r<SIZE;r++){m.push(new Int8Array(SIZE));for(var c=0;c<SIZE;c++){m[r][c]=(!fn[r][c]&&mat[r][c]>=0&&mf(r,c))?mat[r][c]^1:mat[r][c];}}return m;}
+  function penalty(m){var s=0;for(var r=0;r<SIZE;r++){var run=1;for(var c=1;c<SIZE;c++){if(m[r][c]===m[r][c-1]){run++;if(run===5)s+=3;else if(run>5)s++;}else run=1;}}for(var c=0;c<SIZE;c++){var run=1;for(var r=1;r<SIZE;r++){if(m[r][c]===m[r-1][c]){run++;if(run===5)s+=3;else if(run>5)s++;}else run=1;}}for(var r=0;r<SIZE-1;r++)for(var c=0;c<SIZE-1;c++){var v=m[r][c];if(m[r][c+1]===v&&m[r+1][c]===v&&m[r+1][c+1]===v)s+=3;}var P3a=[1,0,1,1,1,0,1,0,0,0,0],P3b=[0,0,0,0,1,0,1,1,1,0,1],V=function(r,c){return(r>=0&&r<SIZE&&c>=0&&c<SIZE&&m[r][c]===1)?1:0;},dk=0;for(var r3=-4;r3<SIZE+4;r3++)for(var c3=-4;c3<SIZE-6;c3++){var a3=true,b3=true;for(var k3=0;k3<11;k3++){var hv=V(r3,c3+k3);if(hv!==P3a[k3])a3=false;if(hv!==P3b[k3])b3=false;if(!a3&&!b3)break;}if(a3)s+=40;if(b3)s+=40;}for(var c4=-4;c4<SIZE+4;c4++)for(var r4=-4;r4<SIZE-6;r4++){var a4=true,b4=true;for(var k4=0;k4<11;k4++){var vv=V(r4+k4,c4);if(vv!==P3a[k4])a4=false;if(vv!==P3b[k4])b4=false;if(!a4&&!b4)break;}if(a4)s+=40;if(b4)s+=40;}for(var r5=0;r5<SIZE;r5++)for(var c5=0;c5<SIZE;c5++)if(m[r5][c5]===1)dk++;s+=10*Math.floor(Math.abs(dk*20-SIZE*SIZE*10)/(SIZE*SIZE));return s;}
+  var bestMask=0,bestScore=Infinity;
+  for(var mi=0;mi<8;mi++){var sc=penalty(applyMask(mi));if(sc<bestScore){bestScore=sc;bestMask=mi;}}
+  var masked=applyMask(bestMask);
+  function fmtBCH(d5){var rem=d5<<10,G=0x537;for(var i=14;i>=10;i--){if((rem>>i)&1)rem^=(G<<(i-10));}return((d5<<10)|rem)^0x5412;}
+  var fmt=fmtBCH(bestMask);
+  var cp1=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+  var cp2=[[SIZE-1,8],[SIZE-2,8],[SIZE-3,8],[SIZE-4,8],[SIZE-5,8],[SIZE-6,8],[SIZE-7,8],[8,SIZE-8],[8,SIZE-7],[8,SIZE-6],[8,SIZE-5],[8,SIZE-4],[8,SIZE-3],[8,SIZE-2],[8,SIZE-1]];
+  for(var i=0;i<15;i++){var bit=(fmt>>(14-i))&1;masked[cp1[i][0]][cp1[i][1]]=bit;masked[cp2[i][0]][cp2[i][1]]=bit;}
+  return masked;
+}
+
+function qrSvg(text) {
+  const m = qrMat(String(text == null ? '' : text)); if (!m) return '';
+  const n = m.length, q = 4, W = n + q * 2; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c] === 1) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + W + '" shape-rendering="crispEdges" data-qr="' + esc(text) + '"><rect width="' + W + '" height="' + W + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
 on('viewCid', (el) => { S.viewCid = el.value; saveS(); rerender(); });
 
 /* ---------- Router ---------- */
@@ -4354,6 +4452,7 @@ function instLater() { try { return Date.now() - (+localStorage.getItem(INST_LAT
 function instBarOn() {
   const u = S.user;
   if (!u || !PUSH_ROLES[u.role] || !pwaTopWin() || !pwaMobile() || instLater()) return false;
+  if (PUSH.installed && !pwaInApp()) return false;   /* ติดตั้งไว้แล้ว */
   if (pwaInApp() || pwaNotChrome()) return true;   /* V7.16.6: ใน LINE / Edge (รวมทางลัดของ Edge ที่เปิดแบบแอป) บอกให้ไป Chrome */
   return !pwaStandalone() && pwaTop();
 }
@@ -4362,13 +4461,12 @@ function instBarHtml() {
   const ia = pwaInApp(), nc = pwaNotChrome();
   const txt = ia ? '<b>กดเปิดในเบราว์เซอร์ เพื่อรับแจ้งเตือน</b><span>ตอนนี้เปิดอยู่ใน ' + (ia === 'line' ? 'LINE' : 'แอปแชท') + ' — แจ้งเตือน / ติดตั้งแอปใช้ไม่ได้ในนี้</span>'
     : nc ? '<b>เปิดใน ' + pwaGoBr() + ' เพื่อรับแจ้งเตือน</b><span>ตอนนี้เปิดอยู่ใน ' + BR_NAME[pwaBrowser()] + (pwaIOS() ? ' — iPhone ติดตั้งแอป / รับแจ้งเตือนได้จาก Safari' : ' — แจ้งเตือนมักไม่เด้ง · ติดตั้งเป็นแอปไม่ได้') + '</span>'
-    : '<b>ติดตั้งแอป “' + APP_SHORT + '” ลงหน้าจอมือถือ</b><span>' + (pwaIOS() ? 'เปิดเร็วเหมือนแอป · iPhone ต้องติดตั้งก่อนถึงรับแจ้งเตือนได้' : 'เปิดเร็วเหมือนแอป (ไม่บังคับ — รับแจ้งเตือนได้แม้ไม่ติดตั้ง)') + '</span>';
+    : '<b>ติดตั้งแอปลงเครื่อง</b><span>แตะไอคอน เข้าใช้ได้เลย' + (pwaIOS() ? ' · iPhone ต้องติดตั้งก่อนถึงรับแจ้งเตือนได้' : '') + '</span>';
   const btn = ia === 'line' ? '<button class="btn sm primary" data-act="pwaExternal">' + icon('external', 'sm') + ' เปิดในเบราว์เซอร์</button>'
     : ia ? '<button class="btn sm primary" data-act="pwaGuide">วิธีเปิด</button>'
     : nc ? chromeBtn()
-    : PUSH.inst ? '<button class="btn sm primary" data-act="pwaInstall">' + icon('download', 'sm') + ' ติดตั้งเลย</button>'
-    : '<button class="btn sm primary" data-act="pwaGuide">' + icon('download', 'sm') + ' วิธีติดตั้ง</button>';
-  return '<div class="instbar" role="region" aria-label="ติดตั้งแอป">' + icon('phone') + '<div class="ib-t">' + txt + '</div>' + btn +
+    : '<button class="btn sm primary" data-act="ashInst">ติดตั้ง</button>';   /* → หน้าติดตั้ง (aip) */
+  return '<div class="instbar" role="region" aria-label="ติดตั้งแอป"><img src="icons/icon-192.png" alt="">' + '<div class="ib-t">' + txt + '</div>' + btn +
     '<button type="button" class="ib-x" data-act="instLater" aria-label="ไว้ทีหลัง" title="ไว้ทีหลัง (ซ่อน 3 วัน)">' + icon('x', 'sm') + '</button></div>';
 }
 function instBarPaint() {
@@ -4391,8 +4489,7 @@ function lgInstHtml() {
   const btn = ia === 'line' ? b('pwaExternal', 'เปิดในเบราว์เซอร์เพื่อติดตั้งแอป', 'external')
     : ia ? b('pwaGuide', 'วิธีเปิดในเบราว์เซอร์เพื่อติดตั้งแอป', 'external')
     : nc ? chromeBtn('block lg-inst-b')
-    : PUSH.inst ? b('pwaInstall', lbl)
-    : b('pwaGuide', lbl);
+    : b('ashInst', lbl);   /* PSN V2.0.43 → หน้าติดตั้ง (aip) */
   const sub = ia ? 'ตอนนี้เปิดอยู่ใน ' + (ia === 'line' ? 'LINE' : 'แอปแชท') + ' — ติดตั้งในนี้ไม่ได้ ต้องเปิดในเบราว์เซอร์ก่อน'
     : nc ? 'ตอนนี้เปิดอยู่ใน ' + BR_NAME[pwaBrowser()] + ' — ติดตั้งแอป / รับแจ้งเตือนได้ดีจาก ' + pwaGoBr()
     : PUSH.inst ? 'เปิดเร็วเหมือนแอป · รับแจ้งเตือนงานได้ · ไม่ต้องโหลดจาก Store'
@@ -9312,6 +9409,50 @@ function spnGuideCard() {
 on('spnGuideOk', () => { try { localStorage.setItem(SPN_GUIDE_K, '1'); } catch (e) { /* ไม่มีที่เก็บ */ } SPN_GUIDE_HIDE.on = true; rerender(); });
 const SPN_GUIDE_HIDE = { on: false };
 on('spnGuide', () => modal({ title: icon('info') + ' วิธีใช้ Starmark PSN', sub: 'ติ๊กสถานะงานไลน์ผลิต 3 ขั้น', body: spnGuideSteps(), foot: '<button class="btn primary" data-act="closeOv">เข้าใจแล้ว</button>' }));
+
+/* ===================== PSN V2.0.43 · หน้าติดตั้งแอป (ลิงก์ที่แชร์ …/?app=1 · ปุ่ม “ติดตั้งในเครื่องนี้”) แบบเดียวกับ Starmark Maintenance =====================
+   ไม่ต้องเข้าระบบ · Android / คอม = ปุ่มเดียว ขึ้นหน้าต่างติดตั้งของเครื่อง · iPhone = บอก 3 ขั้น · เปิดในแอปแชท / เบราว์เซอร์อื่น = พาไป Chrome / Safari ก่อน · เปิดจากไอคอนที่ติดตั้งแล้ว = ข้ามหน้านี้ */
+const AIP = { on: false, steps: false };
+function aipSteps() {
+  const ia = pwaInApp(), br = pwaBrowser();
+  if (ia) return '<li>ตอนนี้เปิดอยู่ในแอป <b>' + (ia === 'line' ? 'LINE' : 'แชท') + '</b> ซึ่งติดตั้งไม่ได้</li><li>แตะ <kbd>•••</kbd> หรือ <kbd>⋮</kbd> มุมจอ เลือก <b>เปิดในเบราว์เซอร์</b></li><li>หรือกด <b>คัดลอกลิงก์</b> ไปวางใน ' + pwaGoBr() + '</li>';
+  if (br === 'ios-chrome' || br === 'ios-edge') return '<li>แตะ <kbd>' + ASH_UP + '</kbd> ที่ช่องลิงก์ด้านบน</li><li>เลือก <kbd>' + ASH_ADD + '</kbd> <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>แตะ <b>เพิ่ม</b></li>';
+  if (pwaIOS()) return '<li>แตะปุ่มแชร์ <kbd>' + ASH_UP + '</kbd> ของ Safari<small>ถ้าไม่เห็น แตะ <kbd>•••</kbd> ที่แถบล่างก่อน</small></li><li>เลื่อนลงหา <kbd>' + ASH_ADD + '</kbd> <b>เพิ่มไปยังหน้าจอโฮม</b><small>ถ้าไม่เห็น แตะ <b>ดูเพิ่มเติม</b></small></li><li>แตะ <b>เพิ่ม</b> มุมขวาบน</li>';
+  if (br === 'samsung') return '<li>แตะเมนู <kbd>☰</kbd> มุมขวาล่าง</li><li>เลือก <b>เพิ่มหน้าไปที่</b> › <b>หน้าจอหลัก</b></li><li>แตะ <b>เพิ่ม</b></li>';
+  if (br !== 'desktop') return '<li>แตะเมนู <kbd>⋮</kbd> มุมขวาบนของ Chrome</li><li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>แตะ <b>ติดตั้ง</b></li>';
+  return '<li>เปิดด้วย <b>Chrome</b> หรือ <b>Edge</b></li><li>คลิกไอคอนติดตั้งที่ท้ายช่องลิงก์ หรือเมนู <kbd>⋮</kbd> › <b>แคสต์ บันทึก และแชร์</b> › <b>ติดตั้งหน้าเว็บเป็นแอป</b></li><li>กด <b>ติดตั้ง</b></li>';
+}
+function aipHtml() {
+  const ia = pwaInApp(), br = pwaBrowser(), nc = ['edge', 'opera', 'other', 'ios-firefox', 'ios-other'].indexOf(br) >= 0 && !ia, done = PUSH.installed;
+  const list = done || ia || (pwaIOS() && !nc) || (AIP.steps && !PUSH.inst && !nc);
+  const st = done ? '<li>เปิดจากไอคอน <b>“' + esc(APP_SHORT) + '”</b> บนหน้าจอ (รอ 5–10 วินาที)</li>' + (/Android/i.test(navigator.userAgent) ? '<li>ถ้าไม่เห็น ให้ปัดขึ้นหา<b>ในหน้ารวมแอป</b> แล้วกดค้างลากมาวาง</li><li>มือถือ <b>OPPO / realme / vivo / Xiaomi / Huawei</b> ถ้ายังไม่มี: <b>ตั้งค่า › แอป › Chrome › สิทธิ์</b> เปิด <b>ทางลัดหน้าจอหลัก</b> แล้วกดติดตั้งใหม่</li>' : '') : aipSteps();
+  return '<div><img class="ic" src="icons/icon-512.png" alt=""><h1>' + esc(APP_SHORT) + '</h1><p class="ds">' + (APP_KIND === 'spn' ? 'แผนผลิต · ไลน์ผลิต ปิดผิว ตัด ทำสี สั่งทำ' : 'งานติดตั้ง · เสนอราคา · คลังและจัดส่ง') + '</p>' +
+    (list ? '<div class="box"><b>' + (done ? 'เครื่องนี้ติดตั้งแล้ว ✓' : 'ติดตั้งแอป') + '</b><ol class="shr-s">' + st + '</ol></div>' : '') +
+    (ia === 'line' ? '<button type="button" class="big" data-act="pwaExternal">เปิดในเบราว์เซอร์</button>' : ia ? '<button type="button" class="big" data-act="aipCopy">คัดลอกลิงก์</button>' :
+      nc && !done ? '<a class="big" href="' + esc(pwaIOS() ? safariUrl() : chromeIntent()) + '" data-chrome="1">เปิดใน ' + pwaGoBr() + ' เพื่อติดตั้ง</a>' : list ? '' : '<button type="button" class="big" data-act="aipGo">ติดตั้งแอป</button>') +
+    '<button type="button" class="big s" data-act="aipSkip">เปิดใช้งานเลย' + (done ? '' : ' ไม่ติดตั้ง') + '</button></div>';
+}
+function aipPaint() { const e = document.getElementById('aip'); if (e) e.innerHTML = aipHtml(); }
+function aipOpen() {   /* ใส่ ?app=1 ในที่อยู่ด้วย → กดเปิดใน Chrome / Safari แล้วเจอหน้านี้ต่อ */
+  if (AIP.on) return; try { const u = new URL(location.href); if (u.searchParams.get('app') !== '1') { u.searchParams.set('app', '1'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) { /* ข้าม */ }
+  AIP.on = true; AIP.steps = false; const e = document.createElement('div'); e.id = 'aip'; e.className = 'aip'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'ติดตั้งแอป'); document.body.appendChild(e); aipPaint(); }
+function aipClean() { try { const u = new URL(location.href); if (u.searchParams.has('app')) { u.searchParams.delete('app'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) { /* ข้าม */ } }
+on('aipSkip', () => { AIP.on = false; const e = document.getElementById('aip'); if (e) e.remove(); aipClean(); });
+on('aipCopy', (el) => ashCopy(ASH_URL, () => { el.textContent = 'คัดลอกแล้ว ✓'; }));
+on('aipGo', async () => {
+  const ev = PUSH.inst; if (!ev) { AIP.steps = true; aipPaint(); return; }   /* เครื่องยังไม่พร้อม = บอกวิธีจากเมนู (พร้อมเมื่อไรกลับเป็นปุ่มเดียวเอง) */
+  PUSH.inst = null; let ok = false;
+  try { await ev.prompt(); const c = await ev.userChoice; ok = !!(c && c.outcome === 'accepted'); } catch (e) { AIP.steps = true; }
+  if (ok) PUSH.installed = true; aipPaint(); pushCardRefresh();
+});
+(function aipInit() {
+  if (!pwaTopWin()) return;
+  if (pwaStandalone()) { aipClean(); return; }
+  window.addEventListener('beforeinstallprompt', () => aipPaint()); window.addEventListener('appinstalled', () => aipPaint());
+  try { if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then((a) => { if (a && a.length) { PUSH.installed = true; aipPaint(); pushCardRefresh(); } }).catch(() => {}); } catch (e) { /* ข้าม */ }
+  let on1 = false; try { on1 = new URLSearchParams(location.search).get('app') === '1'; } catch (e) { on1 = false; }
+  if (on1) aipOpen();
+})();
 
 })();
 
